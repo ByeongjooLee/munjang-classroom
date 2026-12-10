@@ -46,7 +46,7 @@ async function assignmentApi(x,s,db) {
  const deny=(status,message)=>{throw Object.assign(Error(message),{status})};
  const str=(v,n)=>{if(typeof v!=='string'||!v.trim()||v.length>n)deny(400,'입력 내용을 확인하세요.');return v.trim()};
  const action=x.action||'list';
- if(['directList','directSend','directRead','directSave','directCancel'].includes(action))return directPeerApi(x,s,db);
+ if(['directNotifications','directSeen','directList','directSend','directRead','directSave','directCancel'].includes(action))return directPeerApi(x,s,db);
  if(['trashList','trashMove','trashRestore'].includes(action)){
   if(action==='trashList')return {papers:await db.all('SELECT m.id,m.name,t.deleted FROM manuscript_trash t JOIN manuscripts m ON m.id=t.paper WHERE m.room=? AND (? OR m.owner=?) ORDER BY t.deleted DESC',s.room,+s.admin,s.id)};
   const paper=str(x.id,80);

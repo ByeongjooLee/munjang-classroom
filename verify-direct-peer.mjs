@@ -25,6 +25,10 @@ async function suite(fetcher,label){
  assert.equal((await api('course',send,a)).id,result.id);
  assert.equal((await api('course',{...send,requestId:'duplicate'},a)).id,result.id);
  await api('course',{...send,reviewer:aid,paper:bid},b,409);
+ const notices=token=>api('course',{action:'directNotifications'},token);
+ assert.equal((await notices(b)).items[0].kind,'request');assert.equal((await notices(a)).items.length,0);assert.equal((await notices(c)).items.length,0);assert.equal((await notices(outsider)).items.length,0);assert.equal((await notices(teacher)).items.length,0);
+ await api('course',{action:'directSeen',id:result.id,version:0},c,404);await api('course',{action:'directSeen',id:result.id,version:0},teacher,403);await api('course',{action:'directSeen',id:result.id,version:1},b,400);
+ await api('course',{action:'directSeen',id:result.id,version:0},b);assert.equal((await notices(b)).items.length,0);const again=await student('B');assert.equal((await notices(again)).items.length,0);
  const list=await api('course',{action:'directList'},a);assert.equal(list.requests.length,1);assert.equal(list.members.length,2);assert.ok(list.members.every(m=>Object.keys(m).sort().join(',')==='id,name'));assert.ok(!('snapshot' in list.requests[0]));
  assert.equal((await api('course',{action:'directList'},c)).requests.length,0);assert.equal((await api('course',{action:'directList'},outsider)).requests.length,0);
  const read={action:'directRead',id:result.id};await api('course',read,c,404);await api('course',read,outsider,404);
@@ -33,11 +37,19 @@ async function suite(fetcher,label){
  const review={action:'directSave',id:result.id,quote:'원고',feedback:'구체적인 장면을 더 써 주세요.',rev:0};
  await api('course',review,a,403);await api('course',review,teacher,403);await api('course',{...review,quote:'없는 구절'},b,400);await api('course',{...review,feedback:''},b,400);
  assert.equal((await api('course',review,b)).rev,1);await api('course',review,b,409);assert.equal((await api('course',read,a)).feedback,review.feedback);assert.ok((await api('course',read,teacher)).completed);
+ assert.equal((await notices(a)).items[0].kind,'completed');assert.equal((await notices(a)).items[0].version,1);
+ await api('course',{action:'directSeen',id:result.id,version:2},a,400);
+ await api('course',{action:'directSeen',id:result.id,version:1},a);assert.equal((await notices(a)).items.length,0);
+ await api('course',{...review,rev:1,feedback:'수정한 의견'},b);assert.equal((await notices(a)).items[0].version,2);
+ await api('course',{action:'directSeen',id:result.id,version:1},a);assert.equal((await notices(a)).items[0].version,2);
+ await api('course',{action:'directSeen',id:result.id,version:2},a);await api('course',{action:'directSeen',id:result.id,version:1},a);assert.equal((await notices(a)).items.length,0);
  await api('course',{action:'directCancel',id:result.id},a,409);
  const next=await api('course',{...send,revision:2,requestId:'next'},a);await api('course',{action:'directCancel',id:next.id},b,403);await api('course',{action:'directCancel',id:next.id},a);
+ assert.equal((await notices(b)).items.length,0);
  await api('course',{action:'directRead',id:next.id},b,410);await api('course',{...review,id:next.id},b,410);assert.equal((await api('course',read,a)).snapshot.text,sent.snapshot.text);
  const resend=await api('course',{...send,revision:2,requestId:'resend'},a);assert.notEqual(resend.id,next.id);
  await api('course',{action:'trashMove',id:aid},a);await api('course',{...send,revision:2,requestId:'trash'},a,410);assert.equal((await api('course',{action:'directRead',id:resend.id},b)).snapshot.text,'수정 원고 본문〔1〕');
+ console.log('PASS '+label+' notifications: new request/completion, updated reply, persistent receipt, stale receipt race, scope and canceled removal');
  console.log('PASS '+label+' direct peer: scope, recipient validation, immutable snapshot, metadata/notes, duplicate prevention, revision conflict, completion, cancel/revoke, trash');
 }
 await suite((url,options)=>worker.fetch(new Request('https://test'+url,options),{DB}),'Worker');
@@ -55,7 +67,7 @@ const context=vm.createContext({sessionStorage:{setItem(){}},structuredClone,rev
 vm.runInContext('function demoDirectPeer('+demoCode,context);
 const d={members:['d0','d1','d2'].map(id=>({id,owner:id,name:id+' · 원고'})),docs:['d0','d1','d2'].map(id=>({id,kind:'edits',rev:1,data:[{at:0,del:0,add:'체험 문장'}]}))};
 const demo=(x,admin=false)=>context.demoDirectPeer(x,d,admin);
-assert.equal(demo({action:'directList'}).requests.length,2);
+assert.equal(demo({action:'directList'}).requests.length,2);assert.equal(demo({action:'directNotifications'}).items.length,2);demo({action:'directSeen',id:'demo-direct-d0',version:1});assert.equal(demo({action:'directNotifications'}).items.length,1);demo({action:'directSeen',id:'demo-direct-d1',version:0});assert.equal(demo({action:'directNotifications'}).items.length,0);
 const incoming=demo({action:'directRead',id:'demo-direct-d1'});assert.equal(incoming.snapshot.text,'체험 문장');
 assert.equal(demo({action:'directSave',id:incoming.id,quote:'체험',feedback:'좋은 장면',rev:0}).rev,1);
 assert.throws(()=>demo({action:'directSave',id:incoming.id,quote:'',feedback:'다시',rev:0}));

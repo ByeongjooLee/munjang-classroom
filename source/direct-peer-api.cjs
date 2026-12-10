@@ -1,4 +1,5 @@
 const directPeerSchema=[
+ 'CREATE TABLE IF NOT EXISTS direct_peer_seen(request TEXT NOT NULL,student TEXT NOT NULL,version INTEGER NOT NULL,PRIMARY KEY(request,student))',
  'CREATE TABLE IF NOT EXISTS direct_peer_requests(id TEXT PRIMARY KEY,room TEXT NOT NULL,owner TEXT NOT NULL,reviewer TEXT NOT NULL,paper TEXT NOT NULL,revision INTEGER NOT NULL,layout_rev INTEGER NOT NULL,title TEXT NOT NULL,snapshot TEXT NOT NULL,created INTEGER NOT NULL,canceled INTEGER NOT NULL DEFAULT 0,completed INTEGER NOT NULL DEFAULT 0,quote TEXT NOT NULL DEFAULT \'\',feedback TEXT NOT NULL DEFAULT \'\',rev INTEGER NOT NULL DEFAULT 0)',
  'CREATE INDEX IF NOT EXISTS direct_peer_room ON direct_peer_requests(room,owner,reviewer)',
  'CREATE UNIQUE INDEX IF NOT EXISTS direct_peer_version ON direct_peer_requests(paper,reviewer,revision,layout_rev) WHERE canceled=0'
@@ -7,8 +8,12 @@ async function directPeerApi(x,s,db){
  const deny=(status,message)=>{throw Object.assign(Error(message),{status})};
  const str=(v,n)=>{if(typeof v!=='string'||!v.trim()||v.length>n)deny(400,'입력 내용을 확인하세요.');return v.trim()};
  const base='SELECT r.*,o.name AS ownerName,v.name AS reviewerName FROM direct_peer_requests r JOIN members o ON o.id=r.owner JOIN members v ON v.id=r.reviewer WHERE r.room=?';
+ if(x.action==='directNotifications'){
+  if(s.admin)return {items:[]};
+  return {items:await db.all("SELECT r.id,CASE WHEN r.reviewer=? THEN 'request' ELSE 'completed' END AS kind,CASE WHEN r.reviewer=? THEN 0 ELSE r.rev END AS version FROM direct_peer_requests r LEFT JOIN direct_peer_seen n ON n.request=r.id AND n.student=? WHERE r.room=? AND r.canceled=0 AND ((r.reviewer=? AND n.version IS NULL) OR (r.owner=? AND r.completed>0 AND COALESCE(n.version,-1)<r.rev)) ORDER BY r.created DESC,r.id",s.id,s.id,s.id,s.room,s.id,s.id)};
+ }
  if(x.action==='directList'){
-  const requests=await db.all('SELECT r.id,r.owner,r.reviewer,r.paper,r.title,r.created,r.canceled,r.completed,r.rev,o.name AS ownerName,v.name AS reviewerName FROM direct_peer_requests r JOIN members o ON o.id=r.owner JOIN members v ON v.id=r.reviewer WHERE r.room=? AND (? OR r.owner=? OR r.reviewer=?) ORDER BY r.created DESC,r.id',s.room,+s.admin,s.id,s.id);
+  const requests=await db.all('SELECT r.id,r.owner,r.reviewer,r.paper,r.title,r.created,r.canceled,r.completed,r.rev,COALESCE((SELECT version FROM direct_peer_seen WHERE request=r.id AND student=?),-1) AS seen,o.name AS ownerName,v.name AS reviewerName FROM direct_peer_requests r JOIN members o ON o.id=r.owner JOIN members v ON v.id=r.reviewer WHERE r.room=? AND (? OR r.owner=? OR r.reviewer=?) ORDER BY r.created DESC,r.id',s.id,s.room,+s.admin,s.id,s.id);
   return {requests,members:await db.all('SELECT id,name FROM members WHERE room=? AND id<>? ORDER BY name,id',s.room,s.id)};
  }
  if(x.action==='directSend'){
@@ -39,6 +44,12 @@ async function directPeerApi(x,s,db){
   if(!(result.meta?.changes??result.changes)&&!row.canceled)deny(409,'이미 완료된 요청은 취소할 수 없습니다.');return {ok:true};
  }
  if(row.canceled&&row.owner!==s.id&&!s.admin)deny(410,'작성자가 첨삭 요청을 취소했습니다.');
+ if(x.action==='directSeen'){
+  if(s.admin)deny(403,'학생 알림만 읽음 처리할 수 있습니다.');
+  const version=row.reviewer===s.id?0:row.rev;
+  if(!Number.isSafeInteger(x.version)||x.version<0||x.version>version||(row.owner===s.id&&!row.completed))deny(400,'확인한 알림 버전을 확인하세요.');
+  await db.run('INSERT INTO direct_peer_seen(request,student,version) VALUES(?,?,?) ON CONFLICT(request,student) DO UPDATE SET version=MAX(version,excluded.version)',row.id,s.id,x.version);return {ok:true};
+ }
  if(x.action==='directRead')return {...row,snapshot:JSON.parse(row.snapshot)};
  if(x.action!=='directSave')deny(400,'첨삭 요청을 확인하세요.');
  if(s.admin||row.reviewer!==s.id)deny(403,'지정된 동료만 첨삭을 작성할 수 있습니다.');
