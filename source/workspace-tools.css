@@ -1,0 +1,16 @@
+/* BEGIN WORKSPACE STYLES */
+#ink .source-red{color:#ba2335}#ink .source-purple{color:#7b35b0}
+#roster button.revisedPaste{border-left:4px solid #7b35b0}
+.workspaceTools{display:flex;gap:6px;flex-wrap:wrap;width:100%}.workspaceTools button{padding:7px 10px}
+#trashDialog{width:min(720px,94vw);max-height:85vh;overflow:auto}#trashList button{margin-left:12px}
+.a4Hint,.writingExit{display:none}.a4Guide .a4Hint{display:block;font-size:13px;color:#536a6c}
+.a4Guide .paperInput{width:166mm;min-height:253mm;outline:1px solid #8ca2ab;background:repeating-linear-gradient(to bottom,transparent 0,transparent calc(253mm - 1px),#748d9a calc(253mm - 1px),#748d9a 253mm)}
+.a4Guide main article:first-of-type{overflow-x:auto}.a4Guide .paperInput #body{resize:none;min-height:253mm}
+body.focusWriting{overflow:hidden}.focusWriting main article:first-of-type{position:fixed;inset:10px;z-index:1000;overflow:auto;min-height:0;padding:24px 5%;box-shadow:0 0 0 20px #e8edef}
+.focusWriting .writingExit{display:block;position:sticky;top:0;margin-left:auto;z-index:2;background:#fff}
+.focusWriting #body{min-height:65vh}.focusWriting .paperInput{margin:auto}
+@media(max-width:700px){.focusWriting main article:first-of-type{inset:0;padding:16px}}
+
+.manuscriptDetails{display:grid;gap:12px;margin:20px 0;padding:18px;border:1px solid #bbcfca;border-radius:8px}.manuscriptDetails label{display:grid;gap:6px}.manuscriptDetails input,.manuscriptDetails textarea{box-sizing:border-box;width:100%;padding:10px;border:1px solid #b4c7c2;border-radius:4px;font:inherit}.manuscriptDetails small{color:#536862}.manuscriptDetails textarea{min-height:100px}
+#symbolDialog{width:min(600px,90vw);max-height:80vh;overflow:auto}#symbolDialog h3{font-size:1rem;margin:18px 0 8px}.symbolGrid{display:flex;flex-wrap:wrap;gap:8px}.symbolGrid button{min-width:56px;min-height:44px;font-size:22px;padding:6px 12px}
+/* END WORKSPACE STYLES */

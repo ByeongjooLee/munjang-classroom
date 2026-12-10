@@ -1,0 +1,16 @@
+import fs from 'node:fs';
+import vm from 'node:vm';
+import assert from 'node:assert/strict';
+const c=vm.createContext({Intl,Date,Map,Number});
+vm.runInContext(fs.readFileSync('source/provenance.js','utf8'),c);
+const ui=fs.readFileSync('source/workspace-tools.js','utf8');vm.runInContext(ui.slice(ui.indexOf('function datedRevisions'),ui.indexOf('function openDailyRevisions')),c);
+let s={marks:[],pending:null};
+s=c.advanceProvenance(s,{at:0,del:0,add:'가나다',kind:'붙여넣기'});assert.deepEqual([...s.marks],[-1,-1,-1]);
+s=c.advanceProvenance(s,{at:1,del:1,add:'새',kind:'입력'});assert.deepEqual([...s.marks],[-1,-2,-1]);
+s=c.advanceProvenance(s,{at:0,del:3,add:'',kind:'삭제'});assert.equal(s.pending,0);
+s=c.advanceProvenance(s,{at:0,del:0,add:'내 문장',kind:'입력'});assert.ok(s.marks.every(m=>m===-2));
+s=c.advanceProvenance(s,{at:0,del:0,add:'앞 ',kind:'입력'});assert.deepEqual([...s.marks.slice(0,2)],[0,0]);
+assert.equal(c.provenanceColor(-2,new Set([-2])),'purple');assert.equal(c.provenanceColor(-1,new Set()),'red');assert.equal(c.provenanceColor(1,new Set([1])),'normal');
+const days=c.datedRevisions([{time:Date.parse('2026-12-09T14:59:00Z')},{time:Date.parse('2026-12-09T15:00:00Z')},{time:Date.parse('2026-12-10T01:00:00Z')}]);
+assert.equal(JSON.stringify(days),JSON.stringify([['2026-12-09',1],['2026-12-10',3]]));
+console.log('PASS: paste/rewrite provenance, delete then rewrite, unrelated typing, citation color, Korean date boundaries');

@@ -1,0 +1,51 @@
+const directPeerSchema=[
+ 'CREATE TABLE IF NOT EXISTS direct_peer_requests(id TEXT PRIMARY KEY,room TEXT NOT NULL,owner TEXT NOT NULL,reviewer TEXT NOT NULL,paper TEXT NOT NULL,revision INTEGER NOT NULL,layout_rev INTEGER NOT NULL,title TEXT NOT NULL,snapshot TEXT NOT NULL,created INTEGER NOT NULL,canceled INTEGER NOT NULL DEFAULT 0,completed INTEGER NOT NULL DEFAULT 0,quote TEXT NOT NULL DEFAULT \'\',feedback TEXT NOT NULL DEFAULT \'\',rev INTEGER NOT NULL DEFAULT 0)',
+ 'CREATE INDEX IF NOT EXISTS direct_peer_room ON direct_peer_requests(room,owner,reviewer)',
+ 'CREATE UNIQUE INDEX IF NOT EXISTS direct_peer_version ON direct_peer_requests(paper,reviewer,revision,layout_rev) WHERE canceled=0'
+];
+async function directPeerApi(x,s,db){
+ const deny=(status,message)=>{throw Object.assign(Error(message),{status})};
+ const str=(v,n)=>{if(typeof v!=='string'||!v.trim()||v.length>n)deny(400,'입력 내용을 확인하세요.');return v.trim()};
+ const base='SELECT r.*,o.name AS ownerName,v.name AS reviewerName FROM direct_peer_requests r JOIN members o ON o.id=r.owner JOIN members v ON v.id=r.reviewer WHERE r.room=?';
+ if(x.action==='directList'){
+  const requests=await db.all('SELECT r.id,r.owner,r.reviewer,r.paper,r.title,r.created,r.canceled,r.completed,r.rev,o.name AS ownerName,v.name AS reviewerName FROM direct_peer_requests r JOIN members o ON o.id=r.owner JOIN members v ON v.id=r.reviewer WHERE r.room=? AND (? OR r.owner=? OR r.reviewer=?) ORDER BY r.created DESC,r.id',s.room,+s.admin,s.id,s.id);
+  return {requests,members:await db.all('SELECT id,name FROM members WHERE room=? AND id<>? ORDER BY name,id',s.room,s.id)};
+ }
+ if(x.action==='directSend'){
+  if(s.admin)deny(403,'학생 계정에서 첨삭을 요청하세요.');
+  const id=str(x.requestId,80),paper=str(x.paper,160),reviewer=str(x.reviewer,80);
+  if(reviewer===s.id||!await db.get('SELECT 1 FROM members WHERE id=? AND room=?',reviewer,s.room))deny(400,'같은 강의실의 다른 학생을 선택하세요.');
+  if(!await db.get('SELECT 1 FROM manuscripts WHERE id=? AND owner=? AND room=?',paper,s.id,s.room))deny(403,'내 원고만 보낼 수 있습니다.');
+  if(await db.get('SELECT 1 FROM manuscript_trash WHERE paper=?',paper))deny(410,'휴지통 원고는 먼저 복원하세요.');
+  if(!Number.isSafeInteger(x.revision)||!Number.isSafeInteger(x.layoutRev))deny(400,'원고 저장 상태를 확인하세요.');
+  const matches=r=>r&&r.owner===s.id&&r.room===s.room&&r.paper===paper&&r.reviewer===reviewer&&r.revision===x.revision&&r.layout_rev===x.layoutRev;
+  const previous=await db.get('SELECT * FROM direct_peer_requests WHERE id=?',id);
+  if(previous){if(!matches(previous))deny(409,'요청이 달라졌습니다. 다시 시도하세요.');return {id:previous.id};}
+  const doc=await db.get("SELECT data,rev FROM docs WHERE id=? AND kind='edits'",paper),layoutDoc=await db.get("SELECT data,rev FROM docs WHERE id=? AND kind='layout'",paper);
+  if(!doc||doc.rev!==x.revision||(layoutDoc?.rev||0)!==x.layoutRev)deny(409,'최신 원고 저장을 확인한 뒤 다시 보내세요.');
+  const edits=JSON.parse(doc.data),notes={};let text='';for(const e of edits){text=text.slice(0,e.at)+e.add+text.slice(e.at+e.del);if(e.note)notes[e.note.id]=e.note.text;}
+  if(!text.trim())deny(400,'빈 원고는 보낼 수 없습니다.');
+  const layout=JSON.parse(layoutDoc?.data||'[]'),title=String(layout[2]?.title||'제목 없는 글').slice(0,200);
+  const snapshot=JSON.stringify({text,notes,layout,revision:doc.rev,step:edits.length});
+  await db.run('INSERT OR IGNORE INTO direct_peer_requests(id,room,owner,reviewer,paper,revision,layout_rev,title,snapshot,created) VALUES(?,?,?,?,?,?,?,?,?,?)',id,s.room,s.id,reviewer,paper,x.revision,x.layoutRev,title,snapshot,Date.now());
+  const saved=await db.get('SELECT * FROM direct_peer_requests WHERE id=? OR (paper=? AND reviewer=? AND revision=? AND layout_rev=? AND canceled=0) ORDER BY created LIMIT 1',id,paper,reviewer,x.revision,x.layoutRev);
+  if(!matches(saved))deny(409,'요청을 확인하고 다시 시도하세요.');return {id:saved.id};
+ }
+ const row=await db.get(base+' AND r.id=? AND (? OR r.owner=? OR r.reviewer=?)',s.room,str(x.id,80),+s.admin,s.id,s.id);
+ if(!row)deny(404,'첨삭 요청을 찾을 수 없습니다.');
+ if(x.action==='directCancel'){
+  if(s.admin||row.owner!==s.id)deny(403,'보낸 학생만 요청을 취소할 수 있습니다.');
+  const result=await db.run('UPDATE direct_peer_requests SET canceled=? WHERE id=? AND completed=0 AND canceled=0',Date.now(),row.id);
+  if(!(result.meta?.changes??result.changes)&&!row.canceled)deny(409,'이미 완료된 요청은 취소할 수 없습니다.');return {ok:true};
+ }
+ if(row.canceled&&row.owner!==s.id&&!s.admin)deny(410,'작성자가 첨삭 요청을 취소했습니다.');
+ if(x.action==='directRead')return {...row,snapshot:JSON.parse(row.snapshot)};
+ if(x.action!=='directSave')deny(400,'첨삭 요청을 확인하세요.');
+ if(s.admin||row.reviewer!==s.id)deny(403,'지정된 동료만 첨삭을 작성할 수 있습니다.');
+ const feedback=str(x.feedback,4000),quote=typeof x.quote==='string'?x.quote.trim():'';
+ if(quote.length>1000||(quote&&!JSON.parse(row.snapshot).text.includes(quote)))deny(400,'원고 본문에 있는 구절을 1,000자 이내로 입력하세요.');
+ if(!Number.isSafeInteger(x.rev)||x.rev<0)deny(400,'첨삭 상태를 새로고침하세요.');
+ const result=await db.run('UPDATE direct_peer_requests SET quote=?,feedback=?,completed=?,rev=rev+1 WHERE id=? AND rev=? AND canceled=0',quote,feedback,Date.now(),row.id,x.rev);
+ if(!(result.meta?.changes??result.changes))deny(409,'첨삭이 변경되었거나 요청이 취소되었습니다. 다시 열어 주세요.');return {rev:x.rev+1};
+}
+module.exports={directPeerSchema,directPeerApi};

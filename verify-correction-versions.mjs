@@ -1,0 +1,13 @@
+import vm from 'node:vm';
+import fs from 'node:fs';
+import assert from 'node:assert/strict';
+let rows=[{base:'원고',items:[{start:0,end:2,text:'의견',seq:1}],notes:{},step:1}];
+const c=vm.createContext({structuredClone,crypto,Date,Map,Math,seat:{value:'student-a'},teacher:true,locked:false,history:[{}],pos:null,draft:'수정 원고',notes:{},get:()=>rows,put:(kind,data)=>{rows=data;return true},$:()=>({textContent:''}),showCorrection:()=>{},correctionData:()=>structuredClone(rows[0])});
+vm.runInContext(fs.readFileSync('source/correction-versions.js','utf8'),c);
+const original=JSON.stringify(rows[0]);
+c.createCorrectionVersion(false);assert.equal(rows.length,2);assert.equal(rows[1].items.length,0);assert.equal(JSON.stringify(rows[0]),original);
+c.saveCorrection({base:'수정 원고',items:[{text:'새 의견'}]});assert.equal(rows[1].items[0].text,'새 의견');assert.equal(JSON.stringify(rows[0]),original);
+c.createCorrectionVersion(true);assert.equal(rows.length,3);assert.equal(rows[2].items[0].text,'의견');assert.notEqual(rows[2].items[0].seq,1);
+c.saveCorrection({base:'원고',items:[]});assert.equal(rows.length,3);assert.equal(rows[2].items.length,0);assert.equal(JSON.stringify(rows[0]),original);
+assert.ok(fs.readFileSync('source/editor.html','utf8').includes('<option value="70">10배속</option>'));
+console.log('PASS: legacy preservation, independent versions, duplication, empty version retention, 10x option');

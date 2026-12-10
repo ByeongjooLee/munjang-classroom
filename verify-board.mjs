@@ -1,0 +1,5 @@
+import fs from 'node:fs';import vm from 'node:vm';import assert from 'node:assert/strict';
+const source=fs.readFileSync('source/manuscript-board.js','utf8'),ctx=vm.createContext({});vm.runInContext(source.slice(0,source.indexOf('const boardHero=')),ctx);
+const rows=[{id:'a',name:'가',title:'관찰',author:'가',text:'도서관 풍경',updated:1,status:'waiting',pinned:false,source:false},{id:'b',name:'나',title:'기억',author:'나',text:'수첩',updated:3,status:'feedback',pinned:false,source:true},{id:'c',name:'다',title:'새 글',author:'다',text:'',updated:0,status:'empty',pinned:true,source:false}];
+const ids=(options)=>Array.from(ctx.boardSelect(rows,options),r=>r.id);
+assert.deepEqual(ids({}),['c','b','a']);assert.deepEqual(ids({query:'도서관'}),['a']);assert.deepEqual(ids({query:'기억',filter:'feedback'}),['b']);assert.deepEqual(ids({filter:'source'}),['b']);assert.deepEqual(ids({filter:'pinned'}),['c']);assert.deepEqual(ids({filter:'waiting',query:'없는'}),[]);assert.deepEqual(ids({sort:'name'}),['c','a','b']);assert.deepEqual(ids({filter:'empty'}),['c']);assert.equal(rows[0].id,'a');console.log('PASS: board search, combined filters, pin precedence, sorting and no input mutation');

@@ -1,0 +1,12 @@
+node_modules/
+.wrangler/
+.env
+.env.*
+.dev.vars*
+*.sqlite*
+*.db
+*.sql
+*.zip
+materials/
+.munjang-backups/
+production-settings.snapshot.toml

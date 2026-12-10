@@ -1,0 +1,12 @@
+{
+  "name": "munjang-classroom",
+  "main": "worker.mjs",
+  "compatibility_date": "2026-01-01",
+  "d1_databases": [
+    {
+      "binding": "DB",
+      "database_name": "munjang-classroom",
+      "database_id": "a959deff-11c7-45cb-8057-554df4a6b05b"
+    }
+  ]
+}

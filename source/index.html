@@ -1,0 +1,51 @@
+<!doctype html><html lang="ko"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>문장실 · 강의실 입장</title><style>*{box-sizing:border-box}body{margin:0;background:#eef1ef;color:#243d42;font:16px/1.6 "Malgun Gothic",sans-serif}header{background:#203d48;color:white;padding:14px 5%;font:bold 24px serif}main{max-width:520px;margin:8vh auto;padding:32px;background:white;border-top:4px solid #39776d}h1{font:32px serif}button,input{font:inherit;border:1px solid #a6b9b6;border-radius:5px;padding:8px}input{width:100%}label{display:block;margin:15px 0}button{cursor:pointer;background:white}.active,#enter{background:#24554d;color:white}#enter{width:100%;margin-top:10px}[hidden]{display:none}
+
+
+
+
+
+
+
+
+/* BEGIN ENTRY DESIGN */
+body{background:#f5f6f4;color:#263b38;font:15px/1.7 'Malgun Gothic',sans-serif}header{background:white;color:#294c41;border-bottom:1px solid #e0e6e1;padding:20px 6%;font:700 26px Batang,serif;letter-spacing:-.08em}main{max-width:540px;margin:7vh auto;padding:40px;border:1px solid #dfe5e1;border-radius:18px;box-shadow:0 12px 50px #26443808}h1{font:700 28px/1.5 Batang,serif;margin:0 0 24px}nav{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:24px;padding-bottom:20px;border-bottom:1px solid #e4e9e5}button,input{border:1px solid #d9e2dc;border-radius:8px;padding:11px 12px}nav button{font-size:13px;padding:8px 12px;background:#f6f8f5}nav a{font-size:13px;margin-left:auto}button.active,#enter{background:#245e50;border-color:#245e50;color:white}label{font-size:13px;color:#52675e;margin:18px 0}input{display:block;background:#fff;color:#253d33;margin-top:7px;min-height:46px}#hint{font-size:12px;color:#718177}#enter{margin-top:16px;padding:13px;font-weight:600}#status{font-size:13px;color:#a3453c}button{cursor:pointer}button:hover{filter:brightness(.97)}:focus-visible{outline:3px solid #719e8a;outline-offset:3px}#recoveryOpen{font-size:12px;border:0;background:none;color:#4e7462;margin-top:14px}dialog{border:1px solid #dfe5e1;border-radius:16px;padding:28px;max-width:94vw}dialog::backdrop{background:#142f3b55}@media(max-width:600px){main{margin:24px 14px;padding:26px 22px}nav{gap:5px}nav button{padding:8px;font-size:12px}nav a{margin-left:0}}
+/* END ENTRY DESIGN */
+</style><header>문장실</header><main><h1>강의실 입장</h1><nav><button data-mode="student">학생 입장</button> <button data-mode="admin">교수자 입장</button> <button data-mode="create">강의실 만들기</button> <a href="/editor?demo=teacher" style="display:inline-block;padding:8px;color:#24554d;font-weight:bold">체험하기</a></nav><form><label id="roomLabel">강의실 이름 (방번호)<input id="room" maxlength="80"></label><label id="titleLabel">강의실 이름<input id="course" maxlength="80"></label><label id="nameLabel">이름 (아이디)<input id="who" maxlength="80"></label><label><span id="pwLabel"></span><input id="pw" type="password" required maxlength="160"></label><p id="hint"></p><button id="enter"></button><p id="status" role="status"></p></form></main><script>// BEGIN RESPONSE HELPER
+async function readApiResponse(response){
+ const text=await response.text();let value;
+ try{value=JSON.parse(text);if(!value||typeof value!=='object')throw Error();}
+ catch{
+  let endpoint='';try{endpoint=new URL(response.url).pathname}catch{}
+  throw Object.assign(Error('서버 응답을 읽을 수 없습니다 (HTTP '+response.status+(endpoint?' · '+endpoint:'')+'). 잠시 후 다시 시도하세요. 작성 중인 내용이 있다면 복사해 보관하세요.'),{code:response.ok?502:response.status});
+ }
+ if(!response.ok)throw Object.assign(Error(typeof value.error==='string'?value.error:'요청을 처리하지 못했습니다 (HTTP '+response.status+').'),{code:response.status});
+ return value;
+}
+
+// END RESPONSE HELPER
+const $=id=>document.getElementById(id);let mode;function show(m){mode=m;for(const b of document.querySelectorAll('nav button'))b.classList.toggle('active',b.dataset.mode===m);for(const [group,input,on] of [['roomLabel','room',m!=='create'],['titleLabel','course',m==='create'],['nameLabel','who',m==='student']]){$(group).hidden=!on;$(input).required=on}$('pwLabel').textContent=m==='student'?'교번 (비밀번호)':'강의실 관리자 비밀번호';$('pw').value='';$('pw').minLength=m==='create'?4:1;$('hint').textContent=m==='student'?'처음 입장하면 이 강의실에 내 원고가 생깁니다. 다음 수업에도 같은 이름과 교번으로 이어 쓰세요.':m==='create'?'강의실 이름이 방번호입니다. 학생에게 이 이름을 알려 주세요.':'';$('enter').textContent=m==='create'?'강의실 만들기':m==='admin'?'전체 원고 열기':'내 원고 열기';$('status').textContent=''}for(const b of document.querySelectorAll('nav button'))b.onclick=()=>show(b.dataset.mode);show('student');document.querySelector('form').onsubmit=async e=>{e.preventDefault();$('enter').disabled=true;try{let r=await fetch('/api/login',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action:mode,room:$('room').value,name:$('who').value,title:$('course').value,pass:$('pw').value})});let d=await readApiResponse(r);if(typeof d.token!=="string"||!d.token)throw Error("입장 응답을 확인할 수 없습니다. 다시 시도하세요.");sessionStorage.setItem('roomSession',d.token);location.assign('/editor')}catch(e){$('status').textContent=e.message}finally{$('enter').disabled=false}};
+// BEGIN RECOVERY UI
+const recoveryOpen=document.createElement('button');recoveryOpen.type='button';recoveryOpen.textContent='학생 아이디 찾기·비밀번호 재설정';document.querySelector('main').append(recoveryOpen);
+const recoveryDialog=document.createElement('dialog');recoveryDialog.style.width='min(480px,94vw)';
+recoveryDialog.innerHTML='<h2>학생 계정 복구</h2><p>교수자에게 본인 확인 후 일회용 복구 코드를 받으세요. 기존 비밀번호는 조회할 수 없습니다.</p><form id="recoveryForm"><label>강의실 이름 (방번호)<input name="room" required maxlength="80"></label><label>교수자가 발급한 복구 코드 (숫자 4자리)<input name="code" required minlength="4" maxlength="4" pattern="[0-9]{4}" inputmode="numeric" placeholder="예: 0427" autocomplete="one-time-code"></label><button type="button" id="findAccount">내 아이디 확인</button><p id="foundAccount"></p><label>새 비밀번호 (4자 이상)<input name="pass" type="password" minlength="4" maxlength="160" required autocomplete="new-password"></label><label>새 비밀번호 확인<input name="confirm" type="password" minlength="4" maxlength="160" required autocomplete="new-password"></label><button type="submit">비밀번호 재설정</button></form><p id="recoveryStatus" role="status"></p><button type="button" id="closeRecovery">닫기</button>';
+document.body.append(recoveryDialog);
+const recoveryForm=$('recoveryForm');
+recoveryOpen.onclick=()=>{recoveryForm.reset();recoveryForm.elements.room.value=$('room').value;recoveryForm.hidden=false;$('foundAccount').textContent=$('recoveryStatus').textContent='';recoveryDialog.showModal()};
+$('closeRecovery').onclick=()=>{recoveryForm.reset();recoveryDialog.close()};
+recoveryDialog.addEventListener('close',()=>recoveryForm.reset());
+async function recoverAccount(action){
+ const fields=recoveryForm.elements;
+ if(!fields.room.reportValidity()||!fields.code.reportValidity())return;
+ if(action==='recover'&&fields.pass.value!==fields.confirm.value){$('recoveryStatus').textContent='새 비밀번호가 서로 다릅니다.';return}
+ const buttons=[...recoveryForm.querySelectorAll('button')];buttons.forEach(b=>b.disabled=true);$('recoveryStatus').textContent='확인 중…';
+ try{
+  const r=await fetch('/api/accounts',{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({action,room:fields.room.value,code:fields.code.value,...(action==='recover'?{pass:fields.pass.value}:{})})});
+  const result=await readApiResponse(r);$('foundAccount').textContent='내 아이디: '+result.name;
+  $('recoveryStatus').textContent=action==='find'?'아이디를 확인했습니다. 비밀번호도 잊었다면 새 비밀번호를 설정하세요.':'비밀번호를 바꿨습니다. 창을 닫고 새 비밀번호로 입장하세요.';
+  if(action==='recover'){show('student');$('room').value=result.room;$('who').value=result.name;recoveryForm.reset();recoveryForm.hidden=true;sessionStorage.removeItem('roomSession')}
+ }catch(e){$('recoveryStatus').textContent=e.message}finally{buttons.forEach(b=>b.disabled=false)}
+}
+$('findAccount').onclick=()=>recoverAccount('find');recoveryForm.onsubmit=e=>{e.preventDefault();recoverAccount('recover')};
+// END RECOVERY UI
+
+</script></html>
