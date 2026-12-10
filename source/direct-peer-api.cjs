@@ -1,3 +1,18 @@
+function peerItems(review){
+ if(!review)return [];
+ if(Array.isArray(review.items))return review.items.map(v=>({...v}));
+ try{const data=JSON.parse(review.feedback);if(data?.format==='munjang-peer-items-v1'&&Array.isArray(data.items))return data.items;}catch{}
+ return review.feedback||review.quote?[{id:'legacy-1',quote:review.quote||'',feedback:review.feedback||''}]:[];
+}
+function packPeerItems(x,text,previous){
+ const deny=(status,message)=>{throw Object.assign(Error(message),{status})};
+ if(x.items===undefined&&peerItems(previous).length>1)deny(409,'여러 코멘트가 저장되어 있습니다. 화면을 새로고침한 뒤 수정하세요.');
+ const source=x.items===undefined?[{id:'legacy-1',quote:x.quote||'',feedback:x.feedback}]:x.items;
+ if(!Array.isArray(source)||source.length<1||source.length>30)deny(400,'코멘트는 1~30개까지 저장할 수 있습니다.');
+ const items=source.map((v,i)=>{if(!v||typeof v.quote!=='string'||typeof v.feedback!=='string')deny(400,'구절과 코멘트를 확인하세요.');const quote=v.quote.trim(),feedback=v.feedback.trim(),id=v.id||'comment-'+(i+1);if(typeof id!=='string'||id.length>80||!id||quote.length>1000||!feedback||feedback.length>4000||(quote&&!text.includes(quote)))deny(400,'본문 구절은 1,000자, 코멘트는 1~4,000자로 작성하세요.');const item={id,quote,feedback};if(v.start!==undefined||v.end!==undefined){if(!Number.isInteger(v.start)||!Number.isInteger(v.end)||v.start<0||v.end<=v.start||v.end>text.length||text.slice(v.start,v.end)!==quote)deny(400,'선택한 구절 위치를 다시 확인하세요.');item.start=v.start;item.end=v.end;}return item;});
+ if(new Set(items.map(v=>v.id)).size!==items.length||items.reduce((n,v)=>n+v.feedback.length+v.quote.length,0)>40000)deny(400,'코멘트가 중복되었거나 전체 40,000자를 넘었습니다.');
+ return {items,quote:items[0].quote,feedback:x.items===undefined?items[0].feedback:JSON.stringify({format:'munjang-peer-items-v1',items})};
+}
 const directPeerSchema=[
  'CREATE TABLE IF NOT EXISTS direct_peer_seen(request TEXT NOT NULL,student TEXT NOT NULL,version INTEGER NOT NULL,PRIMARY KEY(request,student))',
  'CREATE TABLE IF NOT EXISTS direct_peer_requests(id TEXT PRIMARY KEY,room TEXT NOT NULL,owner TEXT NOT NULL,reviewer TEXT NOT NULL,paper TEXT NOT NULL,revision INTEGER NOT NULL,layout_rev INTEGER NOT NULL,title TEXT NOT NULL,snapshot TEXT NOT NULL,created INTEGER NOT NULL,canceled INTEGER NOT NULL DEFAULT 0,completed INTEGER NOT NULL DEFAULT 0,quote TEXT NOT NULL DEFAULT \'\',feedback TEXT NOT NULL DEFAULT \'\',rev INTEGER NOT NULL DEFAULT 0)',
@@ -52,13 +67,12 @@ async function directPeerApi(x,s,db){
   if(!Number.isSafeInteger(x.version)||x.version<0||x.version>version||(row.owner===s.id&&!row.completed))deny(400,'확인한 알림 버전을 확인하세요.');
   await db.run('INSERT INTO direct_peer_seen(request,student,version) VALUES(?,?,?) ON CONFLICT(request,student) DO UPDATE SET version=MAX(version,excluded.version)',row.id,s.id,x.version);return {ok:true};
  }
- if(x.action==='directRead')return {...row,snapshot:JSON.parse(row.snapshot)};
+ if(x.action==='directRead')return {...row,items:peerItems(row),snapshot:JSON.parse(row.snapshot)};
  if(x.action!=='directSave')deny(400,'첨삭 요청을 확인하세요.');
  if(s.admin||row.reviewer!==s.id)deny(403,'지정된 동료만 첨삭을 작성할 수 있습니다.');
- const feedback=str(x.feedback,4000),quote=typeof x.quote==='string'?x.quote.trim():'';
- if(quote.length>1000||(quote&&!JSON.parse(row.snapshot).text.includes(quote)))deny(400,'원고 본문에 있는 구절을 1,000자 이내로 입력하세요.');
+ const {feedback,quote}=packPeerItems(x,JSON.parse(row.snapshot).text,row);
  if(!Number.isSafeInteger(x.rev)||x.rev<0)deny(400,'첨삭 상태를 새로고침하세요.');
  const result=await db.run('UPDATE direct_peer_requests SET quote=?,feedback=?,completed=?,rev=rev+1 WHERE id=? AND rev=? AND canceled=0',quote,feedback,Date.now(),row.id,x.rev);
  if(!(result.meta?.changes??result.changes))deny(409,'첨삭이 변경되었거나 요청이 취소되었습니다. 다시 열어 주세요.');return {rev:x.rev+1};
 }
-module.exports={directPeerSchema,directPeerApi};
+module.exports={directPeerSchema,directPeerApi,peerItems,packPeerItems};

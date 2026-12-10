@@ -107,7 +107,7 @@ function renderCoursePeers(a,data,card){
   courseEl('h4','내 원고에 받은 동료 의견',card);
   const incoming=peer.received.filter(t=>t.assignment===a.id);
   if(!incoming.length)courseEl('p','아직 완료된 동료 의견이 없습니다.',card);
-  for(const r of incoming){const section=courseEl('div',undefined,card);courseEl('p',r.reviewerName+' · '+courseKind(r.kind)+'에 대한 의견 · '+courseTime(r.completed),section);if(r.quote)courseEl('blockquote',r.quote,section);courseEl('p',r.feedback,section).className='courseText';}
+  for(const r of incoming){const section=courseEl('div',undefined,card);courseEl('p',r.reviewerName+' · '+courseKind(r.kind)+'에 대한 의견 · '+courseTime(r.completed),section);for(const item of peerItems(r)){if(item.quote)courseEl('blockquote',item.quote,section);courseEl('p',item.feedback,section).className='courseText';}}
  }
 }
 async function openPeerReview(a,task){
@@ -117,15 +117,7 @@ async function openPeerReview(a,task){
  renderRubricTable(result.rubric||defaultCourseRubric,root);
  const label=courseEl('label','배정된 제출본 (읽기 전용)',root),body=courseEl('textarea',undefined,label);body.value=[...manuscriptHeading(result.snapshot.layout),'',result.snapshot.text].join('\n');body.readOnly=true;body.rows=12;body.style.width='100%';
  const ids=[...new Set([...result.snapshot.text.matchAll(/〔(\d+)〕/g)].map(m=>m[1]))];courseEl('p',ids.map(id=>'〔'+id+'〕 '+(result.snapshot.notes[id]||'출처 미등록')).join('\n'),root).className='courseText';
- const form=courseEl('form',undefined,root);
- const ql=courseEl('label','의견을 남길 구절 (선택 사항)',form),quote=courseEl('textarea',undefined,ql);quote.value=result.review?.quote||'';quote.maxLength=1000;quote.rows=2;quote.style.width='100%';quote.readOnly=teacher;
- if(!teacher)courseButton(form,'선택 구절 가져오기',()=>{const selected=body.value.slice(body.selectionStart,body.selectionEnd);if(selected.length>1000)throw Error('1,000자 이내의 구절을 선택하세요.');quote.value=selected;});
- const fl=courseEl('label','동료에게 전할 의견',form),feedback=courseEl('textarea',undefined,fl);feedback.value=result.review?.feedback||'';feedback.required=true;feedback.maxLength=4000;feedback.rows=5;feedback.style.width='100%';feedback.readOnly=teacher;
- const status=courseEl('p',result.review?.completed?'첨삭 완료 · '+courseTime(result.review.completed):'아직 첨삭을 완료하지 않았습니다.',form);status.setAttribute('role','status');
- if(!teacher){courseEl('p','의견을 작성하고 완료 버튼을 누르면 원고 작성자와 교수자에게 보입니다. 입력 중인 내용은 자동 저장되지 않습니다.',form);
-  const submit=courseEl('button',result.review?.completed?'수정 저장·완료':'첨삭 저장·완료',form);submit.type='submit';
-  form.onsubmit=async e=>{e.preventDefault();submit.disabled=true;try{await api('course',{action:'peerSave',assignment:a.id,submission:task.submission,quote:quote.value,feedback:feedback.value});status.textContent='첨삭을 저장하고 완료했습니다.';submit.textContent='수정 저장·완료';await showCourse();}catch(error){status.textContent=error.message}finally{submit.disabled=false}};
- }
+ renderPeerComments({parent:root,body,text:result.snapshot.text,review:result.review,editable:!teacher,onSave:async items=>{await api('course',{action:'peerSave',assignment:a.id,submission:task.submission,items});await showCourse();}});
  if(!$('submissionDialog').open)$('submissionDialog').showModal();
 }
 async function openCoursePaper(id){
@@ -216,11 +208,10 @@ function demoCoursePeer(x,d,admin,save){
  const reviewer=admin?x.reviewer:'d0',task=round?.plan.tasks.find(t=>t.reviewer===reviewer&&t.submission===x.submission);
  if(!task)throw Error('배정된 첨삭만 열 수 있습니다.');
  const source=d.submissions.find(v=>v.id===task.submission),review=d.peerReviews.find(v=>v.assignment===x.assignment&&v.reviewer===reviewer&&v.submission===x.submission);
- if(x.action==='peerRead')return {...task,rubric:round.plan.rubric||defaultCourseRubric,snapshot:source.snapshot,created:source.created,review};
+ if(x.action==='peerRead')return {...task,rubric:round.plan.rubric||defaultCourseRubric,snapshot:source.snapshot,created:source.created,review:review?{...review,items:peerItems(review)}:null};
  if(admin)throw Error('학생만 첨삭을 작성할 수 있습니다.');
- if(!x.feedback?.trim()||x.feedback.length>4000)throw Error('의견을 4,000자 이내로 입력하세요.');
- if(x.quote&&(x.quote.length>1000||!source.snapshot.text.includes(x.quote.trim())))throw Error('제출본에 있는 구절을 입력하세요.');
- const value={assignment:x.assignment,reviewer,submission:x.submission,quote:x.quote.trim(),feedback:x.feedback.trim(),completed:Date.now()};if(review)Object.assign(review,value);else d.peerReviews.push(value);save();return {ok:true};
+ const {quote,feedback}=packPeerItems(x,source.snapshot.text,review);
+ const value={assignment:x.assignment,reviewer,submission:x.submission,quote,feedback,completed:Date.now()};if(review)Object.assign(review,value);else d.peerReviews.push(value);save();return {ok:true};
 }
 function renderRubricTable(criteria,parent){
  const section=courseEl('section',undefined,parent);courseEl('h4','과제 평가 기준표',section);

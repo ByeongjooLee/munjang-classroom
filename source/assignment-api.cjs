@@ -1,5 +1,5 @@
 const {deriveSchema,deriveManuscript}=require('./derive-manuscript-api.cjs');
-const {directPeerSchema,directPeerApi}=require('./direct-peer-api.cjs');
+const {directPeerSchema,directPeerApi,peerItems,packPeerItems}=require('./direct-peer-api.cjs');
 const assignmentSchema = [
  'CREATE INDEX IF NOT EXISTS papers_owner ON papers(owner)',
  ...deriveSchema,
@@ -40,7 +40,7 @@ async function peerOverview(s,db){
  for(const r of rounds){const plan=JSON.parse(r.plan);summary.push({assignment:r.assignment,created:r.created,members:s.admin?plan.members:plan.members.filter(m=>m.id===s.id)});
   for(const task of plan.tasks){const review=reviews.find(v=>v.assignment===r.assignment&&v.reviewer===task.reviewer&&v.submission===task.submission);
    if(s.admin||task.reviewer===s.id)tasks.push({...task,assignment:r.assignment,completed:review?.completed||0});
-   if(review?.completed&&(s.admin||task.owner===s.id))received.push({...task,assignment:r.assignment,...review});
+   if(review?.completed&&(s.admin||task.owner===s.id))received.push({...task,assignment:r.assignment,...review,items:peerItems(review)});
   }
  }
  return {rounds:summary,tasks,received};
@@ -91,10 +91,10 @@ async function assignmentApi(x,s,db) {
   if(!task)deny(403,'배정된 첨삭만 열 수 있습니다.');
   const row=await db.get('SELECT snapshot,created FROM submissions WHERE id=? AND assignment=?',submission,assignment);
   if(!row)deny(404,'제출본을 찾을 수 없습니다.');
-  if(action==='peerRead')return {...task,rubric:JSON.parse(round.plan).rubric||defaultCourseRubric,snapshot:JSON.parse(row.snapshot),created:row.created,review:(await db.get('SELECT quote,feedback,completed FROM course_peer_reviews WHERE assignment=? AND reviewer=? AND submission=?',assignment,reviewer,submission))||null};
+  const oldReview=(await db.get('SELECT quote,feedback,completed FROM course_peer_reviews WHERE assignment=? AND reviewer=? AND submission=?',assignment,reviewer,submission))||null;
+  if(action==='peerRead')return {...task,rubric:JSON.parse(round.plan).rubric||defaultCourseRubric,snapshot:JSON.parse(row.snapshot),created:row.created,review:oldReview?{...oldReview,items:peerItems(oldReview)}:null};
   if(s.admin)deny(403,'배정받은 학생만 첨삭을 작성할 수 있습니다.');
-  const feedback=str(x.feedback,4000),quote=typeof x.quote==='string'?x.quote.trim():'';
-  if(quote.length>1000||(quote&&!JSON.parse(row.snapshot).text.includes(quote)))deny(400,'제출본에 있는 구절을 1,000자 이내로 입력하세요.');
+  const {feedback,quote}=packPeerItems(x,JSON.parse(row.snapshot).text,oldReview);
   await db.run('INSERT INTO course_peer_reviews VALUES(?,?,?,?,?,?) ON CONFLICT(assignment,reviewer,submission) DO UPDATE SET quote=excluded.quote,feedback=excluded.feedback,completed=excluded.completed',assignment,s.id,submission,quote,feedback,Date.now());
   return {ok:true};
  }

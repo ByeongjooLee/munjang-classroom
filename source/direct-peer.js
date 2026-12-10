@@ -30,10 +30,8 @@ async function openDirectReview(id){
  courseEl('p','보낸 시점의 원고입니다. 본문은 읽기 전용이며 원본을 직접 수정하지 않습니다.',root);
  const label=courseEl('label','첨삭 요청 원고',root),body=courseEl('textarea',undefined,label);body.setAttribute('aria-label','첨삭 요청 원고');body.value=[...manuscriptHeading(r.snapshot.layout),'',r.snapshot.text].join('\n');body.readOnly=true;body.rows=12;body.style.width='100%';
  const ids=[...new Set([...r.snapshot.text.matchAll(/〔(\d+)〕/g)].map(m=>m[1]))];courseEl('p',ids.map(n=>'〔'+n+'〕 '+(r.snapshot.notes[n]||'출처 미등록')).join('\n'),root).style.whiteSpace='pre-wrap';
- const canWrite=!teacher&&r.reviewer===state.id&&!r.canceled,form=courseEl('form',undefined,root),ql=courseEl('label','의견을 남길 구절 (선택)',form),quote=courseEl('textarea',undefined,ql);quote.setAttribute('aria-label','지정 첨삭 구절');quote.value=r.quote;quote.maxLength=1000;quote.rows=2;quote.style.width='100%';quote.readOnly=!canWrite;
- if(canWrite)directButton(form,'선택 구절 가져오기',()=>{quote.value=body.value.slice(body.selectionStart,body.selectionEnd)});
- const fl=courseEl('label','동료에게 전할 의견',form),feedback=courseEl('textarea',undefined,fl);feedback.setAttribute('aria-label','지정 첨삭 의견');feedback.value=r.feedback;feedback.required=true;feedback.maxLength=4000;feedback.rows=5;feedback.style.width='100%';feedback.readOnly=!canWrite;
- if(canWrite){courseEl('p','저장·완료를 누르면 작성자와 교수자에게 의견이 보입니다. 입력 중인 내용은 자동 저장되지 않습니다.',form);const submit=courseEl('button',r.completed?'첨삭 수정 저장·완료':'첨삭 저장·완료',form);submit.type='submit';form.onsubmit=async e=>{e.preventDefault();submit.disabled=true;try{const result=await api('course',{action:'directSave',id:r.id,quote:quote.value,feedback:feedback.value,rev:r.rev});r.rev=result.rev;submit.textContent='첨삭 수정 저장·완료';$('directStatus').textContent='첨삭을 저장하고 완료했습니다.';}catch(error){$('directStatus').textContent=error.message}finally{submit.disabled=false}};}
+ const canWrite=!teacher&&r.reviewer===state.id&&!r.canceled;
+ renderPeerComments({parent:root,body,text:r.snapshot.text,review:r,editable:canWrite,onSave:async items=>{const result=await api('course',{action:'directSave',id:r.id,items,rev:r.rev});r.rev=result.rev;}});
  if(!teacher&&!r.canceled&&(r.reviewer===state.id||r.completed)){try{await api('course',{action:'directSeen',id:r.id,version:r.reviewer===state.id?0:r.rev});await refreshDirectNotifications(true);}catch{$('directStatus').textContent='원고를 열었습니다. 알림 읽음 처리는 연결 후 다시 확인해 주세요.';}}
 }
 $('peerTab').onclick=showDirectPeers;
@@ -71,7 +69,7 @@ function demoDirectPeer(x,d,admin){
  }
  const row=d.directRequests.find(r=>r.id===x.id&&(admin||r.owner===uid||r.reviewer===uid));if(!row)throw Error('첨삭 요청을 찾을 수 없습니다.');
  if(x.action==='directCancel'){if(admin||row.owner!==uid||row.completed)throw Error('내가 보낸 대기 중 요청만 취소할 수 있습니다.');row.canceled=Date.now();save();return {ok:true};}
- if(row.canceled&&!admin&&row.owner!==uid)throw Error('취소된 요청입니다.');if(x.action==='directSeen'){if(admin||!Number.isSafeInteger(x.version)||x.version<0||x.version>(row.reviewer===uid?0:row.rev)||(row.owner===uid&&!row.completed))throw Error('확인한 알림 버전을 확인하세요.');d.directSeen[row.id]=Math.max(d.directSeen[row.id]??-1,x.version);save();return {ok:true};}if(x.action==='directRead')return structuredClone(named(row));
- if(x.action==='directSave'){if(admin||row.reviewer!==uid)throw Error('지정된 동료만 첨삭할 수 있습니다.');if(x.rev!==row.rev)throw Error('첨삭이 변경되었습니다. 다시 열어 주세요.');const feedback=x.feedback?.trim(),quote=x.quote?.trim()||'';if(!feedback||feedback.length>4000||quote.length>1000||(quote&&!row.snapshot.text.includes(quote)))throw Error('의견과 본문 구절을 확인하세요.');Object.assign(row,{feedback,quote,completed:Date.now(),rev:row.rev+1});save();return {rev:row.rev};}throw Error('요청을 확인하세요.');
+ if(row.canceled&&!admin&&row.owner!==uid)throw Error('취소된 요청입니다.');if(x.action==='directSeen'){if(admin||!Number.isSafeInteger(x.version)||x.version<0||x.version>(row.reviewer===uid?0:row.rev)||(row.owner===uid&&!row.completed))throw Error('확인한 알림 버전을 확인하세요.');d.directSeen[row.id]=Math.max(d.directSeen[row.id]??-1,x.version);save();return {ok:true};}if(x.action==='directRead')return structuredClone({...named(row),items:peerItems(row)});
+ if(x.action==='directSave'){if(admin||row.reviewer!==uid)throw Error('지정된 동료만 첨삭할 수 있습니다.');if(x.rev!==row.rev)throw Error('첨삭이 변경되었습니다. 다시 열어 주세요.');const {feedback,quote}=packPeerItems(x,row.snapshot.text,row);Object.assign(row,{feedback,quote,completed:Date.now(),rev:row.rev+1});save();return {rev:row.rev};}throw Error('요청을 확인하세요.');
 }
 // END DIRECT PEER

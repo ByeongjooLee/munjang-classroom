@@ -64,6 +64,7 @@ try{
 const {default:vm}=await import('node:vm');
 const demoCode=fs.readFileSync('source/direct-peer.js','utf8').split('function demoDirectPeer(')[1];
 const context=vm.createContext({sessionStorage:{setItem(){}},structuredClone,revisionText:(events)=>events.reduce((text,e)=>text.slice(0,e.at)+e.add+text.slice(e.at+e.del),'')});
+vm.runInContext(fs.readFileSync('source/direct-peer-api.cjs','utf8').split('const directPeerSchema=')[0],context);
 vm.runInContext('function demoDirectPeer('+demoCode,context);
 const d={members:['d0','d1','d2'].map(id=>({id,owner:id,name:id+' · 원고'})),docs:['d0','d1','d2'].map(id=>({id,kind:'edits',rev:1,data:[{at:0,del:0,add:'체험 문장'}]}))};
 const demo=(x,admin=false)=>context.demoDirectPeer(x,d,admin);
