@@ -1,5 +1,8 @@
+const {deriveSchema,deriveManuscript}=require('./derive-manuscript-api.cjs');
 const {directPeerSchema,directPeerApi}=require('./direct-peer-api.cjs');
 const assignmentSchema = [
+ 'CREATE INDEX IF NOT EXISTS papers_owner ON papers(owner)',
+ ...deriveSchema,
  ...directPeerSchema,
  'CREATE TABLE IF NOT EXISTS manuscript_trash(paper TEXT PRIMARY KEY,deleted INTEGER NOT NULL)',
  'CREATE TABLE IF NOT EXISTS assignments(id TEXT PRIMARY KEY,room TEXT NOT NULL,title TEXT NOT NULL,prompt TEXT NOT NULL,min_chars INTEGER NOT NULL,max_chars INTEGER NOT NULL,due INTEGER,created INTEGER NOT NULL)',
@@ -46,6 +49,7 @@ async function assignmentApi(x,s,db) {
  const deny=(status,message)=>{throw Object.assign(Error(message),{status})};
  const str=(v,n)=>{if(typeof v!=='string'||!v.trim()||v.length>n)deny(400,'입력 내용을 확인하세요.');return v.trim()};
  const action=x.action||'list';
+ if(action==='deriveManuscript')return deriveManuscript(x,s,db);
  if(['directNotifications','directSeen','directList','directSend','directRead','directSave','directCancel'].includes(action))return directPeerApi(x,s,db);
  if(['trashList','trashMove','trashRestore'].includes(action)){
   if(action==='trashList')return {papers:await db.all('SELECT m.id,m.name,t.deleted FROM manuscript_trash t JOIN manuscripts m ON m.id=t.paper WHERE m.room=? AND (? OR m.owner=?) ORDER BY t.deleted DESC',s.room,+s.admin,s.id)};

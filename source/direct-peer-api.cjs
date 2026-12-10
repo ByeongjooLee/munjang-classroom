@@ -1,6 +1,8 @@
 const directPeerSchema=[
  'CREATE TABLE IF NOT EXISTS direct_peer_seen(request TEXT NOT NULL,student TEXT NOT NULL,version INTEGER NOT NULL,PRIMARY KEY(request,student))',
  'CREATE TABLE IF NOT EXISTS direct_peer_requests(id TEXT PRIMARY KEY,room TEXT NOT NULL,owner TEXT NOT NULL,reviewer TEXT NOT NULL,paper TEXT NOT NULL,revision INTEGER NOT NULL,layout_rev INTEGER NOT NULL,title TEXT NOT NULL,snapshot TEXT NOT NULL,created INTEGER NOT NULL,canceled INTEGER NOT NULL DEFAULT 0,completed INTEGER NOT NULL DEFAULT 0,quote TEXT NOT NULL DEFAULT \'\',feedback TEXT NOT NULL DEFAULT \'\',rev INTEGER NOT NULL DEFAULT 0)',
+ 'CREATE INDEX IF NOT EXISTS direct_peer_inbox ON direct_peer_requests(room,reviewer,canceled)',
+ 'CREATE INDEX IF NOT EXISTS direct_peer_outbox ON direct_peer_requests(room,owner,canceled)',
  'CREATE INDEX IF NOT EXISTS direct_peer_room ON direct_peer_requests(room,owner,reviewer)',
  'CREATE UNIQUE INDEX IF NOT EXISTS direct_peer_version ON direct_peer_requests(paper,reviewer,revision,layout_rev) WHERE canceled=0'
 ];
