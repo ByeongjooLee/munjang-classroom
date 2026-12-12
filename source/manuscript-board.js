@@ -54,20 +54,46 @@ let boardScope='',boardPins=new Set(),boardFrame=0,boardSignature='';
 function boardStorageKey(){return 'munjang-board:'+JSON.stringify([demoMode,teacher,state?.room,state?.id||'teacher']);}
 function saveBoardPreferences(){try{localStorage.setItem(boardStorageKey(),JSON.stringify({pins:[...boardPins],sort:$('boardSort').value,layout:$('boardLayout').value}));}catch{}}
 function updateBoardScope(){if(!state)return;const scope=boardStorageKey();if(scope!==boardScope){boardScope=scope;boardPins=new Set();$('boardSearch').value='';$('boardFilter').value='all';$('boardSort').value='recent';$('boardLayout').value='grid';try{const p=JSON.parse(localStorage.getItem(scope)||'{}');boardPins=new Set(Array.isArray(p.pins)?p.pins.filter(v=>typeof v==='string'):[]);if(['recent','name','title'].includes(p.sort))$('boardSort').value=p.sort;if(['grid','list','sections'].includes(p.layout))$('boardLayout').value=p.layout;}catch{}boardSignature='';}
- boardButton.textContent=teacher?'원고 보드':'내 원고 보드';$('all').textContent='원고 보드로 돌아가기';$('boardTitle').textContent=teacher?(state.title||'강의실')+'의 원고들':'내 원고 보드';$('boardDescription').textContent=teacher?'원고를 찾아 읽고, 필요한 곳에 피드백을 남겨 보세요.':'원고를 선택하거나 새로운 글을 시작하세요.';pinButton.textContent=boardPins.has(seat.value)?'★ 고정 해제 (내 기기)':'☆ 이 원고 고정 (내 기기)';pinButton.disabled=!seat.value;
+ boardButton.textContent=teacher?'원고 보드':'내 원고 보드';$('all').textContent='원고 보드로 돌아가기';$('boardTitle').textContent=teacher?'학생 원고 보드':'내 원고 보드';$('boardDescription').textContent=teacher?(state.title||'강의실')+' · '+$('identity').textContent:'원고를 선택하거나 새로운 글을 시작하세요.';pinButton.textContent=boardPins.has(seat.value)?'★ 고정 해제 (내 기기)':'☆ 이 원고 고정 (내 기기)';pinButton.disabled=!seat.value;
 }
 pinButton.onclick=()=>{if(!seat.value)return;boardPins.has(seat.value)?boardPins.delete(seat.value):boardPins.add(seat.value);saveBoardPreferences();updateBoardScope();for(const o of seat.options)queueTile(o.value);scheduleBoard();};
 function scheduleBoard(){if(!boardFrame)boardFrame=requestAnimationFrame(()=>{boardFrame=0;arrangeBoard();});}
 const boardStatusNames={empty:'작성 전',waiting:'피드백 없음',feedback:'피드백 있음'};
 function boardRow(id){const member=state?.members.find(m=>m.id===id),details=manuscriptDetails(get('layout',id)),edits=get('edits',id),snapshot=tileSnapshots.get(id);const text=snapshot?.text||'';const comments=get('comments',id).length,marks=get('correction',id).reduce((n,v)=>n+(v.items?.length||0),0);return {id,name:member?.name.split(' · ')[0]||'',title:details.title||member?.name.split(' · ').slice(1).join(' · ')||'제목 없는 글',author:details.author,text,updated:Number(edits.at(-1)?.time)||0,comments,marks,status:!text.trim()?'empty':comments+marks?'feedback':'waiting',source:!!$('tile'+id)?.classList.contains('pastePending'),pinned:boardPins.has(id)};}
-const basicTile=tile;tile=function(id){basicTile(id);const b=$('tile'+id),r=boardRow(id);b.classList.add('boardCard');b.dataset.paper=id;b.dataset.status=r.status;b.firstChild.textContent=r.title;let meta=b.querySelector('.boardCardMeta');if(!meta){meta=document.createElement('small');meta.className='boardCardMeta';b.insertBefore(meta,b.lastChild);}meta.textContent=[r.pinned?'★ 고정':'',r.name,r.author&&r.author!==r.name?'저자 '+r.author:'',boardStatusNames[r.status],r.source?'출처 확인':'',r.comments?'의견 '+r.comments:'',r.marks?'첨삭 '+r.marks:'',r.updated?new Date(r.updated).toLocaleDateString('ko-KR',{month:'short',day:'numeric'}):''].filter(Boolean).join(' · ');if(!teacher){
- const date=r.updated?new Date(r.updated).toLocaleDateString('ko-KR',{month:'short',day:'numeric'}):'';
- meta.textContent=[r.pinned?'★ 고정':'',r.source?'출처 확인':'',r.comments?'의견 '+r.comments:'',r.marks?'첨삭 '+r.marks:'',date,r.text.length+'자'].filter(Boolean).join(' · ');
- b.dataset.caption=r.status==='feedback'?'피드백 있음':r.status==='waiting'?'작성 중':'작성 전';
- }
+// Keep filter buttons mounted during background sync so keyboard focus is preserved.
+const statusFilters=['all','waiting','feedback','empty'].map(key=>{
+ const button=document.createElement('button');
+ button.type='button';
+ button.dataset.filter=key;
+ button.append(key==='all'?'전체':boardStatusNames[key],document.createElement('strong'));
+ button.onclick=()=>{
+  $('boardFilter').value=key;
+  scheduleBoard();
+ };
+ $('boardMetrics').append(button);
+ return button;
+});
+$('boardMetrics').setAttribute('role','group');
+const basicTile=tile;tile=function(id){basicTile(id);const b=$('tile'+id),r=boardRow(id);b.classList.add('boardCard');b.dataset.paper=id;b.dataset.status=r.status;b.firstChild.textContent=r.title;let meta=b.querySelector('.boardCardMeta');if(!meta){meta=document.createElement('small');meta.className='boardCardMeta';b.insertBefore(meta,b.lastChild);}const date=r.updated?new Date(r.updated).toLocaleDateString('ko-KR',{month:'short',day:'numeric'}):'';
+ const notes=[r.pinned?'★ 고정':'',r.source?'출처 확인':'',r.comments?'의견 '+r.comments:'',r.marks?'첨삭 '+r.marks:'',date,r.text.length+'자'];
+ if(teacher){
+  b.dataset.writer=r.name;
+  if(r.author&&r.author!==r.name)notes.unshift('저자 '+r.author);
+ }else delete b.dataset.writer;
+ meta.dataset.status=boardStatusNames[r.status];
+ meta.textContent=notes.filter(Boolean).join(' · ');
+ b.dataset.caption=!teacher&&r.status==='waiting'?'작성 중':boardStatusNames[r.status];
+ b.title=(teacher?r.name+' · ':'')+r.title+' · '+b.dataset.caption;
  b.setAttribute('aria-label',r.title+' · '+r.name+' · '+boardStatusNames[r.status]);scheduleBoard();};
 function arrangeBoard(){if(!state)return;updateBoardScope();const root=$('roster'),all=[...seat.options].map(o=>boardRow(o.value)),rows=boardSelect(all,{query:$('boardSearch').value,filter:$('boardFilter').value,sort:$('boardSort').value}),visible=new Set(rows.map(r=>r.id));
- const counts=Object.fromEntries(Object.keys(boardStatusNames).map(k=>[k,all.filter(r=>r.status===k).length]));$('boardMetrics').replaceChildren();for(const [label,count] of [['전체',all.length],['피드백 없음',counts.waiting],['피드백 있음',counts.feedback]]){const item=document.createElement('div'),n=document.createElement('strong'),t=document.createElement('small');n.textContent=count;t.textContent=label;item.append(n,t);$('boardMetrics').append(item);}
+ const counts=Object.fromEntries(Object.keys(boardStatusNames).map(k=>[k,all.filter(r=>r.status===k).length]));if(teacher){
+  for(const button of statusFilters){
+   const key=button.dataset.filter;
+   button.lastChild.textContent=pendingTiles.size&&key!=='all'?'…':key==='all'?all.length:counts[key];
+   button.setAttribute('aria-pressed',String($('boardFilter').value===key));
+  }
+  boardEmpty.textContent=all.length?'조건에 맞는 원고가 없습니다. 검색어나 필터를 바꿔 보세요.':'학생이 입장하면 이곳에 원고가 표시됩니다.';
+ }
  const building=pendingTiles.size>0;
  if(!teacher){
   const last=building?null:latestWritten(all);
