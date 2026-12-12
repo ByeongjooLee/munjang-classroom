@@ -70,4 +70,15 @@ body:not(.overview) .paperBar #all{display:none}
 }
 }
 @media print{.officeRibbon{display:none!important}}
+#proofDialog{width:min(670px,94vw);overflow-wrap:anywhere}
+#proofDialog .proofHead{position:sticky;top:-26px;background:white;padding:14px 0;display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);z-index:1}
+#proofDialog h2{margin:0}#proofDialog h3{font-size:15px;color:#205e64;margin:20px 0 8px}
+#proofDialog label{display:flex;align-items:baseline;gap:9px;padding:6px 0;font-size:14px}
+#proofDialog input{width:auto;accent-color:#205e64}
+#proofDialog button:has(strong){display:block;text-align:left;width:100%;margin:6px 0;padding:12px}
+#proofDialog button span{display:block;white-space:pre-wrap;max-height:6em;overflow:auto}
+#proofDialog mark{background:#fff0bd;color:#674311}
+del.proofChange{background:#ffe4df;color:#932e21}ins.proofChange{background:#d3f3e5;color:#125d49}
+#officeGroup5>button:first-child{background:#205e64;color:white}
+@media(max-width:420px){.focusWriting .officeMenus button{font-size:12px;padding-inline:1px}.officeMenus{gap:0}}
 /* END CLEAN INTERFACE */

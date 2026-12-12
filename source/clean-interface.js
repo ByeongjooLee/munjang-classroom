@@ -74,6 +74,10 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')for(const menu of do
   if(last!==word){index=-1;last=word}
   index=index<0?(step<0?positions.length-1:0):(index+step+positions.length)%positions.length;
   const at=positions[index];result.textContent=(index+1)+' / '+positions.length;
+  selectPassage(at,word);
+ }
+ function selectPassage(at,word){
+  const source=body.value;
   body.focus({preventScroll:true});body.setSelectionRange(at,at+word.length);
   const mirror=document.createElement('div'),style=getComputedStyle(body);
   mirror.style.cssText='position:absolute;visibility:hidden;white-space:pre-wrap;overflow-wrap:break-word;top:0;left:0;box-sizing:border-box';
@@ -106,18 +110,96 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')for(const menu of do
   if(i!==1)findBox.hidden=true;
   if(focus)menus[i].focus();
  }
- for(const [i,name] of ['파일','편집','보기','입력','서식'].entries()){
+ for(const [i,name] of ['파일','편집','보기','입력','서식','퇴고'].entries()){
   const button=action(row,name,()=>activate(i)),group=document.createElement('div');
   button.id='officeTab'+i;group.id='officeGroup'+i;group.className='officeGroup';
   button.setAttribute('role','tab');button.setAttribute('aria-controls',group.id);
   group.setAttribute('role','tabpanel');group.setAttribute('aria-labelledby',button.id);
   button.onkeydown=e=>{
-   const next={ArrowRight:(i+1)%5,ArrowLeft:(i+4)%5,Home:0,End:4}[e.key];
+   const next={ArrowRight:(i+1)%menus.length,ArrowLeft:(i+menus.length-1)%menus.length,Home:0,End:menus.length-1}[e.key];
    if(next!==undefined){e.preventDefault();activate(next,true)}
   };
   menus.push(button);groups.push(group);editorToolbar.append(group);
  }
- const [file,edit,view,input,format]=groups;
+ const [file,edit,view,input,format,proof]=groups;
+ const proofDialog=courseEl('dialog',undefined,document.body);
+ proofDialog.id='proofDialog';proofDialog.setAttribute('aria-labelledby','proofTitle');
+ const proofStatus=courseEl('small','',proof);proofStatus.setAttribute('role','status');
+ function proofKey(){return 'munjang-proof:'+JSON.stringify([demoMode,state.room,state.id,teacher,seat.value])}
+ const memory=new Map();
+ function proofData(){
+  const k=proofKey();
+  if(!memory.has(k)){
+   let data={};
+   try{data=JSON.parse(sessionStorage.getItem(k))||{}}catch{}
+   memory.set(k,data);
+  }
+  return memory.get(k);
+ }
+ function remember(data){
+  memory.set(proofKey(),data);
+  try{sessionStorage.setItem(proofKey(),JSON.stringify(data))}
+  catch{proofStatus.textContent='현재 화면에서만 유지됩니다.'}
+ }
+ function baseline(){
+  const base=proofData().base,events=get('edits');
+  return base&&base.count<=events.length&&events[base.count-1]?.time===base.time?base.count:0;
+ }
+ function proofLabel(){
+  if(!seat.value){proofStatus.textContent='원고를 선택하세요.';return}
+  const count=baseline();
+  proofStatus.textContent=count?'기준 · '+count+'단계 (이 탭)':'비교 기준을 먼저 표시해 두세요.';
+ }
+ function openProof(){
+  if(!seat.value||composing)return;
+  stopReplay();
+  const key=proofKey(),text=body.value,items=proofIssues(text,notes),data=proofData();
+  proofDialog.replaceChildren();
+  const head=courseEl('div',undefined,proofDialog);head.className='proofHead';
+  courseEl('h2','퇴고 점검',head).id='proofTitle';action(head,'닫기',()=>proofDialog.close());
+  courseEl('p','현재 본문에서 다시 읽을 곳을 찾습니다. 긴 문장(80자 이상), 바로 반복한 낱말, 연속 공백, 내용 없는 각주를 표시합니다. 의도한 표현은 그대로 두세요.',proofDialog);
+  const checks=['글의 중심 생각이 첫 문단과 결말에 드러나는가?','문단의 순서와 연결이 자연스러운가?','주장에 근거가 있고 인용한 곳에 출처를 밝혔는가?','소리 내어 읽고 어색한 표현과 군더더기를 다듬었는가?'];
+  const progress=courseEl('h3','',proofDialog);progress.setAttribute('role','status');
+  const update=()=>progress.textContent='스스로 확인 · '+checks.filter((_,i)=>data.checks?.[i]).length+' / '+checks.length;
+  update();
+  const boxes=checks.map((label,i)=>{
+   const line=courseEl('label',undefined,proofDialog),box=courseEl('input',undefined,line);box.type='checkbox';box.checked=!!data.checks?.[i];line.append(document.createTextNode(label));
+   box.onchange=()=>{if(key!==proofKey())return;(data.checks??=[])[i]=box.checked;remember(data);update()};return box;
+  });
+  action(proofDialog,'체크 초기화',()=>{if(key!==proofKey())return;data.checks=[];boxes.forEach(b=>b.checked=false);remember(data);update()});
+  courseEl('small',' 이 탭에서 원고별로 유지됩니다.',proofDialog);
+  const heading=courseEl('h3','다시 읽을 곳 · '+items.length,proofDialog);
+  if(!items.length)courseEl('p','네 가지 점검 항목에 해당하는 부분이 없습니다.',proofDialog);
+  const list=courseEl('div',undefined,proofDialog);let offset=0;
+  const more=action(proofDialog,'더 보기',renderMore);
+  function renderMore(){
+   for(const item of items.slice(offset,offset+30)){
+    const button=action(list,'',()=>{
+     if(key!==proofKey()||text!==body.value){heading.textContent='원고가 바뀌었습니다. 점검을 다시 열어 주세요.';return}
+     proofDialog.close();selectPassage(item.start,item.quote);
+    });
+    courseEl('strong',item.label,button);
+    const start=Math.max(0,item.start-16),end=Math.min(text.length,item.start+item.quote.length+16);
+    const snippet=courseEl('span',undefined,button);snippet.append(document.createTextNode(text.slice(start,item.start)));
+    courseEl('mark',item.quote.trim()?item.quote:'␣␣',snippet);snippet.append(document.createTextNode(text.slice(item.start+item.quote.length,end)));
+   }
+   offset+=30;more.hidden=offset>=items.length;
+  }
+  renderMore();proofDialog.showModal();proofDialog.scrollTop=0;
+ }
+ action(proof,'퇴고 점검',openProof);
+ action(proof,'현재 글을 기준으로',()=>{
+  if(!seat.value||composing)return;
+  const events=get('edits'),count=pos??events.length;
+  if(!count||!body.value.trim()){proofStatus.textContent='본문을 작성한 뒤 기준을 표시하세요.';return}
+  const data=proofData();data.base={count,time:events[count-1].time};remember(data);proofLabel();
+ });
+ action(proof,'수정 전후 비교',()=>{
+  if(!seat.value)return;
+  const count=baseline();openRevisionComparison();
+  if(count){$('revisionFrom').value=String(count);drawRevisionComparison()}
+ });
+ proof.append(proofStatus);
  const daily=writingTools.firstElementChild;
  view.append(panel,feedbackToggle,bigButton,a4Button,daily);
  edit.append(findButton);
@@ -150,7 +232,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')for(const menu of do
  let roleMode;
  const syncRibbon=syncManuscriptDetails;
  syncManuscriptDetails=()=>{
-  syncRibbon();
+  syncRibbon();proofLabel();
   if(roleMode!==teacher){roleMode=teacher;activate(teacher?2:3)}
   newDoc.hidden=studentFormat.hidden=teacher;teacherFormat.hidden=feedbackEntry.hidden=!teacher;
   const layout=get('layout');

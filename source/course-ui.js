@@ -140,11 +140,12 @@ async function showSubmissionVersions(a,name,versions){
  async function render(){const seq=++generation;summary.textContent='불러오는 중';try{
   const results=await Promise.all(selectors.map(s=>api('course',{action:'snapshot',id:s.value})));
   if(seq!==generation)return;
-  const [a,b]=results.map(r=>r.snapshot),d=revisionRegion(a.text,b.text);
-  for(let i=0;i<2;i++){bodies[i].replaceChildren(document.createTextNode(d.prefix));const changed=i?d.added:d.removed;if(changed)courseEl('mark',changed,bodies[i]);bodies[i].append(document.createTextNode(d.suffix));
+  const [a,b]=results.map(r=>r.snapshot);
+  const difference=renderRevisionRuns(a.text,b.text,bodies[0],bodies[1]);
+  for(let i=0;i<2;i++){
    const snapshot=results[i].snapshot,ids=[...new Set([...snapshot.text.matchAll(/〔(\d+)〕/g)].map(m=>m[1]))];notes[i].textContent=[...manuscriptHeading(snapshot.layout),'',...ids.map(id=>'〔'+id+'〕 '+(snapshot.notes[id]||'출처 미등록'))].join('\n');
   }
-  summary.textContent=a.text===b.text?'두 제출본의 본문이 같습니다.':'처음 달라진 곳부터 마지막 달라진 곳까지 표시합니다. 저장된 제출본은 읽기 전용입니다.';
+  summary.textContent=difference+' 저장된 제출본은 읽기 전용입니다.';
  }catch(e){if(seq===generation)summary.textContent=e.message}}
  selectors.forEach(s=>s.onchange=render);if(!$('submissionDialog').open)$('submissionDialog').showModal();await render();
 }
