@@ -249,3 +249,8 @@
 - verify-peer-comments.mjs: Worker/로컬에서 기존 의견 보존, 반복 구절 위치, 작성자·교수자 열람, 수정·삭제, 권한·입력 검증, 구형 클라이언트/동시 수정 보호, 과제 받은 의견 확인. 기존 course/revisions/feedback/saving/direct-peer/manuscript-details 검사 통과. 브라우저 체험판 두 구절 코멘트 저장 후 재열람 확인.
 
 - 운영 배포 76e18392: 기존 munjang-classroom.pages.dev/editor 응답이 생성 편집 화면과 일치함을 확인.
+
+## 문서 탭과 편집 도구 (2026-12-12)
+- 이음오피스(https://github.com/pblsketch/openoffice 및 https://ieumoffice.com/)의 탭·서식 도구·옆 패널 구성을 참고해 clean-interface.js/css에서 독립 구현. 외부 코드, 문서 엔진, AI 서비스 연결 없음.
+- 현재 화면에서 연 원고 최대 6편을 탭으로 표시하며 기존 원고 전환 절차를 사용한다. 새로고침 시 초기화. 본문 찾기와 피드백 패널 접기, 넓은 화면 서식 도구 제공. 검색어는 서버로 보내지 않는다.
+- 학생 체험판 한국어 검색 및 패널 접기, 교수자 체험판 원고 탭 전환과 본문 일치 확인.

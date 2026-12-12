@@ -6,4 +6,34 @@
 .teacher-ui aside{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:32px}.teacher-ui #review>small{margin-top:0}.paperDetails+hr{display:none}#roster span{overflow:hidden;display:-webkit-box;-webkit-line-clamp:6;-webkit-box-orient:vertical}#roster b{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
 @media(max-width:760px){.teacher-ui aside{grid-template-columns:1fr;gap:20px}}
 .paperBar .uiMenu>.uiMenuPanel{left:0;right:auto}
+@media screen{
+body.student-ui:not(.overview) #identity{display:none}
+body:not(.overview){--canvas:#eef2f4;--line:#d8e1e5;--accent:#205e64}
+header.appHeader{padding-block:10px}nav.paperBar{padding-block:8px;background:white;gap:7px}
+.paperBar button,.paperBar summary,.paperBar select,.headerActions button,.headerActions summary{font-size:13px;padding:6px 10px}
+.documentStrip,.paperSearch{display:flex;align-items:center;gap:6px;padding:6px 3% 0;background:#e4ebee;border-bottom:1px solid #ccd8dd}
+.documentTabs{display:flex;min-width:0;flex:1;overflow:auto;gap:4px;scrollbar-width:thin;position:relative}
+.documentStrip button,.paperSearch button{flex:none;font-size:13px;padding:6px 12px;border:0;background:transparent;border-radius:6px}
+.documentTabs button{max-width:min(320px,45vw);text-overflow:ellipsis;overflow:hidden;white-space:nowrap;border-radius:7px 7px 0 0;padding:10px 16px}
+.documentStrip button:hover,.paperSearch button:hover{background:#f6fafb}
+.documentTabs [aria-current]{background:white;color:#164f56;box-shadow:inset 0 3px #28777b;font-weight:700}
+.paperSearch{padding-block:7px;justify-content:flex-end;flex-wrap:wrap;background:white}
+.paperSearch input{padding:6px 10px;width:min(250px,85vw)}.paperSearch span{color:#265d63}
+.overview .documentStrip,.overview .paperSearch,.inActivity .documentStrip,.inActivity .paperSearch,.paperSearch[hidden],.panelClosed main aside{display:none!important}
+body.student-ui.panelClosed:not(.showFeedback) main{grid-template-columns:minmax(0,920px)}
+body:not(.overview) main{justify-content:center;gap:18px;padding-top:18px}
+main article{border-radius:4px;box-shadow:0 3px 12px #2338480c}
+main aside{border-radius:9px;background:white}
+.paperIntro,article>h1+hr,.paperIntro+hr{display:none}
+.paperDetails{margin:4px 0 10px}
+.editorToolbar{background:#f5f8fa;border:1px solid var(--line);border-radius:7px;padding:7px;margin:0 0 20px}
+.editorToolbar #tools{gap:4px}.editorToolbar #tools>button,.editorToolbar #tools>summary{background:transparent;border-color:transparent}
+.editorToolbar #tools>button:hover{background:#dfebee}
+.editorToolbar #tools>label{border-left:1px solid #ccd9df;padding-left:10px;font-size:12px}
+.editorToolbar #tools>select,.editorToolbar #tools>label select{font-size:12px;padding:5px 6px}
+.editorToolbar [hidden]{display:none!important}
+@media(min-width:901px){.student-ui:not(.showFeedback) main aside{position:sticky;top:14px;max-height:calc(100dvh - 28px);overflow:auto}}
+@media(max-width:650px){.documentStrip{flex-wrap:wrap;padding:4px 12px}.documentTabs{flex-basis:100%}.documentTabs button{max-width:72vw}.documentStrip>button{padding:5px 8px}.paperSearch{justify-content:flex-start}.paperBar .uiMenu>.uiMenuPanel{max-width:86vw}.editorToolbar .uiMenu>.uiMenuPanel{left:auto;right:0}}
+}
+@media print{.documentStrip,.paperSearch{display:none!important}}
 /* END CLEAN INTERFACE */
