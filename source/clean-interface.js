@@ -6,8 +6,8 @@ const headerActions=document.createElement('div');headerActions.className='heade
 const classroomMenu=uiDetails('강의실 메뉴');headerActions.append(classroomMenu.root);classroomMenu.panel.append($('accounts'),$('bankTab'),$('quizTab'),$('demoSwitch'),$('role'));headerActions.append($('net'));
 const paperActions=uiDetails('원고 도구');appNav.append(paperActions.root);paperActions.panel.append(writingTools);
 const exportMenu=uiDetails('내려받기');appNav.append(exportMenu.root);exportMenu.panel.append($('fileFormat').closest('label'),$('downloadPaper'),$('exportMsg'));$('downloadPaper').textContent='파일 내려받기';
-const editorToolbar=document.createElement('div');editorToolbar.className='editorToolbar';editorToolbar.setAttribute('aria-label','글쓰기 도구');paperArticle.querySelector('.paperInput').before(editorToolbar);editorToolbar.append($('tools'));
-const formatMenu=uiDetails('서식');$('tools').append(formatMenu.root);formatMenu.panel.append($('fontSize').closest('label'),$('align'),$('indent'),$('outdent'));
+const editorToolbar=document.createElement('div');editorToolbar.className='editorToolbar';editorToolbar.setAttribute('aria-label','글쓰기 도구');
+
 $('para').textContent='문단';$('quote').textContent='인용';$('foot').textContent='각주';
 const titleDetails=uiDetails('제목·저자·목차','paperDetails');detailsPanel.before(titleDetails.root);titleDetails.panel.append(detailsPanel);
 paperArticle.querySelector('h1').id='paperHeading';paperArticle.querySelector('h1+p').classList.add('paperIntro');paperArticle.querySelector('h1+p').textContent='생각을 문장으로, 문장을 나의 글로.';
@@ -82,7 +82,10 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')for(const menu of do
   const marker=document.createElement('span');marker.textContent=word[0];mirror.append(marker);document.body.append(mirror);
   const y=marker.offsetTop;mirror.remove();body.scrollTop=Math.max(0,y-body.clientHeight/2);
   const screenY=body.getBoundingClientRect().top+y-body.scrollTop;
-  if(screenY<100||screenY>innerHeight-60)window.scrollBy(0,screenY-innerHeight/2);
+  if(screenY<ribbon.offsetHeight+12||screenY>innerHeight-60){
+   const delta=screenY-(innerHeight+ribbon.offsetHeight)/2;
+   if(document.body.classList.contains('focusWriting'))paperArticle.scrollTop+=delta;else window.scrollBy(0,delta);
+  }
  }
  query.oninput=()=>{index=-1;result.textContent=''};
  findBox.onsubmit=e=>{e.preventDefault();findMatch(1)};
@@ -91,12 +94,69 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')for(const menu of do
  const sync=syncManuscriptDetails;syncManuscriptDetails=()=>{sync();updateTabs()};
  new MutationObserver(updateTabs).observe(seat,{childList:true});
  seat.addEventListener('change',updateTabs);
- const wide=matchMedia('(min-width: 1100px)');
- function arrangeFormat(){
-  const target=wide.matches?$('tools'):formatMenu.panel;
-  target.append($('fontSize').closest('label'),$('align'),$('indent'),$('outdent'));
-  formatMenu.root.hidden=wide.matches;
+ const ribbon=document.createElement('div'), row=document.createElement('div');
+ ribbon.className='officeRibbon';row.className='officeMenus';row.setAttribute('role','tablist');row.setAttribute('aria-label','원고 편집 메뉴');
+ strip.after(ribbon);ribbon.append(row,editorToolbar,findBox);
+ const menus=[],groups=[];
+ function activate(i,focus=false){
+  menus.forEach((button,j)=>{
+   button.setAttribute('aria-selected',String(i===j));button.tabIndex=i===j?0:-1;
+   groups[j].hidden=i!==j;
+  });
+  if(i!==1)findBox.hidden=true;
+  if(focus)menus[i].focus();
  }
- wide.addEventListener('change',arrangeFormat);arrangeFormat();
+ for(const [i,name] of ['파일','편집','보기','입력','서식'].entries()){
+  const button=action(row,name,()=>activate(i)),group=document.createElement('div');
+  button.id='officeTab'+i;group.id='officeGroup'+i;group.className='officeGroup';
+  button.setAttribute('role','tab');button.setAttribute('aria-controls',group.id);
+  group.setAttribute('role','tabpanel');group.setAttribute('aria-labelledby',button.id);
+  button.onkeydown=e=>{
+   const next={ArrowRight:(i+1)%5,ArrowLeft:(i+4)%5,Home:0,End:4}[e.key];
+   if(next!==undefined){e.preventDefault();activate(next,true)}
+  };
+  menus.push(button);groups.push(group);editorToolbar.append(group);
+ }
+ const [file,edit,view,input,format]=groups;
+ const daily=writingTools.firstElementChild;
+ view.append(panel,feedbackToggle,bigButton,a4Button,daily);
+ edit.append(findButton);
+ action(edit,'본문 전체 선택',()=>{body.focus();body.select()});
+ action(edit,'처음으로',()=>{body.focus();body.setSelectionRange(0,0);body.scrollTop=0;body.scrollIntoView({block:'start'})});
+ action(edit,'끝으로',()=>{body.focus();body.setSelectionRange(body.value.length,body.value.length);body.scrollTop=body.scrollHeight;body.scrollIntoView({block:'end'})});
+ input.append($('tools'));
+ action(input,'제목·저자·목차',()=>{titleDetails.root.open=true;titleDetails.root.scrollIntoView({block:'center'});$('manuscriptTitle').focus({preventScroll:true})});
+ const feedbackEntry=action(input,'교수자 의견 작성',()=>{
+  if(document.body.classList.contains('focusWriting'))toggleBigWriting();
+  if(document.body.classList.contains('panelClosed'))panel.click();
+  $('msg').focus();$('msg').scrollIntoView({block:'center'});
+ });
+ const studentFormat=document.createElement('div'),teacherFormat=document.createElement('span');
+ studentFormat.className='formatControls';format.append(studentFormat,teacherFormat);
+ studentFormat.append($('fontSize').closest('label'),$('align'),$('indent'),$('outdent'));
+ const newDoc=action(file,'새 글쓰기',()=>$('newPaper').click());
+ action(file,'원고 보드',()=>{if(document.body.classList.contains('focusWriting'))toggleBigWriting();$('openBoard').click()});
+ const fileTools=document.createElement('div');fileTools.className='fileTools';file.append(fileTools);
+ const exitFocus=action(ribbon,'큰 창 닫기',toggleBigWriting);exitFocus.className='exitFocus';
+ function arrangeFile(){
+  const board=document.body.classList.contains('overview');
+  for(const menu of [paperActions,exportMenu]){
+   const target=board?menu.root:fileTools;
+   if(menu.panel.parentElement!==target){menu.root.open=false;target.append(menu.panel)}
+   menu.root.hidden=!board;
+  }
+ }
+ new MutationObserver(arrangeFile).observe(document.body,{attributes:true,attributeFilter:['class']});arrangeFile();
+ let roleMode;
+ const syncRibbon=syncManuscriptDetails;
+ syncManuscriptDetails=()=>{
+  syncRibbon();
+  if(roleMode!==teacher){roleMode=teacher;activate(teacher?2:3)}
+  newDoc.hidden=studentFormat.hidden=teacher;teacherFormat.hidden=feedbackEntry.hidden=!teacher;
+  const layout=get('layout');
+  teacherFormat.textContent='학생 원고 서식 · '+(layout[1]||18)+' px · '+({left:'왼쪽',right:'오른쪽',center:'가운데'}[layout[0]]||'왼쪽')+' 정렬 (읽기 전용)';
+ };
+ activate(3);
+ new ResizeObserver(()=>{if(ribbon.offsetHeight)document.documentElement.style.setProperty('--ribbon-height',ribbon.offsetHeight+'px')}).observe(ribbon);
 }
 // END CLEAN INTERFACE

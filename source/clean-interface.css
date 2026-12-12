@@ -32,8 +32,42 @@ main aside{border-radius:9px;background:white}
 .editorToolbar #tools>label{border-left:1px solid #ccd9df;padding-left:10px;font-size:12px}
 .editorToolbar #tools>select,.editorToolbar #tools>label select{font-size:12px;padding:5px 6px}
 .editorToolbar [hidden]{display:none!important}
-@media(min-width:901px){.student-ui:not(.showFeedback) main aside{position:sticky;top:14px;max-height:calc(100dvh - 28px);overflow:auto}}
+@media(min-width:901px){.student-ui:not(.showFeedback) main aside{position:sticky;top:calc(var(--ribbon-height,95px) + 14px);max-height:calc(100dvh - var(--ribbon-height,95px) - 28px);overflow:auto}}
 @media(max-width:650px){.documentStrip{flex-wrap:wrap;padding:4px 12px}.documentTabs{flex-basis:100%}.documentTabs button{max-width:72vw}.documentStrip>button{padding:5px 8px}.paperSearch{justify-content:flex-start}.paperBar .uiMenu>.uiMenuPanel{max-width:86vw}.editorToolbar .uiMenu>.uiMenuPanel{left:auto;right:0}}
 }
 @media print{.documentStrip,.paperSearch{display:none!important}}
+@media screen{
+html{scroll-padding-top:calc(var(--ribbon-height,95px) + 12px)}
+.officeRibbon{position:sticky;top:0;z-index:65;background:#fff;border-bottom:1px solid #cbd8dd;box-shadow:0 3px 8px #1535420a}
+.overview .officeRibbon,.inActivity .officeRibbon,.officeRibbon .exitFocus,.focusWriting .writingExit{display:none!important}
+.officeMenus{display:flex;align-items:stretch;gap:4px;padding:0 3%;border-bottom:1px solid var(--line)}
+.officeMenus button{min-width:62px;border:0;border-radius:0;background:white;font-weight:600;padding:9px 14px;color:#486064}
+.officeMenus button:hover{background:#eef5f5}
+.officeMenus [aria-selected=true]{color:#165f60;box-shadow:inset 0 -3px #257977;background:#eff7f6}
+.officeRibbon .editorToolbar,.teacher-ui .officeRibbon .editorToolbar{display:block;border:0;border-radius:0;background:#f8fafb;margin:0;padding:7px 3%}
+.officeGroup,.officeGroup #tools,.officeGroup .fileTools,.officeGroup .uiMenuPanel,.officeGroup .workspaceTools,.officeGroup .formatControls{display:flex;gap:6px;align-items:center;flex-wrap:wrap;width:auto;min-width:0}
+.officeGroup{min-height:35px;max-height:32dvh;overflow:auto;padding:2px}
+.officeGroup button,.officeGroup select,.officeGroup label{font-size:13px;padding:5px 10px;max-width:100%;white-space:normal}
+.officeGroup label{display:flex;align-items:center;gap:6px;padding:0;min-width:0}
+.officeGroup select{min-width:0}
+.officeGroup .workspaceTools button,.officeGroup #tools>button{padding:5px 10px;background:white;border:1px solid var(--line)}
+.officeGroup button:hover,.officeGroup #tools>button:hover{background:#e5f1f1}
+.officeGroup #downloadPaper{background:#205e64;color:white}
+.officeGroup #exportMsg:empty{display:none}
+.officeRibbon button:focus-visible{outline-offset:-3px}
+.focusWriting .officeRibbon{position:fixed;inset:0 0 auto;z-index:1010}
+.focusWriting main article:first-of-type{top:var(--ribbon-height,95px);scroll-padding-top:12px}
+.focusWriting .officeRibbon .exitFocus{display:block!important;position:absolute;right:3%;top:4px;font-size:12px;padding:4px 8px}
+.officeGroup .fileTools,.officeGroup .fileTools .uiMenuPanel,.officeGroup .fileTools .workspaceTools{display:contents}
+body:not(.overview) .paperBar #all{display:none}
+@media(max-width:600px){
+.officeMenus{gap:0;padding:0 6px}.officeMenus button{min-width:0;flex:1;font-size:13px;padding:9px 3px}
+.focusWriting .officeMenus{padding-right:85px}
+.officeRibbon .editorToolbar{padding:5px 10px}
+.officeGroup button,.officeGroup select,.officeGroup #tools>button,.officeGroup .workspaceTools button{padding:5px 8px;font-size:12px}
+.officeGroup,.officeGroup #tools,.officeGroup .formatControls{gap:4px}
+.officeGroup #fileFormat{max-width:62vw}
+}
+}
+@media print{.officeRibbon{display:none!important}}
 /* END CLEAN INTERFACE */
