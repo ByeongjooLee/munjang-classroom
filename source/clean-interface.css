@@ -81,4 +81,12 @@ body:not(.overview) .paperBar #all{display:none}
 del.proofChange{background:#ffe4df;color:#932e21}ins.proofChange{background:#d3f3e5;color:#125d49}
 #officeGroup5>button:first-child{background:#205e64;color:white}
 @media(max-width:420px){.focusWriting .officeMenus button{font-size:12px;padding-inline:1px}.officeMenus{gap:0}}
+#proofOverview{width:min(720px,94vw)}
+#proofOverview .proofHead{display:flex;align-items:center;justify-content:space-between}
+#proofOverview input{width:100%;padding:10px;margin-bottom:10px}
+#proofOverview button:has(strong){display:flex;flex-wrap:wrap;justify-content:space-between;gap:6px;text-align:left;width:100%;margin:6px 0;overflow-wrap:anywhere}
+#proofOverview button span{color:#225e60;font-size:13px}
+#proofDialog label select{max-width:100%;min-width:0}
+#proofDialog input:disabled{opacity:1}
+#proofDialog .proofSave{display:block;color:#205e64}
 /* END CLEAN INTERFACE */

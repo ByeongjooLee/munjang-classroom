@@ -126,48 +126,109 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')for(const menu of do
  proofDialog.id='proofDialog';proofDialog.setAttribute('aria-labelledby','proofTitle');
  const proofStatus=courseEl('small','',proof);proofStatus.setAttribute('role','status');
  function proofKey(){return 'munjang-proof:'+JSON.stringify([demoMode,state.room,state.id,teacher,seat.value])}
- const memory=new Map();
- function proofData(){
-  const k=proofKey();
-  if(!memory.has(k)){
-   let data={};
-   try{data=JSON.parse(sessionStorage.getItem(k))||{}}catch{}
-   memory.set(k,data);
-  }
-  return memory.get(k);
+ function proofData(id=seat.value){
+  const d=get('proof',id)[0];
+  return d?structuredClone(d):{checks:[false,false,false,false],bases:[],updated:0};
  }
  function remember(data){
-  memory.set(proofKey(),data);
-  try{sessionStorage.setItem(proofKey(),JSON.stringify(data))}
-  catch{proofStatus.textContent='현재 화면에서만 유지됩니다.'}
+  if(teacher||locked||!seat.value||!put('proof',[{...data,updated:Date.now()}])){
+   alert('퇴고 기록을 저장하지 못했습니다. 연결과 원고를 확인하세요.');return false;
+  }
+  proofLabel();return true;
  }
- function baseline(){
-  const base=proofData().base,events=get('edits');
-  return base&&base.count<=events.length&&events[base.count-1]?.time===base.time?base.count:0;
+ function validBases(id=seat.value){
+  const events=get('edits',id);
+  return proofData(id).bases.filter(v=>events[v.count-1]?.time===v.time);
+ }
+ function baseline(){return validBases().at(-1)?.count||0}
+ function migrateProof(){
+  if(teacher||!seat.value||get('proof').length)return;
+  try{
+   const old=JSON.parse(sessionStorage.getItem(proofKey())||'null');
+   if(!old)return;
+   const data=proofData(),base=old.base;
+   data.checks=data.checks.map((_,i)=>old.checks?.[i]===true);
+   if(base?.count>0&&Number.isSafeInteger(base.time)&&get('edits')[base.count-1]?.time===base.time)data.bases.push({count:base.count,time:base.time,at:base.time});
+   if(data.bases.length||data.checks.some(Boolean))remember(data);
+  }catch{}
  }
  function proofLabel(){
   if(!seat.value){proofStatus.textContent='원고를 선택하세요.';return}
-  const count=baseline();
-  proofStatus.textContent=count?'기준 · '+count+'단계 (이 탭)':'비교 기준을 먼저 표시해 두세요.';
+  const count=baseline(),data=proofData();
+  proofStatus.textContent=(count?'기준 '+count+'단계':'기준 미지정')+' · 점검 '+data.checks.filter(Boolean).length+'/4';
  }
+ function compareProof(count){
+  openRevisionComparison();
+  if(count){$('revisionFrom').value=String(count);drawRevisionComparison()}
+ }
+ function proofSummary(id){
+  const data=proofData(id),base=validBases(id).at(-1);
+  return '점검 '+data.checks.filter(Boolean).length+'/4 · '+(base?'기준 이후 편집 기록 '+(get('edits',id).length-base.count)+'건':'기준 미지정');
+ }
+ const overviewDialog=courseEl('dialog',undefined,document.body);overviewDialog.id='proofOverview';
+ overviewDialog.setAttribute('aria-label','학생 퇴고 현황');
+ function showProofOverview(){
+  if(!teacher)return;
+  overviewDialog.replaceChildren();
+  const head=courseEl('div',undefined,overviewDialog);head.className='proofHead';
+  courseEl('h2','학생 퇴고 현황',head);action(head,'닫기',()=>overviewDialog.close());
+  courseEl('p','체크는 학생의 자기 점검입니다. 편집 기록에는 입력과 삭제 등이 포함됩니다. 원고를 선택하면 기준별 변경 내용을 확인할 수 있습니다.',overviewDialog);
+  const filter=courseEl('input',undefined,overviewDialog);filter.type='search';filter.placeholder='학생 이름 또는 원고 제목';filter.setAttribute('aria-label',filter.placeholder);
+  const rows=courseEl('div',undefined,overviewDialog);
+  function populate(){
+   rows.replaceChildren();
+   for(const option of seat.options){
+    const id=option.value,title=manuscriptDetails(get('layout',id)).title;
+    const label=option.text+(title&&!option.text.includes(title)?' · '+title:'');
+    if(!label.toLowerCase().includes(filter.value.trim().toLowerCase()))continue;
+    const button=action(rows,'',()=>{
+     if(feedbackSending||!Array.from(seat.options).some(o=>o.value===id))return;
+     overviewDialog.close();seat.value=id;change();overview(false);activate(5);openProof();
+    });
+    courseEl('strong',label,button);courseEl('span',proofSummary(id),button);
+   }
+   if(!rows.childElementCount)courseEl('p','해당하는 원고가 없습니다.',rows);
+  }
+  filter.oninput=populate;populate();overviewDialog.showModal();
+ }
+ const rosterProof=action(appNav,'학생 퇴고 현황',showProofOverview);rosterProof.hidden=true;
  function openProof(){
   if(!seat.value||composing)return;
   stopReplay();
-  const key=proofKey(),text=body.value,items=proofIssues(text,notes),data=proofData();
+  const paperKey=proofKey(),text=body.value,items=proofIssues(text,notes),data=proofData();
   proofDialog.replaceChildren();
   const head=courseEl('div',undefined,proofDialog);head.className='proofHead';
-  courseEl('h2','퇴고 점검',head).id='proofTitle';action(head,'닫기',()=>proofDialog.close());
+  courseEl('h2',teacher?'학생 퇴고 기록':'퇴고 점검',head).id='proofTitle';action(head,'닫기',()=>proofDialog.close());
+  courseEl('strong',seat.selectedOptions[0]?.text||'원고',proofDialog);
+  const fmt=t=>new Date(t).toLocaleString('ko-KR',{timeZone:'Asia/Seoul'});
+  const summary=courseEl('p','',proofDialog);
+  const bases=validBases().reverse();
+  if(bases.length){
+   const label=courseEl('label','비교할 기준 ',proofDialog),select=courseEl('select',undefined,label);
+   for(const v of bases)select.append(new Option(fmt(v.at)+' · '+v.count+'단계',String(v.count)));
+   action(proofDialog,'선택한 기준과 최신 글 비교',()=>{if(paperKey===proofKey()){proofDialog.close();compareProof(Number(select.value))}});
+  }else if(teacher)action(proofDialog,'작성 이력에서 두 시점 비교',()=>{if(paperKey===proofKey()){proofDialog.close();openRevisionComparison()}});
   courseEl('p','현재 본문에서 다시 읽을 곳을 찾습니다. 긴 문장(80자 이상), 바로 반복한 낱말, 연속 공백, 내용 없는 각주를 표시합니다. 의도한 표현은 그대로 두세요.',proofDialog);
   const checks=['글의 중심 생각이 첫 문단과 결말에 드러나는가?','문단의 순서와 연결이 자연스러운가?','주장에 근거가 있고 인용한 곳에 출처를 밝혔는가?','소리 내어 읽고 어색한 표현과 군더더기를 다듬었는가?'];
   const progress=courseEl('h3','',proofDialog);progress.setAttribute('role','status');
-  const update=()=>progress.textContent='스스로 확인 · '+checks.filter((_,i)=>data.checks?.[i]).length+' / '+checks.length;
+  const update=()=>{
+   const updated=proofData().updated;
+   summary.textContent=proofSummary(seat.value)+(updated?' · 마지막 점검/기준 변경 '+fmt(updated):' · 저장된 퇴고 기록 없음');
+   progress.textContent='스스로 확인 · '+data.checks.filter(Boolean).length+' / '+checks.length;
+  };
   update();
   const boxes=checks.map((label,i)=>{
-   const line=courseEl('label',undefined,proofDialog),box=courseEl('input',undefined,line);box.type='checkbox';box.checked=!!data.checks?.[i];line.append(document.createTextNode(label));
-   box.onchange=()=>{if(key!==proofKey())return;(data.checks??=[])[i]=box.checked;remember(data);update()};return box;
+   const line=courseEl('label',undefined,proofDialog),box=courseEl('input',undefined,line);box.type='checkbox';box.disabled=teacher;box.checked=!!data.checks?.[i];line.append(document.createTextNode(label));
+   box.onchange=()=>{if(teacher||paperKey!==proofKey())return;const next=proofData();next.checks[i]=box.checked;if(remember(next))data.checks=next.checks;boxes.forEach((b,j)=>b.checked=data.checks[j]);update()};return box;
   });
-  action(proofDialog,'체크 초기화',()=>{if(key!==proofKey())return;data.checks=[];boxes.forEach(b=>b.checked=false);remember(data);update()});
-  courseEl('small',' 이 탭에서 원고별로 유지됩니다.',proofDialog);
+  if(!teacher)action(proofDialog,'체크 초기화',()=>{if(paperKey!==proofKey())return;const next=proofData();next.checks.fill(false);if(remember(next)){data.checks=next.checks;boxes.forEach(b=>b.checked=false);update()}});
+  courseEl('small',teacher?'학생이 직접 표시한 항목입니다. 읽기 전용입니다.':demoMode?'체험 기록은 현재 탭에만 저장됩니다.':'원고별로 자동 저장되며 교수자가 확인할 수 있습니다.',proofDialog);
+  if(!teacher){
+   const pending=courseEl('small','',proofDialog);pending.className='proofSave';pending.setAttribute('role','status');
+   const refreshSave=()=>{pending.textContent=queue.has(key('proof'))?'퇴고 기록 저장 대기 · '+$('net').textContent:proofData().updated?'퇴고 기록 저장됨':''};
+   const observer=new MutationObserver(refreshSave);observer.observe($('net'),{childList:true,subtree:true,characterData:true});
+   proofDialog.addEventListener('close',()=>observer.disconnect(),{once:true});refreshSave();
+  }
   const heading=courseEl('h3','다시 읽을 곳 · '+items.length,proofDialog);
   if(!items.length)courseEl('p','네 가지 점검 항목에 해당하는 부분이 없습니다.',proofDialog);
   const list=courseEl('div',undefined,proofDialog);let offset=0;
@@ -175,7 +236,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')for(const menu of do
   function renderMore(){
    for(const item of items.slice(offset,offset+30)){
     const button=action(list,'',()=>{
-     if(key!==proofKey()||text!==body.value){heading.textContent='원고가 바뀌었습니다. 점검을 다시 열어 주세요.';return}
+     if(paperKey!==proofKey()||text!==body.value){heading.textContent='원고가 바뀌었습니다. 점검을 다시 열어 주세요.';return}
      proofDialog.close();selectPassage(item.start,item.quote);
     });
     courseEl('strong',item.label,button);
@@ -187,17 +248,21 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')for(const menu of do
   }
   renderMore();proofDialog.showModal();proofDialog.scrollTop=0;
  }
- action(proof,'퇴고 점검',openProof);
- action(proof,'현재 글을 기준으로',()=>{
+ const inspectProof=action(proof,'퇴고 점검',openProof);
+ const setProof=action(proof,'현재 글을 기준으로',()=>{
+  if(teacher)return;
   if(!seat.value||composing)return;
   const events=get('edits'),count=pos??events.length;
   if(!count||!body.value.trim()){proofStatus.textContent='본문을 작성한 뒤 기준을 표시하세요.';return}
-  const data=proofData();data.base={count,time:events[count-1].time};remember(data);proofLabel();
+  const data=proofData(),time=events[count-1].time;
+  if(!Number.isSafeInteger(time)||time<=0){proofStatus.textContent='작성 시각이 없는 기록입니다. 본문 수정 후 기준을 표시하세요.';return}
+  data.bases=data.bases.filter(v=>v.count!==count);
+  if(data.bases.length>=100){proofStatus.textContent='비교 기준은 원고별 최대 100개입니다.';return}
+  data.bases.push({count,time,at:Date.now()});remember(data);
  });
  action(proof,'수정 전후 비교',()=>{
   if(!seat.value)return;
-  const count=baseline();openRevisionComparison();
-  if(count){$('revisionFrom').value=String(count);drawRevisionComparison()}
+  compareProof(baseline());
  });
  proof.append(proofStatus);
  const daily=writingTools.firstElementChild;
@@ -232,7 +297,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')for(const menu of do
  let roleMode;
  const syncRibbon=syncManuscriptDetails;
  syncManuscriptDetails=()=>{
-  syncRibbon();proofLabel();
+  syncRibbon();migrateProof();proofLabel();setProof.hidden=teacher;rosterProof.hidden=!teacher;inspectProof.textContent=teacher?'학생 퇴고 기록':'퇴고 점검';
   if(roleMode!==teacher){roleMode=teacher;activate(teacher?2:3)}
   newDoc.hidden=studentFormat.hidden=teacher;teacherFormat.hidden=feedbackEntry.hidden=!teacher;
   const layout=get('layout');

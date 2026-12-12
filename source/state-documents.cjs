@@ -10,4 +10,13 @@ async function selectStateDocs(s,db,after,known){
  for(let i=0;i<selected.length;i+=80){const ids=selected.slice(i,i+80).map(d=>d.cursor);rows.push(...await db.all('SELECT rowid AS cursor,* FROM docs WHERE rowid IN ('+ids.map(()=>'?').join(',')+') ORDER BY rowid',...ids));}
  return rows;
 }
-module.exports={selectStateDocs};
+function validProofDocument(raw){
+ if(typeof raw!=='string'||raw.length>16000)return false;
+ let docs;try{docs=JSON.parse(raw)}catch{return false}
+ const stamp=n=>Number.isSafeInteger(n)&&n>0&&n<8640000000000000;
+ if(!Array.isArray(docs)||docs.length!==1)return false;
+ const d=docs[0];
+ return !!d&&Object.keys(d).length===3&&stamp(d.updated)&&Array.isArray(d.checks)&&d.checks.length===4&&d.checks.every(v=>typeof v==='boolean')
+  &&Array.isArray(d.bases)&&d.bases.length<=100&&d.bases.every(v=>v&&Object.keys(v).length===3&&Number.isSafeInteger(v.count)&&v.count>0&&stamp(v.time)&&stamp(v.at));
+}
+module.exports={selectStateDocs,validProofDocument};
