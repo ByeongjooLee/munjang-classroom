@@ -64,6 +64,12 @@ body.focusWriting{overflow:hidden}.focusWriting main article:first-of-type{posit
 
 
 
+
+
+
+
+
+
 /* BEGIN CLEAN INTERFACE */
 :root{--paper:#fff;--canvas:#f5f6f4;--text:#263b38;--muted:#6f7c78;--line:#dfe5e1;--accent:#245e50;--soft:#edf4f0}body{background:var(--canvas);color:var(--text);font:14px/1.6 'Malgun Gothic',sans-serif}button,select,input,textarea{font:inherit}button,select{border:1px solid var(--line);border-radius:8px;padding:8px 12px;color:var(--text);background:white}button:hover,summary:hover{background:var(--soft)}button:disabled{opacity:.5;cursor:default}button:focus-visible,summary:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid #6b9d8e;outline-offset:3px}input,textarea{border:1px solid var(--line);border-radius:8px}button.active,#send,#markBtn,#enter{background:var(--accent);border-color:var(--accent);color:white}h1,h2,h3{letter-spacing:-.035em}h2{font-size:17px}small{color:var(--muted)}header.appHeader{padding:16px 3%;background:white;color:var(--text);border-bottom:1px solid var(--line);gap:20px;justify-content:flex-start}header strong{font:700 25px Batang,serif;letter-spacing:-.1em}header>span{color:var(--muted);font-size:13px}.headerActions{display:flex;gap:8px;align-items:center;margin-left:auto}#net{font-size:12px;max-width:250px;overflow-wrap:anywhere}#courseTab{background:var(--accent);color:white;border-color:var(--accent)}nav.paperBar{padding:12px 3%;gap:10px;background:var(--canvas);border-bottom:1px solid var(--line)}#identity{font-weight:400;font-size:12px;color:var(--muted);order:5;margin-left:auto}#seat{max-width: min(410px,70vw);background:white}.uiMenu{position:relative;display:inline-block}.uiMenu>summary{list-style:none;cursor:pointer;border:1px solid var(--line);border-radius:8px;padding:8px 13px;background:white;white-space:nowrap}.uiMenu>summary::after{content:'⌄';margin-left:10px;color:var(--muted)}summary::-webkit-details-marker{display:none}.uiMenu>.uiMenuPanel{position:absolute;top:calc(100% + 8px);right:0;z-index:80;min-width:225px;padding:12px;background:white;border:1px solid var(--line);box-shadow:0 12px 35px #203c3620;border-radius:12px;display:flex;flex-direction:column;gap:8px}.uiMenu:not([open])>.uiMenuPanel{display:none}.uiMenuPanel label{display:flex;flex-direction:column;gap:6px}.workspaceTools{display:flex;flex-direction:column;gap:6px}.workspaceTools button{text-align:left}.paperBar #newPaper{font-weight:600}main{max-width:1460px;margin:auto;padding:28px 3%;gap:24px;grid-template-columns:minmax(0,860px) 290px;align-items:start}article{min-width:0;border:1px solid var(--line);border-radius:14px;padding:36px 40px;box-shadow:0 3px 14px #253a3304}article h1{font:700 28px/1.5 Batang,serif;margin:10px 0 8px}.paperIntro{font-size:13px;color:var(--muted);margin:0 0 24px}article>hr{border:0;border-top:1px solid var(--line);margin:24px 0}.paperDetails{margin:20px 0}.paperDetails>summary,.replayDetails>summary,.logDetails>summary,.guideDetails>summary,.colorDetails>summary{cursor:pointer;font-weight:600;font-size:13px;padding:10px 0;color:#49665d}.paperDetails>.uiMenuPanel{padding-top:8px}.manuscriptDetails{margin:0;border:0;background:var(--canvas);padding:18px}.manuscriptDetails legend{display:none}.manuscriptDetails label{font-size:12px;color:var(--muted)}.manuscriptDetails input,.manuscriptDetails textarea{background:white;color:var(--text)}.editorToolbar{margin:0 -8px 14px;padding:10px 8px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}#tools{display:flex;gap:6px;align-items:center;flex-wrap:wrap}.editorToolbar button,.editorToolbar summary{padding:6px 10px;font-size:13px}.editorToolbar .uiMenuPanel{left:0;right:auto}#body{outline:none!important;min-height:440px}.colorDetails{margin-top:16px}.colorDetails>summary{color:var(--muted);font-weight:400;font-size:12px}aside{border:1px solid var(--line);border-radius:14px;padding:22px;min-width:0}aside h2{margin-top:10px}#comments{color:#315a53;font-size:14px}#review>small{display:block;margin:14px 0}#msg{min-height:130px;margin:12px 0;resize:vertical}#send{width:100%}#bankPick{width:100%;margin:8px 0}#bankOpen{font-size:12px;border:0;background:transparent;color:var(--accent)}#feedbackSendStatus{font-size:12px;overflow-wrap:anywhere}.replayDetails{border-top:1px solid var(--line);margin-top:22px;padding-top:10px}.replayDetails .uiMenuPanel>h2{display:none}.replayDetails button{font-size:12px;margin:3px}#line{width:100%}#ev{font-size:12px;color:var(--muted)}.teacher-ui .marking main,.marking main{grid-template-columns:repeat(2,minmax(0,1fr))}.marking aside{grid-column:1/-1;max-width:none}.student-ui:not(.showFeedback) main{grid-template-columns:minmax(0,860px) 290px}.student-ui:not(.showFeedback) #correction{display:none}.student-ui:not(.showFeedback) aside{grid-column:auto}.teacher-ui #feedbackView{display:none}.teacher-ui .editorToolbar{display:none}#markTools>p{font-size:13px;color:var(--muted)}#markTools button{margin:3px}#correctionVersions{margin:18px 0;padding:12px;background:var(--soft);border-radius:8px;display:flex;gap:8px;flex-wrap:wrap;align-items:center}#correctionVersions button{font-size:12px}#markedCopy{min-height:440px}#roster{max-width:1500px;margin:auto;padding:24px 3%;gap:16px;grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}#roster button{height:215px;padding:18px;border:1px solid var(--line);border-radius:12px;gap:12px;background:white;box-shadow:0 3px 12px #20382e05}#roster b{font-size:13px;font-weight:600}#roster span{font:14px/1.9 Batang,serif;color:#53625c}#roster button.pastePending,#roster button.pastePending span{background:white;color:#6e3434}#roster button.pastePending{border:1px solid var(--line);border-top:3px solid #b96d67}#roster button.revisedPaste{border-left:3px solid #9271ae}#roster.compact{display:none}#stats{background:transparent;color:var(--muted);font-size:12px;max-width:1400px;margin:auto;padding:8px 3% 24px}#writingLog{max-width:1370px;border:1px solid var(--line);border-radius:12px;padding:14px 24px;margin:0 auto 32px}dialog{border:1px solid var(--line);border-radius:16px;padding:26px;box-shadow:0 24px 80px #162d3233;max-height:88dvh;overflow:auto}dialog::backdrop{background:#132e344d;backdrop-filter:blur(2px)}dialog h2{font-size:22px;margin:0 0 16px}dialog button{margin:3px}dialog label{font-size:13px}#courseContent section{border-color:var(--line);border-radius:12px}#courseContent th,#courseContent td{padding:12px}#courseContent th{background:var(--soft)}.focusWriting main article:first-of-type{inset:16px max(16px,calc((100vw - 1000px)/2));padding:32px 7%;border-radius:12px}.focusWriting .editorToolbar{display:block}.focusWriting .writingExit{margin-bottom:12px}.focusWriting .paperIntro{display:none}
 @media(max-width:900px){header.appHeader{gap:12px}header>span{display:none}.headerActions{gap:6px}#net{max-width:140px}main,.marking main,.student-ui:not(.showFeedback) main{grid-template-columns:1fr}aside,.student-ui:not(.showFeedback) aside{grid-column:1/-1}article{padding:28px}#roster{grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}}
@@ -201,6 +207,85 @@ body.overview{background:radial-gradient(ellipse at 12% 0,#dcece9,transparent 50
 #proofOverview .proofEntry button:has(strong){background:transparent;border:none;display:grid;margin:0;padding:6px;text-align:left}
 #proofOverview .proofEntry button+button{color:white;background:#205e64;font-size:13px}
 @media(max-width:480px){#proofOverview .proofEntry{grid-template-columns:1fr;gap:0}}
+header strong:first-child::before,.entryBrand::before{content:"";display:inline-block;vertical-align:middle;width:26px;height:26px;margin:-4px 10px 0 0;border-radius:8px;background:linear-gradient(135deg,transparent 44%,white 45% 55%,transparent 56%) center/16px 16px no-repeat,#146956}
+
+.studentActions,.studentTrash{display:none}
+body.student-ui{background:#f3f6f5;color:#213a36}
+.student-ui .appHeader{background:white;border-bottom:1px solid #e3ebe7}
+.student-ui .appHeader strong:first-child{font:800 22px sans-serif;color:#153f36;letter-spacing:-1px}
+.student-ui #peerNotificationBanner{margin:0;width:100%;padding:6px 3%;border:0;border-radius:0;background:#fff5df;color:#80521c;font-size:12px}
+.student-ui.overview .paperBar,.student-ui #boardMetrics,.student-ui .paperIntro,.student-ui .documentStrip:has(.documentTabs button:only-child){display:none!important}
+.student-ui #boardHero{position:relative;padding:26px 3% 0;gap:14px;grid-template-columns:minmax(0,1fr)}
+.student-ui .boardIntro{padding:28px 34px 78px;border-radius:22px;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20800%20320%22%3E%3Ccircle%20fill%3D%22%23fff4bf%22%20cx%3D%22497%22%20cy%3D%22142%22%20r%3D%2268%22/%3E%3Cpath%20fill%3D%22%2395c9bb%22%20d%3D%22M0%20305Q124%20224%20259%20249T525%20205T800%20124V320H0%22/%3E%3Cpath%20fill%3D%22%23579b89%22%20d%3D%22M0%20295Q197%20167%20398%20250T800%20203V320H0%22/%3E%3Cpath%20fill%3D%22%23287468%22%20d%3D%22M0%20320Q215%20260%20309%20284T566%20254T800%20219V320H0%22/%3E%3Cg%20stroke%3D%22%23174f48%22%20stroke-width%3D%224%22%20fill%3D%22none%22%20stroke-linecap%3D%22round%22%3E%3Cpath%20d%3D%22M301%20116q10-3%2020%208%204-13%2018-15m13-25q9-4%2016%204%204-9%2014-12m175%2014q10-4%2018%204%204-10%2013-12%22/%3E%3C/g%3E%3Cpath%20fill%3D%22%23fff8df%22%20d%3D%22M592%20234v-41l24-23%2025%2023v41%22/%3E%3Cpath%20fill%3D%22%23d47651%22%20d%3D%22m586%20196%2030-31%2030%2031h-8l-22-22-22%2022%22/%3E%3Cpath%20fill%3D%22%23164f46%22%20d%3D%22M610%20234v-22h12v22M661%20224l14-83%2014%2083m-5-2%2012-61%2012%2061M167%20252l12-75%2012%2075%22/%3E%3Cpath%20fill%3D%22%23184e49%22%20d%3D%22M232%20320Q475%20305%20574%20250T800%20242V320%22/%3E%3C/svg%3E") right bottom/auto 100% no-repeat,linear-gradient(110deg,#dff1e7,#cdeae3);color:#154e43}
+.student-ui .boardEyebrow{color:#32695e}
+.student-ui #boardTitle{font:800 31px/1.3 sans-serif;color:#173f38;letter-spacing:-1.6px;margin:6px 0}
+.student-ui #boardDescription{color:#325e56;max-width:55%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin:0}
+.student-ui .studentActions{display:flex;gap:8px;grid-area:1/1;align-self:end;justify-self:start;margin:0 0 24px 34px}
+.student-ui .boardIntro{grid-area:1/1}
+.studentActions button{border:0;border-radius:12px;font-weight:700;padding:9px 17px;color:#17493e}
+.studentActions #startPaper,.student-ui #openBoard{background:#146956;color:white}
+.studentActions #startPaper:hover,.student-ui #openBoard:hover{background:#0e5043}
+.student-ui .boardControls{background:transparent;border:0;box-shadow:none;padding:0;gap:9px;align-items:center}
+.student-ui .boardControls label{font-size:0;gap:0;min-width:0}
+.student-ui .boardControls :is(input,select,button){font-size:13px;border-radius:12px}
+.student-ui .boardControls button{background:transparent;border-color:transparent;color:#38594f}
+.student-ui .boardControls button:hover{background:white}
+.student-ui .studentTrash{display:block}
+.student-ui #boardResults{color:#52685f}
+.student-ui #roster button.boardCard{background:white;border-radius:18px;box-shadow:0 3px 8px #16352e08;gap:10px;padding:22px;border-top:1px solid #dfe8e4}
+.student-ui #roster button.boardCard:hover{box-shadow:0 10px 30px #173f3617}
+.student-ui #roster .boardCard b{font:700 19px/1.4 sans-serif;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100%}
+.student-ui #roster:not([data-layout=list]) .boardCard:before{content:attr(data-caption);width:auto;height:auto;background:#f2effc;color:#604d91;border-radius:7px;padding:4px 9px;font:600 12px sans-serif;align-self:start;margin:0}
+.student-ui #roster:not([data-layout=list]) .boardCard[data-status=feedback]:before{background:#dcf4e8;color:#12614f}
+.student-ui #roster:not([data-layout=list]) .boardCard[data-status=empty]:before{background:#edf1f3;color:#465a65}
+.student-ui #roster:not([data-layout=list]) .boardCardMeta{order:3;margin-top:auto;border-top:1px solid #edf0ee;width:100%;padding-top:12px;color:#576c64;font-size:12px}
+.student-ui #roster:not([data-layout=list]) .boardCard span{font:14px/1.75 sans-serif;-webkit-line-clamp:4;overflow-wrap:anywhere}
+.student-ui .paperBar{background:white;padding-block:6px;border-color:#edf1ef}
+.student-ui .officeRibbon{border-color:#dae5df;box-shadow:0 3px 10px #12392c06}
+.student-ui .officeRibbon .editorToolbar{background:#fff;padding-block:5px}
+.student-ui .officeMenus{background:white}
+.student-ui .officeMenus button[aria-selected=true]{color:#146956;background:#e7f5ef;border-radius:9px;border-color:transparent}
+.student-ui article,.student-ui aside{border-radius:18px;border-color:#e0e9e4;box-shadow:0 4px 16px #14352c06}
+.student-ui #paperHeading{margin:0 0 14px;font-size:27px;overflow-wrap:anywhere}
+.student-ui .paperDetails>summary{color:#3b665b;font-size:13px}
+@media(min-width:1050px){.student-ui .officeRibbon{display:flex;align-items:center;flex-wrap:wrap}.student-ui .officeRibbon .editorToolbar{flex:1;min-width:480px;padding-inline:12px}.student-ui .officeMenus{padding-right:12px;border:0}.student-ui .paperSearch{width:100%}}
+@media(max-width:860px){.student-ui .boardControls .boardSearch{flex-basis:100%}.student-ui .boardControls select{max-width:100%}.student-ui .boardIntro{background-size:auto 145px,cover;background-position:right -75px bottom,center}.student-ui #boardDescription{max-width:65%}}
+@media(max-width:590px){.student-ui #boardHero{padding:14px 14px 0}.student-ui .boardIntro{padding:20px 18px 110px;background-size:auto 90px,cover;background-position:right bottom,center}.student-ui .studentActions{margin:0 0 55px 18px}.student-ui #boardTitle{font-size:25px}.student-ui #boardDescription{max-width:100%;font-size:12px}.student-ui .boardControls label:not(.boardSearch){flex:1 1 28%}.student-ui .boardControls select{padding:5px;font-size:12px}.student-ui .boardControls button{height:32px;padding:4px}.student-ui .boardControls{gap:5px}.student-ui #roster{padding:12px 14px}.student-ui #roster[data-layout=sections]{display:block}.student-ui .appHeader{gap:6px}.student-ui .paperBar #seat{min-width:0;max-width:100%}}
+
+.student-ui #peerNotificationBanner{margin:0!important;max-width:100%!important;padding:6px 3%!important;border:0!important;border-radius:0!important;text-align:center!important}
+.student-ui #memoTools:has(+ #comments:not(:has(*))){display:none}
+#createManuscript{width:min(410px,92vw);padding:26px;border:0;border-radius:20px;color:#183d37;box-shadow:0 18px 55px #14362e20}
+#createManuscript::backdrop{background:#14362e55}
+#createManuscript h2{margin:0 0 22px;font:700 22px sans-serif}
+#createManuscript input{display:block;width:100%;margin:8px 0;padding:12px;border:1px solid #ccdcd6;border-radius:10px}
+#createManuscript p{color:#a43a26}
+#createManuscript form>div{display:flex;justify-content:end;gap:8px;margin-top:22px}
+#createManuscript button[type=submit]{background:#146956;color:white}
+@media(max-width:680px){
+.student-ui header.appHeader{display:grid;grid-template-columns:auto auto minmax(0,1fr);gap:8px;padding:10px 14px}
+.student-ui .headerActions{display:contents}
+.student-ui .appHeader>span{display:none}
+.student-ui #net{grid-area:1/2;text-align:right;overflow-wrap:anywhere}
+.student-ui .appHeader strong:first-child{font-size:19px}
+.student-ui .appHeader .headerActions{max-width:none}
+
+.student-ui .appHeader strong:first-child{grid-column:1/3}
+.student-ui .appHeader #net{grid-column:3}
+.student-ui .headerActions>.uiMenu{justify-self:end}
+.student-ui .headerActions>button,.student-ui .headerActions summary{font-size:12px;padding:6px 8px;white-space:nowrap}
+.student-ui #boardSort{font-size:11px}
+.student-ui #boardFilter{font-size:11px}
+.student-ui #boardHero .boardControls label:has(#boardSort){flex-grow:1.6}
+.student-ui .paperBar #seat{flex:1}
+}
+@media(max-width:590px){.student-ui .boardIntro{background-size:auto 74px,cover}}
+
+.student-ui .documentStrip{background:#f4f7f5;border-color:#e0eae6}
+.student-ui .documentTabs button{border-radius:10px 10px 0 0}
+.student-ui #roster[data-layout=list] .boardCard:before{display:none}
+.student-ui #roster .boardCard b{display:block}
+.student-ui #boardHero .boardIntro{min-width:0}
+@media(max-width:680px){.student-ui .documentTabs{scrollbar-width:thin}.student-ui .documentTabs button{font-size:12px;padding:6px 10px}}
 /* END MANUSCRIPT BOARD */
 </style>
 <header><strong>문장실</strong><span>국어 글쓰기 실습실</span><button id="demoSwitch" hidden>교수자 체험</button><button id="peerTab" hidden>동료 첨삭</button><button hidden id="bankTab">자주 쓰는 피드백</button><button id="courseTab">과제·제출</button><button id="quizTab">학습퀴즈</button><small id="net" role="status"></small><button id="role">나가기</button></header><div id="activities" hidden><button id="back">원고로 돌아가기</button><h1 id="actTitle"></h1><div id="actContent"></div><p role="status" id="actStatus"></p></div><nav><button id="newPaper" hidden>새 글쓰기</button><button id="accounts" hidden>학생 계정·복구 관리</button><b id="identity"></b><button hidden id="switchUser">학생 전환</button><select id="seat" aria-label="원고 선택"></select><span id="tools"><button id="para">¶ 문단 나누기</button> <button id="quote">“ ” 직접인용</button> <button id="foot">¹ 각주</button> <label>글자 크기 <select id="fontSize" aria-label="원고 글자 크기"><option value="12">12 px</option><option value="14">14 px</option><option value="16">16 px</option><option value="18">18 px</option><option value="20">20 px</option><option value="22">22 px</option><option value="24">24 px</option><option value="28">28 px</option><option value="32">32 px</option></select></label> <button id="indent">문단 들여쓰기</button> <button id="outdent">들여쓰기 줄이기</button>  <select id="align" aria-label="원고 전체 정렬"><option value="left">원고 왼쪽 정렬</option><option value="center">원고 가운데 정렬</option><option value="right">원고 오른쪽 정렬</option></select></span><label>저장 형식 <select id="fileFormat"><option value="pdf">PDF (인쇄에서 PDF로 저장)</option><option value="txt">TXT</option><option value="docx">DOCX</option><option value="hwp">HWP</option></select></label> <button id="downloadPaper">원고 저장</button><small id="exportMsg" role="status"></small><button hidden id="all">전체 원고 보기</button></nav><p id="empty" hidden>학생이 이름과 교번을 입력하면 여기에 원고가 표시됩니다.</p><div id="roster" hidden></div><main><article><small id="originalLabel">개인 원고</small><h1>나의 글</h1><p>여기에 글을 쓰면 입력·수정 과정이 기록됩니다. 교수자는 원고를 보며 선택한 구절에 의견을 남길 수 있습니다.</p><hr><div class="paperInput"><div id="ink" aria-hidden="true"></div><textarea id="body" aria-label="본문" placeholder="첫 문단을 시작하세요."></textarea></div><small id="pasteHint">붙여넣은 글은 빨간색, 그 부분을 수정한 글은 보라색입니다. 색은 편집 이력에 따른 표시이며 표절 판정이 아닙니다.</small><hr><small>각주</small><pre id="notes"></pre></article><article id="correction" hidden><small>교수자 첨삭</small><h1>첨삭본</h1><div id="markTools"><p>아래 원문에서 고칠 구절을 선택하거나 글을 넣을 위치를 클릭하세요.</p><button id="markBtn">선택 위치 첨삭</button> <button id="removeMark">선택한 첨삭 삭제</button> <button id="undoMark">마지막 첨삭 취소</button><small role="status" id="markStatus"></small></div><p id="anchorInfo"></p><div id="markedCopy" tabindex="0"></div><pre id="markedNotes"></pre></article><aside><section id="guide"><h2>쓰기 도움말</h2><p>새로운 생각을 시작하는 곳에서 새 문단을 시작하세요.</p><p>직접인용은 원문의 표현을 그대로 옮기고 출처와 쪽수를 밝히세요. 보충 설명은 해당 구절 뒤에 각주로 넣으세요.</p></section><h2>교수자 피드백</h2><div id="memoTools" hidden><button id="openMemos">모두 열기</button> <button id="closeMemos">모두 닫기</button></div><pre id="comments"></pre><section id="review" hidden><small>본문에서 구절을 선택하고 의견을 적으세요.</small><select id="bankPick" aria-label="저장한 피드백"><option value="">저장한 피드백 선택</option></select><button id="bankOpen">피드백 추가·관리</button><textarea id="msg" aria-label="교수자 의견"></textarea><button id="send">의견 보내기</button><hr><h2>작성 과정</h2><input type="range" id="line" min="0" aria-label="편집 시점"><p id="ev"></p><button id="previousRevision">이전 편집</button> <button id="nextRevision">다음 편집</button> <button id="replay">작성 과정 재생</button> <label>재생 속도 <select id="replaySpeed"><option value="1400">0.5배속</option><option value="700" selected>1배속</option><option value="350">2배속</option><option value="233.333">3배속</option><option value="140">5배속</option><option value="70">10배속</option></select></label> <button id="compareRevisions">두 시점 비교</button> <button id="live">현재 글 보기</button></section></aside></main><div id="printPaper"></div><footer id="stats"></footer><section id="writingLog" hidden><h2>원고 작성 기록</h2><p id="logTitle"></p><ol id="logRows" reversed></ol><button id="moreLog">이전 기록 더 보기</button></section><dialog id="dialog"><form id="form"><h2 id="title"></h2><label id="ql">인용 구절<textarea id="qt"></textarea></label><p><label>출처 또는 설명<textarea id="src" required placeholder="저자, 『서명』, 출판사, 연도, 쪽수"></textarea></label></p><button>삽입</button> <button type="button" id="cancel">취소</button></form></dialog>
@@ -307,7 +392,7 @@ async function readState(){
 }
 const unconfirmedWrites=new Map();
 async function tick(options={}){if(working||locked||composing)return;working=true;try{if(!options.readOnly)for(const [k,queued] of queue){const attempt=unconfirmedWrites.get(k)||{entry:queued,rev:cache.get(k).rev};unconfirmedWrites.set(k,attempt);const e=attempt.entry;const v=await api('write',{...e,data:demoMode?JSON.parse(e.data):undefined,dataJson:demoMode?undefined:e.data,rev:attempt.rev});unconfirmedWrites.delete(k);cache.get(k).rev=v.rev;if(queue.get(k)===e)queue.delete(k)}if(options.writeOnly){syncSucceeded();updateFeedbackDelivery();$('net').textContent=queue.size?'저장 중':'연결됨';return;}const n=await readState();if(composing)return;const first=!state,changed=first||JSON.stringify(state.members)!==JSON.stringify(n.members);state=n;teacher=n.admin;const oldSelection=seat.value;if(changed)refresh();let mine=[],ids=new Set();for(const d of n.docs){const k=key(d.kind,d.id);if(queue.has(k)||(cache.get(k)?.rev??-1)>=d.rev)continue;cache.set(k,d);ids.add(d.id);if(d.id===seat.value)mine.push(d.kind)}
-if(first){$('bankTab').hidden=!teacher;if(teacher)readBank().catch(e=>$('net').textContent=e.message);$('peerTab').hidden=teacher;document.querySelector('header span').textContent=n.title===n.room?n.title:n.title+' · 기존 방번호 '+n.room;body.readOnly=teacher;$('tools').hidden=$('guide').hidden=teacher;$('review').hidden=$('roster').hidden=!teacher;change();overview(teacher)}else{if(teacher||document.body.classList.contains('overview')){if(changed)roster();else for(const id of ids)queueTile(id)}if(oldSelection!==seat.value)change();else if(mine.includes('edits')&&pos===null)load();else{if(mine.includes('layout'))applyFormat();else if(mine.includes('proof'))syncManuscriptDetails();if(mine.includes('comments'))renderComments();if(mine.includes('correction'))showCorrection()}}syncSucceeded();updateFeedbackDelivery();$('net').textContent=queue.size?'저장 중':'연결됨'}catch(e){syncFailed();$('net').textContent=e.message;if(e.code===401&&!queue.size)location.replace('/');if([403,409,413].includes(e.code))locked=true}finally{working=false}}
+if(first){$('bankTab').hidden=!teacher;if(teacher)readBank().catch(e=>$('net').textContent=e.message);$('peerTab').hidden=teacher;document.querySelector('header span').textContent=n.title===n.room?n.title:n.title+' · 기존 방번호 '+n.room;body.readOnly=teacher;$('tools').hidden=$('guide').hidden=teacher;$('review').hidden=$('roster').hidden=!teacher;change();overview(true)}else{if(teacher||document.body.classList.contains('overview')){if(changed)roster();else for(const id of ids)queueTile(id)}if(oldSelection!==seat.value)change();else if(mine.includes('edits')&&pos===null)load();else{if(mine.includes('layout'))applyFormat();else if(mine.includes('proof'))syncManuscriptDetails();if(mine.includes('comments'))renderComments();if(mine.includes('correction'))showCorrection()}}syncSucceeded();updateFeedbackDelivery();$('net').textContent=queue.size?'저장 중':'연결됨'}catch(e){syncFailed();$('net').textContent=e.message;if(e.code===401&&!queue.size)location.replace('/');if([403,409,413].includes(e.code))locked=true}finally{working=false}}
 window.onbeforeunload=e=>{if(queue.size){e.preventDefault();e.returnValue=''}};
 $('role').onclick=async()=>{await tick();if(queue.size)return;await api('logout',{});sessionStorage.removeItem('roomSession');location.replace('/')};let provenance=[],before=null,provenancePending=null;
 // BEGIN PROVENANCE
@@ -380,14 +465,14 @@ if(e.note?.selection){const [a,b]=e.note.selection;for(let i=a;i<b;i++)if(marks[
  const cited=new Set([...text.matchAll(/〔(\d+)〕/g)].map(m=>Number(m[1])));
  const pastePending=marks.some(m=>m===-1||m>0&&!cited.has(m));const revisedPaste=marks.includes(-2);
  const last=edits.at(-1),at=last?last.at+last.add.length:0;
- let b=$('tile'+id);if(!b){b=document.createElement('button');b.id='tile'+id;b.append(document.createElement('b'),document.createElement('span'));$('roster').append(b);b.onclick=()=>{seat.value=id;change();overview(false);document.querySelector('main').scrollIntoView()}}
+ let b=$('tile'+id);if(!b){b=document.createElement('button');b.id='tile'+id;b.append(document.createElement('b'),document.createElement('span'));$('roster').append(b);b.onclick=()=>{seat.value=id;change();overview(false);if(teacher)document.querySelector('main').scrollIntoView();else window.scrollTo(0,0)}}
  b.classList.toggle('pastePending',pastePending);b.classList.toggle('revisedPaste',revisedPaste);b.firstChild.textContent=Array.from(seat.options).find(o=>o.value===id)?.text||id;b.firstChild.textContent+=' · '+(pastePending?'붙여넣기 · 출처 확인':revisedPaste?'붙여넣기 후 수정':last?.kind||'대기');b.lastChild.textContent=text||'아직 빈 원고';b.lastChild.style.textAlign=get('layout',id)[0]||'left';b.classList.toggle('active',seat.value===id&&!document.body.classList.contains('overview'));
  if(b.lastChild.scrollTop)b.lastChild.scrollTop=0;
 }
 function roster(){const active=new Set([...seat.options].map(o=>o.value));for(const el of $('roster').querySelectorAll('button[id^=tile]'))if(!active.has(el.id.slice(4)))el.remove();for(const id of tileSnapshots.keys())if(!active.has(id))tileSnapshots.delete(id);for(const o of seat.options)queueTile(o.value)}
 function overview(on){stopReplay();document.body.classList.toggle('overview',on);$('all').hidden=!teacher||on;$('roster').classList.toggle('compact',teacher&&!on);if(teacher)roster()}
 function change(){if(feedbackSending){seat.value=feedbackSendingPaper;return;}body.readOnly=teacher||!seat.value;stopReplay();$('markStatus').textContent='';pos=null;$('msg').value='';restoreFeedbackDraft();load();if(teacher)roster()}
-seat.onchange=change;$('newPaper').onclick=async()=>{const title=prompt('새 과제의 제목을 입력하세요.');if(!title?.trim())return;try{const result=await api('paper',{title:title.trim()});wanted=result.id;await tick();}catch(e){$('net').textContent=e.message}};
+seat.onchange=change;
 body.oninput=e=>record(e.isComposing||e.inputType==='insertCompositionText'?'한글 조합':e.inputType==='insertFromPaste'?'붙여넣기':e.inputType?.startsWith('delete')?'삭제':'입력');
 function insert(text,kind,note){before=range.slice();body.setRangeText(text,...range,'end');record(kind,note);body.focus()}
 $('para').onclick=()=>{range=[body.selectionStart,body.selectionStart];insert('\n','문단 나누기')};
@@ -1077,8 +1162,10 @@ const editorToolbar=document.createElement('div');editorToolbar.className='edito
 $('para').textContent='문단';$('quote').textContent='인용';$('foot').textContent='각주';
 const titleDetails=uiDetails('제목·저자·목차','paperDetails');detailsPanel.before(titleDetails.root);titleDetails.panel.append(detailsPanel);
 paperArticle.querySelector('h1').id='paperHeading';paperArticle.querySelector('h1+p').classList.add('paperIntro');paperArticle.querySelector('h1+p').textContent='생각을 문장으로, 문장을 나의 글로.';
-const simpleSyncDetails=syncManuscriptDetails;syncManuscriptDetails=()=>{simpleSyncDetails();document.body.classList.toggle('teacher-ui',teacher);document.body.classList.toggle('student-ui',!teacher);$('paperHeading').textContent=manuscriptDetails(get('layout')).title||'제목 없는 글';};
-$('manuscriptTitle').addEventListener('input',()=>{$('paperHeading').textContent=$('manuscriptTitle').value||'제목 없는 글';});
+function paperLabel(name){return name?.split(' · ').slice(1).join(' · ')||name||'제목 없는 글'}
+function headingFallback(){return teacher?'제목 없는 글':paperLabel(seat.selectedOptions[0]?.text)}
+const simpleSyncDetails=syncManuscriptDetails;syncManuscriptDetails=()=>{simpleSyncDetails();document.body.classList.toggle('teacher-ui',teacher);document.body.classList.toggle('student-ui',!teacher);$('paperHeading').textContent=manuscriptDetails(get('layout')).title||headingFallback();};
+$('manuscriptTitle').addEventListener('input',()=>{$('paperHeading').textContent=$('manuscriptTitle').value.trim()||headingFallback();});
 const feedbackToggle=document.createElement('button');feedbackToggle.type='button';feedbackToggle.id='feedbackView';feedbackToggle.textContent='첨삭본 보기';feedbackToggle.setAttribute('aria-pressed','false');appNav.append(feedbackToggle);feedbackToggle.onclick=()=>{const on=document.body.classList.toggle('showFeedback');feedbackToggle.setAttribute('aria-pressed',String(on));feedbackToggle.textContent=on?'첨삭본 닫기':'첨삭본 보기';requestAnimationFrame(paint);};
 const feedbackSummary=document.createElement('div');feedbackSummary.className='feedbackSummary';const feedbackAside=$('review').parentElement;feedbackAside.prepend(feedbackSummary);feedbackSummary.append($('guide'),[...feedbackAside.children].find(el=>el.tagName==='H2'),$('memoTools'),$('comments'));
 const replayDetails=uiDetails('작성 과정 살펴보기','replayDetails');const replayStart=$('review').querySelector('hr');if(replayStart){const nodes=[];for(let n=replayStart.nextSibling;n;n=n.nextSibling)nodes.push(n);replayStart.replaceWith(replayDetails.root);replayDetails.panel.append(...nodes);}
@@ -1111,7 +1198,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')for(const menu of do
   if(active!==seat.value){active=seat.value;findBox.hidden=true;query.value='';result.textContent=''}
   tabs.replaceChildren();
   for(const [id,title] of entries){
-   const tab=action(tabs,title,()=>{
+   const tab=action(tabs,teacher?title:paperLabel(title),()=>{
     if(composing||feedbackSending||!Array.from(seat.options).some(o=>o.value===id))return;
     if(id!==seat.value){seat.value=id;seat.dispatchEvent(new Event('change',{bubbles:true}))}
     updateTabs();
@@ -1633,22 +1720,78 @@ function boardSelect(rows,{query='',filter='all',sort='recent'}={}){
 }
 const boardHero=document.createElement('section');boardHero.id='boardHero';boardHero.innerHTML='<div class="boardIntro"><span class="boardEyebrow">문장실 · WRITING BOARD</span><h1 id="boardTitle">원고 보드</h1><p id="boardDescription">한 편의 글이 자라는 과정을 한곳에서 살펴보세요.</p></div><div id="boardMetrics" aria-label="원고 현황"></div><div class="boardControls"><label class="boardSearch">원고 찾기<input id="boardSearch" type="search" placeholder="이름, 제목, 본문으로 검색" autocomplete="off"></label><label>모아 보기<select id="boardFilter" aria-label="모아 보기"><option value="all">전체 원고</option><option value="waiting">피드백 없음</option><option value="feedback">피드백 있음</option><option value="empty">작성 전</option><option value="source">출처 확인 필요</option><option value="pinned">내 기기에 고정한 원고</option></select></label><label>정렬<select id="boardSort" aria-label="정렬"><option value="recent">최근 본문 수정순</option><option value="name">작성자 이름순</option><option value="title">제목순</option></select></label><label>보기 방식<select id="boardLayout" aria-label="보기 방식"><option value="grid">카드</option><option value="list">목록</option><option value="sections">피드백별 묶음</option></select></label><button id="boardReset" type="button">검색 초기화</button></div><p id="boardResults" role="status"></p>';$('roster').before(boardHero);
 const boardEmpty=document.createElement('p');boardEmpty.id='boardEmpty';boardEmpty.textContent='조건에 맞는 원고가 없습니다. 검색어나 필터를 바꿔 보세요.';$('roster').after(boardEmpty);
-const boardButton=document.createElement('button');boardButton.type='button';boardButton.id='openBoard';boardButton.textContent='내 원고 보드';appNav.prepend(boardButton);boardButton.onclick=()=>{overview(true);boardHero.scrollIntoView({block:'start'});};
+const boardButton=document.createElement('button');boardButton.type='button';boardButton.id='openBoard';boardButton.textContent='내 원고 보드';appNav.prepend(boardButton);boardButton.onclick=()=>{overview(true);window.scrollTo(0,0);};
+const newPaperDialog=document.createElement('dialog');
+newPaperDialog.id='createManuscript';
+newPaperDialog.setAttribute('aria-labelledby','newPaperHeading');
+newPaperDialog.innerHTML='<form><h2 id="newPaperHeading">새 글쓰기</h2><label>원고 이름<input id="paperNameInput" autofocus required maxlength="80" placeholder="예시  관찰 일기 초고"></label><p role="alert"></p><div><button type="button">취소</button><button type="submit">원고 만들기</button></div></form>';
+document.body.append(newPaperDialog);
+{
+ const form=newPaperDialog.querySelector('form'),input=$('paperNameInput'),error=form.querySelector('p');
+ const cancel=form.querySelector('[type=button]'),submit=form.querySelector('[type=submit]');
+ $('newPaper').onclick=()=>{if(teacher)return;form.reset();error.textContent='';newPaperDialog.showModal()};
+ cancel.onclick=()=>newPaperDialog.close();
+ newPaperDialog.oncancel=e=>{if(submit.disabled)e.preventDefault()};
+ form.onsubmit=async e=>{
+  e.preventDefault();
+  if(teacher||submit.disabled)return;
+  const title=input.value.trim();
+  if(!title){error.textContent='원고 이름을 입력하세요.';input.focus();return}
+  cancel.disabled=submit.disabled=true;
+  try{
+   const result=await api('paper',{title});
+   wanted=result.id;newPaperDialog.close();
+   await tick();
+   if(seat.value===result.id){overview(false);window.scrollTo(0,0);body.focus({preventScroll:true})}
+  }catch(e){error.textContent=e.message;$('net').textContent=e.message}
+  finally{submit.disabled=cancel.disabled=false}
+ };
+}
+const studentActions=document.createElement('div');
+studentActions.className='studentActions';
+studentActions.innerHTML='<button type="button" id="startPaper">＋ 새 글쓰기</button><button type="button" id="resumePaper">이어 쓰기 →</button>';
+$('boardMetrics').after(studentActions);
+$('startPaper').onclick=()=>$('newPaper').click();
+$('resumePaper').onclick=()=>{
+ const last=latestWritten();
+ if(!last)return;
+ seat.value=last.id;change();overview(false);window.scrollTo(0,0);
+};
+function latestWritten(rows=[...seat.options].map(o=>boardRow(o.value))){
+ return rows.reduce((best,r)=>r.text.trim()&&(!best||r.updated>best.updated)?r:best,null);
+}
+const studentTrash=document.createElement('button');
+studentTrash.type='button';studentTrash.className='studentTrash';studentTrash.textContent='휴지통';
+studentTrash.onclick=()=>showTrash().catch(e=>alert(e.message));
+$('boardReset').after(studentTrash);
 const pinButton=document.createElement('button');pinButton.type='button';pinButton.id='pinPaper';pinButton.textContent='☆ 이 원고 고정';paperActions.panel.prepend(pinButton);
 let boardScope='',boardPins=new Set(),boardFrame=0,boardSignature='';
 function boardStorageKey(){return 'munjang-board:'+JSON.stringify([demoMode,teacher,state?.room,state?.id||'teacher']);}
 function saveBoardPreferences(){try{localStorage.setItem(boardStorageKey(),JSON.stringify({pins:[...boardPins],sort:$('boardSort').value,layout:$('boardLayout').value}));}catch{}}
 function updateBoardScope(){if(!state)return;const scope=boardStorageKey();if(scope!==boardScope){boardScope=scope;boardPins=new Set();$('boardSearch').value='';$('boardFilter').value='all';$('boardSort').value='recent';$('boardLayout').value='grid';try{const p=JSON.parse(localStorage.getItem(scope)||'{}');boardPins=new Set(Array.isArray(p.pins)?p.pins.filter(v=>typeof v==='string'):[]);if(['recent','name','title'].includes(p.sort))$('boardSort').value=p.sort;if(['grid','list','sections'].includes(p.layout))$('boardLayout').value=p.layout;}catch{}boardSignature='';}
- boardButton.textContent=teacher?'원고 보드':'내 원고 보드';$('all').textContent='원고 보드로 돌아가기';$('boardTitle').textContent=teacher?(state.title||'강의실')+'의 원고들':'나의 원고 모아보기';$('boardDescription').textContent=teacher?'원고를 찾아 읽고, 필요한 곳에 피드백을 남겨 보세요.':'내 원고를 모아 보고, 작성과 수정의 흐름을 이어 가세요.';pinButton.textContent=boardPins.has(seat.value)?'★ 고정 해제 (내 기기)':'☆ 이 원고 고정 (내 기기)';pinButton.disabled=!seat.value;
+ boardButton.textContent=teacher?'원고 보드':'내 원고 보드';$('all').textContent='원고 보드로 돌아가기';$('boardTitle').textContent=teacher?(state.title||'강의실')+'의 원고들':'내 원고 보드';$('boardDescription').textContent=teacher?'원고를 찾아 읽고, 필요한 곳에 피드백을 남겨 보세요.':'원고를 선택하거나 새로운 글을 시작하세요.';pinButton.textContent=boardPins.has(seat.value)?'★ 고정 해제 (내 기기)':'☆ 이 원고 고정 (내 기기)';pinButton.disabled=!seat.value;
 }
 pinButton.onclick=()=>{if(!seat.value)return;boardPins.has(seat.value)?boardPins.delete(seat.value):boardPins.add(seat.value);saveBoardPreferences();updateBoardScope();for(const o of seat.options)queueTile(o.value);scheduleBoard();};
 function scheduleBoard(){if(!boardFrame)boardFrame=requestAnimationFrame(()=>{boardFrame=0;arrangeBoard();});}
 const boardStatusNames={empty:'작성 전',waiting:'피드백 없음',feedback:'피드백 있음'};
 function boardRow(id){const member=state?.members.find(m=>m.id===id),details=manuscriptDetails(get('layout',id)),edits=get('edits',id),snapshot=tileSnapshots.get(id);const text=snapshot?.text||'';const comments=get('comments',id).length,marks=get('correction',id).reduce((n,v)=>n+(v.items?.length||0),0);return {id,name:member?.name.split(' · ')[0]||'',title:details.title||member?.name.split(' · ').slice(1).join(' · ')||'제목 없는 글',author:details.author,text,updated:Number(edits.at(-1)?.time)||0,comments,marks,status:!text.trim()?'empty':comments+marks?'feedback':'waiting',source:!!$('tile'+id)?.classList.contains('pastePending'),pinned:boardPins.has(id)};}
-const basicTile=tile;tile=function(id){basicTile(id);const b=$('tile'+id),r=boardRow(id);b.classList.add('boardCard');b.dataset.paper=id;b.dataset.status=r.status;b.firstChild.textContent=r.title;let meta=b.querySelector('.boardCardMeta');if(!meta){meta=document.createElement('small');meta.className='boardCardMeta';b.insertBefore(meta,b.lastChild);}meta.textContent=[r.pinned?'★ 고정':'',r.name,r.author&&r.author!==r.name?'저자 '+r.author:'',boardStatusNames[r.status],r.source?'출처 확인':'',r.comments?'의견 '+r.comments:'',r.marks?'첨삭 '+r.marks:'',r.updated?new Date(r.updated).toLocaleDateString('ko-KR',{month:'short',day:'numeric'}):''].filter(Boolean).join(' · ');b.setAttribute('aria-label',r.title+' · '+r.name+' · '+boardStatusNames[r.status]);scheduleBoard();};
+const basicTile=tile;tile=function(id){basicTile(id);const b=$('tile'+id),r=boardRow(id);b.classList.add('boardCard');b.dataset.paper=id;b.dataset.status=r.status;b.firstChild.textContent=r.title;let meta=b.querySelector('.boardCardMeta');if(!meta){meta=document.createElement('small');meta.className='boardCardMeta';b.insertBefore(meta,b.lastChild);}meta.textContent=[r.pinned?'★ 고정':'',r.name,r.author&&r.author!==r.name?'저자 '+r.author:'',boardStatusNames[r.status],r.source?'출처 확인':'',r.comments?'의견 '+r.comments:'',r.marks?'첨삭 '+r.marks:'',r.updated?new Date(r.updated).toLocaleDateString('ko-KR',{month:'short',day:'numeric'}):''].filter(Boolean).join(' · ');if(!teacher){
+ const date=r.updated?new Date(r.updated).toLocaleDateString('ko-KR',{month:'short',day:'numeric'}):'';
+ meta.textContent=[r.pinned?'★ 고정':'',r.source?'출처 확인':'',r.comments?'의견 '+r.comments:'',r.marks?'첨삭 '+r.marks:'',date,r.text.length+'자'].filter(Boolean).join(' · ');
+ b.dataset.caption=r.status==='feedback'?'피드백 있음':r.status==='waiting'?'작성 중':'작성 전';
+ }
+ b.setAttribute('aria-label',r.title+' · '+r.name+' · '+boardStatusNames[r.status]);scheduleBoard();};
 function arrangeBoard(){if(!state)return;updateBoardScope();const root=$('roster'),all=[...seat.options].map(o=>boardRow(o.value)),rows=boardSelect(all,{query:$('boardSearch').value,filter:$('boardFilter').value,sort:$('boardSort').value}),visible=new Set(rows.map(r=>r.id));
  const counts=Object.fromEntries(Object.keys(boardStatusNames).map(k=>[k,all.filter(r=>r.status===k).length]));$('boardMetrics').replaceChildren();for(const [label,count] of [['전체',all.length],['피드백 없음',counts.waiting],['피드백 있음',counts.feedback]]){const item=document.createElement('div'),n=document.createElement('strong'),t=document.createElement('small');n.textContent=count;t.textContent=label;item.append(n,t);$('boardMetrics').append(item);}
- const building=pendingTiles.size>0;const layout=$('boardLayout').value;root.dataset.layout=layout;$('boardResults').textContent=(building?'원고 불러오는 중 · ':'')+all.length+'편 중 '+rows.length+'편';boardEmpty.hidden=rows.length>0||building||!document.body.classList.contains('overview');
+ const building=pendingTiles.size>0;
+ if(!teacher){
+  const last=building?null:latestWritten(all);
+  $('resumePaper').hidden=!last;
+  $('resumePaper').title=last?'최근 수정한 원고 · '+last.title:'';
+  $('boardDescription').textContent=last?'최근 수정한 원고　'+last.title:'원고를 선택하거나 새로운 글을 시작하세요.';
+  boardEmpty.textContent=all.length?'조건에 맞는 원고가 없습니다. 검색어나 필터를 바꿔 보세요.':'새 글쓰기로 첫 원고를 만들거나 휴지통에서 복원하세요.';
+ }
+ const layout=$('boardLayout').value;root.dataset.layout=layout;$('boardResults').textContent=(building?'원고 불러오는 중 · ':'')+all.length+'편 중 '+rows.length+'편';boardEmpty.hidden=rows.length>0||building||!document.body.classList.contains('overview');
  const allButtons=[...root.querySelectorAll('button[id^="tile"]')];for(const b of allButtons)b.hidden=!visible.has(b.id.slice(4));
  const signature=layout+'|'+rows.map(r=>r.id+':'+r.status).join('|')+'|'+allButtons.length;if(signature===boardSignature)return;boardSignature=signature;
  const stash=document.createElement('div');stash.hidden=true;stash.className='boardStash';for(const b of allButtons)stash.append(b);

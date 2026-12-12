@@ -33,4 +33,83 @@ body.overview{background:radial-gradient(ellipse at 12% 0,#dcece9,transparent 50
 #proofOverview .proofEntry button:has(strong){background:transparent;border:none;display:grid;margin:0;padding:6px;text-align:left}
 #proofOverview .proofEntry button+button{color:white;background:#205e64;font-size:13px}
 @media(max-width:480px){#proofOverview .proofEntry{grid-template-columns:1fr;gap:0}}
+header strong:first-child::before,.entryBrand::before{content:"";display:inline-block;vertical-align:middle;width:26px;height:26px;margin:-4px 10px 0 0;border-radius:8px;background:linear-gradient(135deg,transparent 44%,white 45% 55%,transparent 56%) center/16px 16px no-repeat,#146956}
+
+.studentActions,.studentTrash{display:none}
+body.student-ui{background:#f3f6f5;color:#213a36}
+.student-ui .appHeader{background:white;border-bottom:1px solid #e3ebe7}
+.student-ui .appHeader strong:first-child{font:800 22px sans-serif;color:#153f36;letter-spacing:-1px}
+.student-ui #peerNotificationBanner{margin:0;width:100%;padding:6px 3%;border:0;border-radius:0;background:#fff5df;color:#80521c;font-size:12px}
+.student-ui.overview .paperBar,.student-ui #boardMetrics,.student-ui .paperIntro,.student-ui .documentStrip:has(.documentTabs button:only-child){display:none!important}
+.student-ui #boardHero{position:relative;padding:26px 3% 0;gap:14px;grid-template-columns:minmax(0,1fr)}
+.student-ui .boardIntro{padding:28px 34px 78px;border-radius:22px;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%22http%3A//www.w3.org/2000/svg%22%20viewBox%3D%220%200%20800%20320%22%3E%3Ccircle%20fill%3D%22%23fff4bf%22%20cx%3D%22497%22%20cy%3D%22142%22%20r%3D%2268%22/%3E%3Cpath%20fill%3D%22%2395c9bb%22%20d%3D%22M0%20305Q124%20224%20259%20249T525%20205T800%20124V320H0%22/%3E%3Cpath%20fill%3D%22%23579b89%22%20d%3D%22M0%20295Q197%20167%20398%20250T800%20203V320H0%22/%3E%3Cpath%20fill%3D%22%23287468%22%20d%3D%22M0%20320Q215%20260%20309%20284T566%20254T800%20219V320H0%22/%3E%3Cg%20stroke%3D%22%23174f48%22%20stroke-width%3D%224%22%20fill%3D%22none%22%20stroke-linecap%3D%22round%22%3E%3Cpath%20d%3D%22M301%20116q10-3%2020%208%204-13%2018-15m13-25q9-4%2016%204%204-9%2014-12m175%2014q10-4%2018%204%204-10%2013-12%22/%3E%3C/g%3E%3Cpath%20fill%3D%22%23fff8df%22%20d%3D%22M592%20234v-41l24-23%2025%2023v41%22/%3E%3Cpath%20fill%3D%22%23d47651%22%20d%3D%22m586%20196%2030-31%2030%2031h-8l-22-22-22%2022%22/%3E%3Cpath%20fill%3D%22%23164f46%22%20d%3D%22M610%20234v-22h12v22M661%20224l14-83%2014%2083m-5-2%2012-61%2012%2061M167%20252l12-75%2012%2075%22/%3E%3Cpath%20fill%3D%22%23184e49%22%20d%3D%22M232%20320Q475%20305%20574%20250T800%20242V320%22/%3E%3C/svg%3E") right bottom/auto 100% no-repeat,linear-gradient(110deg,#dff1e7,#cdeae3);color:#154e43}
+.student-ui .boardEyebrow{color:#32695e}
+.student-ui #boardTitle{font:800 31px/1.3 sans-serif;color:#173f38;letter-spacing:-1.6px;margin:6px 0}
+.student-ui #boardDescription{color:#325e56;max-width:55%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin:0}
+.student-ui .studentActions{display:flex;gap:8px;grid-area:1/1;align-self:end;justify-self:start;margin:0 0 24px 34px}
+.student-ui .boardIntro{grid-area:1/1}
+.studentActions button{border:0;border-radius:12px;font-weight:700;padding:9px 17px;color:#17493e}
+.studentActions #startPaper,.student-ui #openBoard{background:#146956;color:white}
+.studentActions #startPaper:hover,.student-ui #openBoard:hover{background:#0e5043}
+.student-ui .boardControls{background:transparent;border:0;box-shadow:none;padding:0;gap:9px;align-items:center}
+.student-ui .boardControls label{font-size:0;gap:0;min-width:0}
+.student-ui .boardControls :is(input,select,button){font-size:13px;border-radius:12px}
+.student-ui .boardControls button{background:transparent;border-color:transparent;color:#38594f}
+.student-ui .boardControls button:hover{background:white}
+.student-ui .studentTrash{display:block}
+.student-ui #boardResults{color:#52685f}
+.student-ui #roster button.boardCard{background:white;border-radius:18px;box-shadow:0 3px 8px #16352e08;gap:10px;padding:22px;border-top:1px solid #dfe8e4}
+.student-ui #roster button.boardCard:hover{box-shadow:0 10px 30px #173f3617}
+.student-ui #roster .boardCard b{font:700 19px/1.4 sans-serif;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:100%}
+.student-ui #roster:not([data-layout=list]) .boardCard:before{content:attr(data-caption);width:auto;height:auto;background:#f2effc;color:#604d91;border-radius:7px;padding:4px 9px;font:600 12px sans-serif;align-self:start;margin:0}
+.student-ui #roster:not([data-layout=list]) .boardCard[data-status=feedback]:before{background:#dcf4e8;color:#12614f}
+.student-ui #roster:not([data-layout=list]) .boardCard[data-status=empty]:before{background:#edf1f3;color:#465a65}
+.student-ui #roster:not([data-layout=list]) .boardCardMeta{order:3;margin-top:auto;border-top:1px solid #edf0ee;width:100%;padding-top:12px;color:#576c64;font-size:12px}
+.student-ui #roster:not([data-layout=list]) .boardCard span{font:14px/1.75 sans-serif;-webkit-line-clamp:4;overflow-wrap:anywhere}
+.student-ui .paperBar{background:white;padding-block:6px;border-color:#edf1ef}
+.student-ui .officeRibbon{border-color:#dae5df;box-shadow:0 3px 10px #12392c06}
+.student-ui .officeRibbon .editorToolbar{background:#fff;padding-block:5px}
+.student-ui .officeMenus{background:white}
+.student-ui .officeMenus button[aria-selected=true]{color:#146956;background:#e7f5ef;border-radius:9px;border-color:transparent}
+.student-ui article,.student-ui aside{border-radius:18px;border-color:#e0e9e4;box-shadow:0 4px 16px #14352c06}
+.student-ui #paperHeading{margin:0 0 14px;font-size:27px;overflow-wrap:anywhere}
+.student-ui .paperDetails>summary{color:#3b665b;font-size:13px}
+@media(min-width:1050px){.student-ui .officeRibbon{display:flex;align-items:center;flex-wrap:wrap}.student-ui .officeRibbon .editorToolbar{flex:1;min-width:480px;padding-inline:12px}.student-ui .officeMenus{padding-right:12px;border:0}.student-ui .paperSearch{width:100%}}
+@media(max-width:860px){.student-ui .boardControls .boardSearch{flex-basis:100%}.student-ui .boardControls select{max-width:100%}.student-ui .boardIntro{background-size:auto 145px,cover;background-position:right -75px bottom,center}.student-ui #boardDescription{max-width:65%}}
+@media(max-width:590px){.student-ui #boardHero{padding:14px 14px 0}.student-ui .boardIntro{padding:20px 18px 110px;background-size:auto 90px,cover;background-position:right bottom,center}.student-ui .studentActions{margin:0 0 55px 18px}.student-ui #boardTitle{font-size:25px}.student-ui #boardDescription{max-width:100%;font-size:12px}.student-ui .boardControls label:not(.boardSearch){flex:1 1 28%}.student-ui .boardControls select{padding:5px;font-size:12px}.student-ui .boardControls button{height:32px;padding:4px}.student-ui .boardControls{gap:5px}.student-ui #roster{padding:12px 14px}.student-ui #roster[data-layout=sections]{display:block}.student-ui .appHeader{gap:6px}.student-ui .paperBar #seat{min-width:0;max-width:100%}}
+
+.student-ui #peerNotificationBanner{margin:0!important;max-width:100%!important;padding:6px 3%!important;border:0!important;border-radius:0!important;text-align:center!important}
+.student-ui #memoTools:has(+ #comments:not(:has(*))){display:none}
+#createManuscript{width:min(410px,92vw);padding:26px;border:0;border-radius:20px;color:#183d37;box-shadow:0 18px 55px #14362e20}
+#createManuscript::backdrop{background:#14362e55}
+#createManuscript h2{margin:0 0 22px;font:700 22px sans-serif}
+#createManuscript input{display:block;width:100%;margin:8px 0;padding:12px;border:1px solid #ccdcd6;border-radius:10px}
+#createManuscript p{color:#a43a26}
+#createManuscript form>div{display:flex;justify-content:end;gap:8px;margin-top:22px}
+#createManuscript button[type=submit]{background:#146956;color:white}
+@media(max-width:680px){
+.student-ui header.appHeader{display:grid;grid-template-columns:auto auto minmax(0,1fr);gap:8px;padding:10px 14px}
+.student-ui .headerActions{display:contents}
+.student-ui .appHeader>span{display:none}
+.student-ui #net{grid-area:1/2;text-align:right;overflow-wrap:anywhere}
+.student-ui .appHeader strong:first-child{font-size:19px}
+.student-ui .appHeader .headerActions{max-width:none}
+
+.student-ui .appHeader strong:first-child{grid-column:1/3}
+.student-ui .appHeader #net{grid-column:3}
+.student-ui .headerActions>.uiMenu{justify-self:end}
+.student-ui .headerActions>button,.student-ui .headerActions summary{font-size:12px;padding:6px 8px;white-space:nowrap}
+.student-ui #boardSort{font-size:11px}
+.student-ui #boardFilter{font-size:11px}
+.student-ui #boardHero .boardControls label:has(#boardSort){flex-grow:1.6}
+.student-ui .paperBar #seat{flex:1}
+}
+@media(max-width:590px){.student-ui .boardIntro{background-size:auto 74px,cover}}
+
+.student-ui .documentStrip{background:#f4f7f5;border-color:#e0eae6}
+.student-ui .documentTabs button{border-radius:10px 10px 0 0}
+.student-ui #roster[data-layout=list] .boardCard:before{display:none}
+.student-ui #roster .boardCard b{display:block}
+.student-ui #boardHero .boardIntro{min-width:0}
+@media(max-width:680px){.student-ui .documentTabs{scrollbar-width:thin}.student-ui .documentTabs button{font-size:12px;padding:6px 10px}}
 /* END MANUSCRIPT BOARD */

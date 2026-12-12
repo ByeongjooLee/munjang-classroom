@@ -11,8 +11,10 @@ const editorToolbar=document.createElement('div');editorToolbar.className='edito
 $('para').textContent='문단';$('quote').textContent='인용';$('foot').textContent='각주';
 const titleDetails=uiDetails('제목·저자·목차','paperDetails');detailsPanel.before(titleDetails.root);titleDetails.panel.append(detailsPanel);
 paperArticle.querySelector('h1').id='paperHeading';paperArticle.querySelector('h1+p').classList.add('paperIntro');paperArticle.querySelector('h1+p').textContent='생각을 문장으로, 문장을 나의 글로.';
-const simpleSyncDetails=syncManuscriptDetails;syncManuscriptDetails=()=>{simpleSyncDetails();document.body.classList.toggle('teacher-ui',teacher);document.body.classList.toggle('student-ui',!teacher);$('paperHeading').textContent=manuscriptDetails(get('layout')).title||'제목 없는 글';};
-$('manuscriptTitle').addEventListener('input',()=>{$('paperHeading').textContent=$('manuscriptTitle').value||'제목 없는 글';});
+function paperLabel(name){return name?.split(' · ').slice(1).join(' · ')||name||'제목 없는 글'}
+function headingFallback(){return teacher?'제목 없는 글':paperLabel(seat.selectedOptions[0]?.text)}
+const simpleSyncDetails=syncManuscriptDetails;syncManuscriptDetails=()=>{simpleSyncDetails();document.body.classList.toggle('teacher-ui',teacher);document.body.classList.toggle('student-ui',!teacher);$('paperHeading').textContent=manuscriptDetails(get('layout')).title||headingFallback();};
+$('manuscriptTitle').addEventListener('input',()=>{$('paperHeading').textContent=$('manuscriptTitle').value.trim()||headingFallback();});
 const feedbackToggle=document.createElement('button');feedbackToggle.type='button';feedbackToggle.id='feedbackView';feedbackToggle.textContent='첨삭본 보기';feedbackToggle.setAttribute('aria-pressed','false');appNav.append(feedbackToggle);feedbackToggle.onclick=()=>{const on=document.body.classList.toggle('showFeedback');feedbackToggle.setAttribute('aria-pressed',String(on));feedbackToggle.textContent=on?'첨삭본 닫기':'첨삭본 보기';requestAnimationFrame(paint);};
 const feedbackSummary=document.createElement('div');feedbackSummary.className='feedbackSummary';const feedbackAside=$('review').parentElement;feedbackAside.prepend(feedbackSummary);feedbackSummary.append($('guide'),[...feedbackAside.children].find(el=>el.tagName==='H2'),$('memoTools'),$('comments'));
 const replayDetails=uiDetails('작성 과정 살펴보기','replayDetails');const replayStart=$('review').querySelector('hr');if(replayStart){const nodes=[];for(let n=replayStart.nextSibling;n;n=n.nextSibling)nodes.push(n);replayStart.replaceWith(replayDetails.root);replayDetails.panel.append(...nodes);}
@@ -45,7 +47,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')for(const menu of do
   if(active!==seat.value){active=seat.value;findBox.hidden=true;query.value='';result.textContent=''}
   tabs.replaceChildren();
   for(const [id,title] of entries){
-   const tab=action(tabs,title,()=>{
+   const tab=action(tabs,teacher?title:paperLabel(title),()=>{
     if(composing||feedbackSending||!Array.from(seat.options).some(o=>o.value===id))return;
     if(id!==seat.value){seat.value=id;seat.dispatchEvent(new Event('change',{bubbles:true}))}
     updateTabs();
