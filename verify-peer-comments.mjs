@@ -31,10 +31,14 @@ async function suite(fetcher,label){
  assert.deepEqual((await api('course',{action:'peerRead',assignment,submission:task.submission},b)).review.items,items);
  assert.deepEqual((await api('course',{},a)).peer.received.find(t=>t.reviewer===bid).items,items);
  await api('course',{action:'peerSave',assignment,submission:task.submission,feedback:'old tab',quote:''},b,409);
+ await api('share',{paper:aid,enabled:true},a);
+ const sharedPaper=await api('peer',{target:aid},b);assert.equal(sharedPaper.step,1);
+ await api('peerfeedback',{target:aid,quote:'첫 문장.',text:'공유 의견',step:1,start:text.lastIndexOf('첫 문장.')},b);
  const sources={action:'reflectionSources',paper:aid};
  await api('course',sources,b,403);
  for(const token of [a,teacher]){
   const received=await api('course',sources,token);
+  assert.equal(received.shared[0].start,text.lastIndexOf('첫 문장.'));assert.equal(received.shared[0].quote,'첫 문장.');
   assert.equal(received.direct.length,1);assert.equal(received.direct[0].step,1);
   assert.equal(received.assigned.length,1);assert.equal(received.assigned[0].step,1);
   assert.equal(JSON.parse(received.assigned[0].feedback).items.length,3);

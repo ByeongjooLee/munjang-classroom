@@ -181,11 +181,17 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')for(const menu of do
     const id=option.value,title=manuscriptDetails(get('layout',id)).title;
     const label=option.text+(title&&!option.text.includes(title)?' · '+title:'');
     if(!label.toLowerCase().includes(filter.value.trim().toLowerCase()))continue;
-    const button=action(rows,'',()=>{
+    const entry=courseEl('div',undefined,rows);entry.className='proofEntry';
+    const button=action(entry,'',()=>{
      if(feedbackSending||!Array.from(seat.options).some(o=>o.value===id))return;
      overviewDialog.close();seat.value=id;change();overview(false);activate(5);openProof();
     });
     courseEl('strong',label,button);courseEl('span',proofSummary(id),button);
+    const jump=action(entry,'구절 변화',()=>{
+     if(feedbackSending||!Array.from(seat.options).some(o=>o.value===id))return;
+     overviewDialog.close();seat.value=id;change();overview(false);activate(5);openReflections(baseline());
+    });
+    jump.setAttribute('aria-label',label+' 구절 변화');
    }
    if(!rows.childElementCount)courseEl('p','해당하는 원고가 없습니다.',rows);
   }
@@ -202,7 +208,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')for(const menu of do
   courseEl('strong',seat.selectedOptions[0]?.text||'원고',proofDialog);
   const fmt=t=>new Date(t).toLocaleString('ko-KR',{timeZone:'Asia/Seoul'});
   const summary=courseEl('p','',proofDialog);
-  action(proofDialog,'첨삭 반영 기록 보기',()=>{if(paperKey===proofKey()){proofDialog.close();openReflections(baseline())}});
+  action(proofDialog,'구절 변화·첨삭 반영 기록 보기',()=>{if(paperKey===proofKey()){proofDialog.close();openReflections(baseline())}});
   const bases=validBases().reverse();
   if(bases.length){
    const label=courseEl('label','비교할 기준 ',proofDialog),select=courseEl('select',undefined,label);
@@ -249,7 +255,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')for(const menu of do
   }
   renderMore();proofDialog.showModal();proofDialog.scrollTop=0;
  }
- action(proof,'첨삭 반영 기록',()=>openReflections(baseline()));
+ const traceButton=action(proof,'첨삭 반영 기록',()=>openReflections(baseline()));
  const inspectProof=action(proof,'퇴고 점검',openProof);
  const setProof=action(proof,'현재 글을 기준으로',()=>{
   if(teacher)return;
@@ -299,7 +305,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')for(const menu of do
  let roleMode;
  const syncRibbon=syncManuscriptDetails;
  syncManuscriptDetails=()=>{
-  syncRibbon();migrateProof();proofLabel();setProof.hidden=teacher;rosterProof.hidden=!teacher;inspectProof.textContent=teacher?'학생 퇴고 기록':'퇴고 점검';
+  syncRibbon();traceButton.textContent=teacher?'첨삭 구절 변화':'첨삭 반영 기록';migrateProof();proofLabel();setProof.hidden=teacher;rosterProof.hidden=!teacher;inspectProof.textContent=teacher?'학생 퇴고 기록':'퇴고 점검';
   if(roleMode!==teacher){roleMode=teacher;activate(teacher?2:3)}
   newDoc.hidden=studentFormat.hidden=teacher;teacherFormat.hidden=feedbackEntry.hidden=!teacher;
   const layout=get('layout');

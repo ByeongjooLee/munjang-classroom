@@ -45,6 +45,19 @@ async function peerOverview(s,db){
  }
  return {rounds:summary,tasks,received};
 }
+function packSharedAnchor(x){
+ const quote=String(x.quote||'').slice(0,500);
+ if(!Number.isSafeInteger(x.start)||x.start<0||!Number.isSafeInteger(x.step)||x.step<0)return quote;
+ return 'munjang-anchor-v1:'+JSON.stringify([x.step,x.start,Date.now(),quote]);
+}
+function unpackSharedAnchor(row){
+ if(!row.quote?.startsWith('munjang-anchor-v1:'))return row;
+ try{
+  const [step,start,completed,quote]=JSON.parse(row.quote.slice('munjang-anchor-v1:'.length));
+  if([step,start,completed].every(Number.isSafeInteger)&&typeof quote==='string')return {...row,step,start,completed,quote};
+ }catch{}
+ return row;
+}
 async function assignmentApi(x,s,db) {
  const deny=(status,message)=>{throw Object.assign(Error(message),{status})};
  const str=(v,n)=>{if(typeof v!=='string'||!v.trim()||v.length>n)deny(400,'입력 내용을 확인하세요.');return v.trim()};
@@ -53,10 +66,10 @@ async function assignmentApi(x,s,db) {
   const paper=str(x.paper,160);
   const owner=await db.get('SELECT owner FROM manuscripts WHERE id=? AND room=? AND (? OR owner=?)',paper,s.room,+s.admin,s.id);
   if(!owner)deny(403,'이 원고의 첨삭을 확인할 권한이 없습니다.');
-  const direct=await db.all("SELECT r.id,r.quote,r.feedback,m.name,json_extract(r.snapshot,'$.step') AS step FROM direct_peer_requests r JOIN members m ON m.id=r.reviewer WHERE r.paper=? AND r.owner=? AND r.room=? AND r.canceled=0 AND r.completed>0",paper,owner.owner,s.room);
-  const assigned=await db.all("SELECT r.submission,r.reviewer,r.quote,r.feedback,m.name,a.title,json_extract(v.snapshot,'$.step') AS step FROM submissions v JOIN assignments a ON a.id=v.assignment JOIN course_peer_reviews r ON r.submission=v.id AND r.assignment=a.id JOIN members m ON m.id=r.reviewer WHERE v.paper=? AND v.owner=? AND a.room=? AND r.completed>0",paper,owner.owner,s.room);
+  const direct=await db.all("SELECT r.id,r.quote,r.feedback,r.completed,m.name,json_extract(r.snapshot,'$.step') AS step FROM direct_peer_requests r JOIN members m ON m.id=r.reviewer WHERE r.paper=? AND r.owner=? AND r.room=? AND r.canceled=0 AND r.completed>0",paper,owner.owner,s.room);
+  const assigned=await db.all("SELECT r.submission,r.reviewer,r.quote,r.feedback,r.completed,m.name,a.title,json_extract(v.snapshot,'$.step') AS step FROM submissions v JOIN assignments a ON a.id=v.assignment JOIN course_peer_reviews r ON r.submission=v.id AND r.assignment=a.id JOIN members m ON m.id=r.reviewer WHERE v.paper=? AND v.owner=? AND a.room=? AND r.completed>0",paper,owner.owner,s.room);
   const shared=await db.all('SELECT f.rowid AS id,f.quote,f.text,m.name FROM peerfeedback f JOIN members m ON m.id=f.author WHERE f.target=? AND m.room=?',paper,s.room);
-  return {direct,assigned,shared};
+  return {direct,assigned,shared:shared.map(unpackSharedAnchor)};
  }
  if(action==='deriveManuscript')return deriveManuscript(x,s,db);
  if(['directNotifications','directSeen','directList','directSend','directRead','directSave','directCancel'].includes(action))return directPeerApi(x,s,db);
@@ -178,4 +191,4 @@ async function assignmentApi(x,s,db) {
  if(saved.owner!==s.id||saved.assignment!==a.id||saved.kind!==x.kind)deny(409,'제출 요청을 다시 시작하세요.');
  return {id};
 }
-module.exports={assignmentSchema,assignmentApi};
+module.exports={assignmentSchema,assignmentApi,packSharedAnchor,unpackSharedAnchor};

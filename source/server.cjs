@@ -9,7 +9,7 @@ CREATE INDEX IF NOT EXISTS members_name ON members(room,name);
 CREATE TABLE IF NOT EXISTS docs(id TEXT,kind TEXT,data TEXT,rev INTEGER,PRIMARY KEY(id,kind));`);
 db.exec(`CREATE TABLE IF NOT EXISTS feedback_templates(id TEXT PRIMARY KEY,room TEXT NOT NULL,text TEXT NOT NULL,UNIQUE(room,text));CREATE TABLE IF NOT EXISTS shares(id TEXT PRIMARY KEY,enabled INTEGER);CREATE TABLE IF NOT EXISTS peerfeedback(author TEXT,target TEXT,quote TEXT,text TEXT);CREATE TABLE IF NOT EXISTS quizzes(id TEXT PRIMARY KEY,room TEXT,prompt TEXT);CREATE TABLE IF NOT EXISTS answers(quiz TEXT,student TEXT,text TEXT,mask TEXT,PRIMARY KEY(quiz,student));`);
 db.exec("CREATE TABLE IF NOT EXISTS papers(id TEXT PRIMARY KEY,owner TEXT,title TEXT); CREATE VIEW IF NOT EXISTS manuscripts AS SELECT id,id AS owner,room,name || ' · 첫 원고' AS name FROM members UNION ALL SELECT p.id,m.id,m.room,m.name || ' · ' || p.title FROM papers p JOIN members m ON p.owner=m.id;");
-const {assignmentSchema,assignmentApi}=require('./assignment-api.cjs');
+const {assignmentSchema,assignmentApi,packSharedAnchor,unpackSharedAnchor}=require('./assignment-api.cjs');
 for(const sql of assignmentSchema)db.exec(sql);
 const courseDb={batch:async items=>{db.exec('BEGIN IMMEDIATE');try{const results=items.map(([q,...p])=>db.prepare(q).run(...p));db.exec('COMMIT');return results}catch(e){db.exec('ROLLBACK');throw e}},get:async(q,...p)=>db.prepare(q).get(...p),all:async(q,...p)=>db.prepare(q).all(...p),run:async(q,...p)=>db.prepare(q).run(...p)};
 const {accountSchema,accountApi}=require('./account-api.cjs');for(const sql of accountSchema)db.exec(sql);
@@ -54,11 +54,11 @@ if(url==='/api/activities'){const peers=db.prepare('SELECT m.id,m.name FROM manu
 const comments=db.prepare('SELECT f.quote,f.text,m.name FROM peerfeedback f JOIN members m ON m.id=f.author WHERE f.target=? ORDER BY f.rowid').all(paper);
 const quizzes=db.prepare('SELECT id,prompt FROM quizzes WHERE room=? ORDER BY rowid').all(room);
 const answers=session.admin?db.prepare('SELECT a.*,m.name FROM answers a JOIN quizzes q ON a.quiz=q.id JOIN members m ON a.student=m.id WHERE q.room=?').all(room):db.prepare('SELECT * FROM answers WHERE student=?').all(uid);
-return send(200,{shared:!!db.prepare('SELECT enabled FROM shares WHERE id=?').get(paper)?.enabled,peers,comments,quizzes,answers})}
+return send(200,{shared:!!db.prepare('SELECT enabled FROM shares WHERE id=?').get(paper)?.enabled,peers,comments:comments.map(unpackSharedAnchor),quizzes,answers})}
 if(url==='/api/share'&&!session.admin){db.prepare('INSERT OR REPLACE INTO shares VALUES(?,?)').run(paper,+!!x.enabled);return send(200,{})}
 if(url==='/api/peer'||url==='/api/peerfeedback'){const target=db.prepare('SELECT m.name FROM manuscripts m JOIN shares s ON s.id=m.id WHERE m.room=? AND m.id=? AND s.enabled=1 AND NOT EXISTS(SELECT 1 FROM manuscript_trash t WHERE t.paper=m.id) AND m.owner<>?').get(room,x.target,uid);if(!target||session.admin)fail(403,'공유된 동료 원고를 선택하세요.');
-if(url==='/api/peer'){let text='';for(const e of JSON.parse(db.prepare("SELECT data FROM docs WHERE id=? AND kind='edits'").get(x.target)?.data||'[]'))text=text.slice(0,e.at)+e.add+text.slice(e.at+e.del);return send(200,{text,name:target.name})}
-db.prepare('INSERT INTO peerfeedback VALUES(?,?,?,?)').run(uid,x.target,String(x.quote||'').slice(0,500),field(x.text,3000));return send(200,{})}
+if(url==='/api/peer'){let text='',step=0;for(const e of JSON.parse(db.prepare("SELECT data FROM docs WHERE id=? AND kind='edits'").get(x.target)?.data||'[]')){step++;text=text.slice(0,e.at)+e.add+text.slice(e.at+e.del)}return send(200,{text,step,name:target.name})}
+db.prepare('INSERT INTO peerfeedback VALUES(?,?,?,?)').run(uid,x.target,packSharedAnchor(x),field(x.text,3000));return send(200,{})}
 if(url==='/api/quiz'&&session.admin){db.prepare('INSERT INTO quizzes VALUES(?,?,?)').run(crypto.randomUUID(),room,field(x.prompt,4000));return send(200,{})}
 if(url==='/api/answer'&&!session.admin){if(!db.prepare('SELECT id FROM quizzes WHERE id=? AND room=?').get(x.quiz,room))fail(403,'이 강의실의 문제가 아닙니다.');if(typeof x.text!=='string'||x.text.length>20000||typeof x.mask!=='string'||x.mask.length!==x.text.length||/[^01]/.test(x.mask))fail(400,'답안을 확인하세요.');db.prepare('INSERT OR REPLACE INTO answers VALUES(?,?,?,?)').run(x.quiz,uid,x.text,x.mask);return send(200,{})}
 if(url!=='/api/write')fail(404,'없는 요청입니다.');const m=db.prepare('SELECT room,owner FROM manuscripts WHERE id=?').get(x.id);

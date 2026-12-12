@@ -7,21 +7,21 @@ function reflectionButton(root,title,fn){
 }
 async function reflectionSources(paper){
  const list=[];
- function add(key,label,quote,text,step,legacy){
-  list.push({key,label,quote:quote||'',text,step,legacy});
+ function add(key,label,quote,text,step,legacy,start,completed,point=false,end){
+  list.push({key,label,quote:quote||'',text,step,legacy,start,completed,point,end});
  }
- get('comments',paper).forEach((c,i)=>add(['comment',c.id||i],'교수자 의견',c.anchor,c.text,c.step,'comment:'+(c.id||i)));
+ get('comments',paper).forEach((c,i)=>add(['comment',c.id||i],'교수자 의견',c.anchor,c.text,c.step,'comment:'+(c.id||i),c.start,undefined,false,c.end));
  get('correction',paper).forEach((v,i)=>{
   for(const m of v.items||[]){
    const type=m.type||(m.start===m.end?'insert':m.text?'replace':'delete');
    const label={insert:'삽입',replace:'바꾸기',delete:'삭제',note:'의견',paragraph:'문단 나누기'}[type]||'첨삭';
-   add(['mark',i,m.seq],'교수자 · '+(v.title||'첨삭본 '+(i+1)),m.original??v.base.slice(m.start,m.end),label+(m.text?' · '+m.text:''),m.step??v.step,'mark:'+m.seq);
+   add(['mark',i,m.seq],'교수자 · '+(v.title||'첨삭본 '+(i+1)),m.original??v.base.slice(m.start,m.end),label+(m.text?' · '+m.text:''),m.step??v.step,'mark:'+m.seq,m.anchorStart??m.start,undefined,type==='insert'||type==='paragraph');
   }
  });
  const {direct,assigned,shared}=await api('course',{action:demoMode?'directReflections':'reflectionSources',paper});
- for(const r of direct)for(const item of peerItems(r))add(['direct',r.id,item.id,item.start],'동료 · '+r.name+' · 직접 요청',item.quote,item.feedback,r.step);
- for(const r of assigned)for(const item of peerItems(r))add(['assignment',r.submission,r.reviewer,item.id,item.start],'동료 · '+r.name+' · '+r.title,item.quote,item.feedback,r.step);
- for(const r of shared)add(['shared',r.id],'동료 · '+r.name+' · 강의실 공유',r.quote,r.text);
+ for(const r of direct)for(const item of peerItems(r))add(['direct',r.id,item.id,item.start],'동료 · '+r.name+' · 직접 요청',item.quote,item.feedback,r.step,null,item.start,r.completed);
+ for(const r of assigned)for(const item of peerItems(r))add(['assignment',r.submission,r.reviewer,item.id,item.start],'동료 · '+r.name+' · '+r.title,item.quote,item.feedback,r.step,null,item.start,r.completed);
+ for(const r of shared)add(['shared',r.id],'동료 · '+r.name+' · 강의실 공유',r.quote,r.text,r.step,null,r.start,r.completed);
  await Promise.all(list.map(async item=>{
   const bytes=new TextEncoder().encode(JSON.stringify([paper,item.key,item.quote,item.text]));
   item.id=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),n=>n.toString(16).padStart(2,'0')).join('');
@@ -36,9 +36,9 @@ async function openReflections(base=0,focusId=''){
  const selected=!teacher&&end>start&&end-start<=2000&&!!edited.slice(start,end).trim();
  root.replaceChildren();
  const head=courseEl('div',undefined,root);head.className='proofHead';
- courseEl('h2','첨삭 반영 기록',head);reflectionButton(head,'닫기',()=>root.close());
+ courseEl('h2',teacher?'첨삭 구절 변화':'첨삭 반영 기록',head);reflectionButton(head,'닫기',()=>root.close());
  courseEl('strong',seat.selectedOptions[0].text,root);
- courseEl('p',teacher?'반영 여부와 이유는 학생의 답변입니다. 연결 구절과 비교 화면은 답변 당시의 작성 이력에서 불러옵니다.':'원고를 고친 뒤 본문에서 수정한 구절을 선택하고 이 창을 열면 답변에 연결할 수 있습니다. 답변은 교수자와 본인만 봅니다.',root);
+ courseEl('p',teacher?'학생 답변이 없어도 첨삭 대상과 최신 저장본을 비교합니다. 구절이 바뀐 것만으로 의견 반영 여부를 판단할 수는 없습니다.':'원고를 고친 뒤 본문에서 수정한 구절을 선택하고 이 창을 열면 답변에 연결할 수 있습니다. 답변은 교수자와 본인만 봅니다.',root);
  if(selected)courseEl('blockquote','선택한 구절 · '+edited.slice(start,end),root);
  else if(!teacher&&end-start>2000)courseEl('p','구절은 2,000자까지 연결할 수 있습니다.',root);
  const status=courseEl('p','첨삭을 불러오는 중…',root);status.setAttribute('role','status');
@@ -46,7 +46,26 @@ async function openReflections(base=0,focusId=''){
  try{
   const sources=await reflectionSources(paper);
   if(generation!==reflectionGeneration||!root.open||paper!==seat.value)return;
-  const list=courseEl('div',undefined,root);
+  const captured=get('edits',paper),capturedStep=captured.length;
+  const traces=trackFeedback(captured,sources);
+  const controls=courseEl('div',undefined,root);controls.className='traceFilters';
+  const list=courseEl('div',undefined,root);list.className='traceBoard';
+  const filters=[['전체',()=>true],['수정',t=>t.state==='수정'],['삭제',t=>t.state==='삭제'],['동일·복귀',t=>['동일','원문 복귀'].includes(t.state)],['확인 필요',t=>t.state==='위치 확인 필요'],['전체 의견',t=>t.state==='전체 의견']];
+  const sourceChoice=courseEl('select',undefined,controls);sourceChoice.setAttribute('aria-label','첨삭 출처');
+  for(const title of ['모든 출처','교수자','동료'])sourceChoice.append(new Option(title,title));
+  let chosen=0;
+  const buttons=filters.map(([title],i)=>reflectionButton(controls,title,()=>{chosen=i;filterCards()}));
+  function filterCards(){
+   const scope=sources.filter(s=>!sourceChoice.selectedIndex||s.label.startsWith(sourceChoice.value));
+   buttons.forEach((b,i)=>{const count=scope.filter(s=>filters[i][1](traces.get(s))).length;b.textContent=filters[i][0]+' '+count;b.setAttribute('aria-pressed',String(chosen===i));b.disabled=!count&&i!==0});
+   for(const s of sources)s.card.hidden=!scope.includes(s)||!filters[chosen][1](traces.get(s));
+  }
+  sourceChoice.onchange=()=>{chosen=0;filterCards()};
+  const refresh=reflectionButton(controls,'최신 글로 갱신',async()=>{
+   refresh.disabled=true;
+   try{await tick({readOnly:true});if(root.open&&paper===seat.value){root.close();openReflections(base)}}finally{refresh.disabled=false}
+  });
+  refresh.hidden=!teacher;
   const legacy=new Map();
   get('edits',paper).forEach((event,i)=>{
    if(event.kind==='피드백 반영 완료'&&event.feedbackId)legacy.set(event.feedbackId,{event,step:i+1});
@@ -77,9 +96,16 @@ async function openReflections(base=0,focusId=''){
    const r=get('responses',paper).find(v=>v.id===s.id);
    const old=legacy.get(s.legacy);
    const marked=old&&old.event.quote===s.quote;
-   courseEl('strong',s.label+' · '+(r?.status||(marked?'기존 반영 완료 표시':'답변 전')),card);
-   if(s.quote)courseEl('blockquote',s.quote,card);
+   const trace=traces.get(s);
+   card.dataset.trace=trace.state;
+   courseEl('strong',s.label+(r?' · 학생 답변 '+r.status:marked?' · 기존 완료 표시':''),card);
+   if(s.quote&&trace.current===undefined)courseEl('blockquote',s.quote,card);
    courseEl('p',s.text,card);
+   showFeedbackTrace(card,s,trace);
+   if(Number.isInteger(s.step)&&s.step>=0&&s.step<=get('edits',paper).length)reflectionButton(card,'원고 전체 비교',()=>{
+    if(seat.value!==paper)return;
+    openRevisionComparison();$('revisionFrom').value=String(s.step);$('revisionTo').value=String(capturedStep);drawRevisionComparison();
+   });
    if(r&&!editing){
     courseEl('p','학생 답변 · '+r.note,card);evidence(card,r);
     if(!teacher)reflectionButton(card,'답변 수정',()=>draw(card,s,true));
@@ -117,10 +143,11 @@ async function openReflections(base=0,focusId=''){
    };
   }
   if(focusId)sources.sort((a,b)=>Number(b.legacy===focusId)-Number(a.legacy===focusId));
-  for(const s of sources)draw(courseEl('section',undefined,list),s);
+  for(const s of sources){s.card=courseEl('section',undefined,list);draw(s.card,s)}
+  filterCards();
   const current=new Set(sources.map(s=>s.id));
   for(const r of get('responses',paper).filter(v=>!current.has(v.id))){
-   const card=courseEl('section',undefined,list);
+   const card=courseEl('section',undefined,root);
    courseEl('strong','변경되었거나 삭제된 이전 의견 · '+r.status,card);courseEl('p',r.note,card);evidence(card,r);
   }
  }catch(err){status.textContent=err.message}

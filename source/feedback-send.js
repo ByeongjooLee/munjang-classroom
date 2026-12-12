@@ -14,7 +14,7 @@ $('send').onclick=async()=>{
  try{
   const until=Date.now()+15000;while(working&&Date.now()<until)await new Promise(r=>setTimeout(r,40));
   if(working||seat.value!==paper||locked)throw Error('동기화가 끝난 뒤 다시 시도하세요.');
-  if(!feedbackDraft?.id||feedbackDraft.text!==text)feedbackDraft={id:crypto.randomUUID(),text,step:typeof pos==="number"?pos:get("edits").length,anchor:body.value.slice(body.selectionStart,body.selectionEnd)||'글 전체'};
+  if(!feedbackDraft?.id||feedbackDraft.text!==text)feedbackDraft={id:crypto.randomUUID(),text,start:body.selectionStart,end:body.selectionEnd,step:typeof pos==="number"?pos:get("edits").length,anchor:body.value.slice(body.selectionStart,body.selectionEnd)||'글 전체'};
   rememberFeedbackDraft();
   if(!get('comments').some(c=>c.id===feedbackDraft.id)){
    if(!put('comments',[...get('comments'),{...feedbackDraft}]))throw Error('의견을 저장 대기열에 넣지 못했습니다.');
