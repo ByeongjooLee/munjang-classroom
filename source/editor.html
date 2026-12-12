@@ -56,6 +56,10 @@ body.focusWriting{overflow:hidden}.focusWriting main article:first-of-type{posit
 
 
 
+
+
+
+
 /* BEGIN CLEAN INTERFACE */
 :root{--paper:#fff;--canvas:#f5f6f4;--text:#263b38;--muted:#6f7c78;--line:#dfe5e1;--accent:#245e50;--soft:#edf4f0}body{background:var(--canvas);color:var(--text);font:14px/1.6 'Malgun Gothic',sans-serif}button,select,input,textarea{font:inherit}button,select{border:1px solid var(--line);border-radius:8px;padding:8px 12px;color:var(--text);background:white}button:hover,summary:hover{background:var(--soft)}button:disabled{opacity:.5;cursor:default}button:focus-visible,summary:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid #6b9d8e;outline-offset:3px}input,textarea{border:1px solid var(--line);border-radius:8px}button.active,#send,#markBtn,#enter{background:var(--accent);border-color:var(--accent);color:white}h1,h2,h3{letter-spacing:-.035em}h2{font-size:17px}small{color:var(--muted)}header.appHeader{padding:16px 3%;background:white;color:var(--text);border-bottom:1px solid var(--line);gap:20px;justify-content:flex-start}header strong{font:700 25px Batang,serif;letter-spacing:-.1em}header>span{color:var(--muted);font-size:13px}.headerActions{display:flex;gap:8px;align-items:center;margin-left:auto}#net{font-size:12px;max-width:250px;overflow-wrap:anywhere}#courseTab{background:var(--accent);color:white;border-color:var(--accent)}nav.paperBar{padding:12px 3%;gap:10px;background:var(--canvas);border-bottom:1px solid var(--line)}#identity{font-weight:400;font-size:12px;color:var(--muted);order:5;margin-left:auto}#seat{max-width: min(410px,70vw);background:white}.uiMenu{position:relative;display:inline-block}.uiMenu>summary{list-style:none;cursor:pointer;border:1px solid var(--line);border-radius:8px;padding:8px 13px;background:white;white-space:nowrap}.uiMenu>summary::after{content:'⌄';margin-left:10px;color:var(--muted)}summary::-webkit-details-marker{display:none}.uiMenu>.uiMenuPanel{position:absolute;top:calc(100% + 8px);right:0;z-index:80;min-width:225px;padding:12px;background:white;border:1px solid var(--line);box-shadow:0 12px 35px #203c3620;border-radius:12px;display:flex;flex-direction:column;gap:8px}.uiMenu:not([open])>.uiMenuPanel{display:none}.uiMenuPanel label{display:flex;flex-direction:column;gap:6px}.workspaceTools{display:flex;flex-direction:column;gap:6px}.workspaceTools button{text-align:left}.paperBar #newPaper{font-weight:600}main{max-width:1460px;margin:auto;padding:28px 3%;gap:24px;grid-template-columns:minmax(0,860px) 290px;align-items:start}article{min-width:0;border:1px solid var(--line);border-radius:14px;padding:36px 40px;box-shadow:0 3px 14px #253a3304}article h1{font:700 28px/1.5 Batang,serif;margin:10px 0 8px}.paperIntro{font-size:13px;color:var(--muted);margin:0 0 24px}article>hr{border:0;border-top:1px solid var(--line);margin:24px 0}.paperDetails{margin:20px 0}.paperDetails>summary,.replayDetails>summary,.logDetails>summary,.guideDetails>summary,.colorDetails>summary{cursor:pointer;font-weight:600;font-size:13px;padding:10px 0;color:#49665d}.paperDetails>.uiMenuPanel{padding-top:8px}.manuscriptDetails{margin:0;border:0;background:var(--canvas);padding:18px}.manuscriptDetails legend{display:none}.manuscriptDetails label{font-size:12px;color:var(--muted)}.manuscriptDetails input,.manuscriptDetails textarea{background:white;color:var(--text)}.editorToolbar{margin:0 -8px 14px;padding:10px 8px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}#tools{display:flex;gap:6px;align-items:center;flex-wrap:wrap}.editorToolbar button,.editorToolbar summary{padding:6px 10px;font-size:13px}.editorToolbar .uiMenuPanel{left:0;right:auto}#body{outline:none!important;min-height:440px}.colorDetails{margin-top:16px}.colorDetails>summary{color:var(--muted);font-weight:400;font-size:12px}aside{border:1px solid var(--line);border-radius:14px;padding:22px;min-width:0}aside h2{margin-top:10px}#comments{color:#315a53;font-size:14px}#review>small{display:block;margin:14px 0}#msg{min-height:130px;margin:12px 0;resize:vertical}#send{width:100%}#bankPick{width:100%;margin:8px 0}#bankOpen{font-size:12px;border:0;background:transparent;color:var(--accent)}#feedbackSendStatus{font-size:12px;overflow-wrap:anywhere}.replayDetails{border-top:1px solid var(--line);margin-top:22px;padding-top:10px}.replayDetails .uiMenuPanel>h2{display:none}.replayDetails button{font-size:12px;margin:3px}#line{width:100%}#ev{font-size:12px;color:var(--muted)}.teacher-ui .marking main,.marking main{grid-template-columns:repeat(2,minmax(0,1fr))}.marking aside{grid-column:1/-1;max-width:none}.student-ui:not(.showFeedback) main{grid-template-columns:minmax(0,860px) 290px}.student-ui:not(.showFeedback) #correction{display:none}.student-ui:not(.showFeedback) aside{grid-column:auto}.teacher-ui #feedbackView{display:none}.teacher-ui .editorToolbar{display:none}#markTools>p{font-size:13px;color:var(--muted)}#markTools button{margin:3px}#correctionVersions{margin:18px 0;padding:12px;background:var(--soft);border-radius:8px;display:flex;gap:8px;flex-wrap:wrap;align-items:center}#correctionVersions button{font-size:12px}#markedCopy{min-height:440px}#roster{max-width:1500px;margin:auto;padding:24px 3%;gap:16px;grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}#roster button{height:215px;padding:18px;border:1px solid var(--line);border-radius:12px;gap:12px;background:white;box-shadow:0 3px 12px #20382e05}#roster b{font-size:13px;font-weight:600}#roster span{font:14px/1.9 Batang,serif;color:#53625c}#roster button.pastePending,#roster button.pastePending span{background:white;color:#6e3434}#roster button.pastePending{border:1px solid var(--line);border-top:3px solid #b96d67}#roster button.revisedPaste{border-left:3px solid #9271ae}#roster.compact{display:none}#stats{background:transparent;color:var(--muted);font-size:12px;max-width:1400px;margin:auto;padding:8px 3% 24px}#writingLog{max-width:1370px;border:1px solid var(--line);border-radius:12px;padding:14px 24px;margin:0 auto 32px}dialog{border:1px solid var(--line);border-radius:16px;padding:26px;box-shadow:0 24px 80px #162d3233;max-height:88dvh;overflow:auto}dialog::backdrop{background:#132e344d;backdrop-filter:blur(2px)}dialog h2{font-size:22px;margin:0 0 16px}dialog button{margin:3px}dialog label{font-size:13px}#courseContent section{border-color:var(--line);border-radius:12px}#courseContent th,#courseContent td{padding:12px}#courseContent th{background:var(--soft)}.focusWriting main article:first-of-type{inset:16px max(16px,calc((100vw - 1000px)/2));padding:32px 7%;border-radius:12px}.focusWriting .editorToolbar{display:block}.focusWriting .writingExit{margin-bottom:12px}.focusWriting .paperIntro{display:none}
 @media(max-width:900px){header.appHeader{gap:12px}header>span{display:none}.headerActions{gap:6px}#net{max-width:140px}main,.marking main,.student-ui:not(.showFeedback) main{grid-template-columns:1fr}aside,.student-ui:not(.showFeedback) aside{grid-column:1/-1}article{padding:28px}#roster{grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}}
@@ -147,6 +151,16 @@ del.proofChange{background:#ffe4df;color:#932e21}ins.proofChange{background:#d3f
 #proofDialog label select{max-width:100%;min-width:0}
 #proofDialog input:disabled{opacity:1}
 #proofDialog .proofSave{display:block;color:#205e64}
+#reflectionDialog{width:min(810px,94vw);overflow-wrap:anywhere}
+#reflectionDialog .proofHead{display:flex;justify-content:space-between;align-items:center;background:white;position:sticky;top:-26px;padding:12px 0;z-index:2}
+#reflectionDialog section{padding:16px;border:1px solid var(--line);border-radius:10px;margin:14px 0}
+#reflectionDialog section>strong{color:#205e64}
+#reflectionDialog blockquote{margin:10px 0;border-left:3px solid #60978b;background:#eef5f3;padding:10px;white-space:pre-wrap;max-height:12em;overflow:auto}
+#reflectionDialog p{white-space:pre-wrap}
+#reflectionDialog small,#reflectionDialog label{display:block;margin:8px 0}
+#reflectionDialog textarea{display:block;width:100%;padding:10px;margin-top:5px}
+#reflectionDialog button[type=submit]{background:#205e64;color:white}
+#reflectionDialog summary{cursor:pointer;color:#205e64;padding:10px 0}
 /* END CLEAN INTERFACE */
 /* BEGIN MANUSCRIPT BOARD */
 body.overview{background:radial-gradient(ellipse at 10% 15%,#e1eaf1 0,transparent 45%),radial-gradient(ellipse at 90% 50%,#f4e7db 0,transparent 50%),#f4f2ed;background-attachment:fixed}.overview header.appHeader{background:#ffffffcc}.overview .paperBar{background:transparent;border:0}#boardHero{max-width:1500px;margin:0 auto;padding:30px 3% 8px;display:grid;grid-template-columns:1fr auto;gap:22px}.boardEyebrow{font-size:11px;letter-spacing:.15em;color:#647d85;font-weight:700}#boardTitle{font:700 34px/1.4 Batang,serif;margin:8px 0;color:#263e46;letter-spacing:-.05em}#boardDescription{color:#6f7c7d;font-size:14px;margin:8px 0}#boardMetrics{display:flex;gap:30px;align-items:center;padding:14px 24px;background:#ffffff80;border:1px solid #ffffffba;border-radius:16px}#boardMetrics>div{display:flex;flex-direction:column;gap:3px;align-items:center}#boardMetrics strong{font:700 26px/1.2 'Malgun Gothic',sans-serif;color:#385f67}#boardMetrics small{font-size:11px;white-space:nowrap}.boardControls{grid-column:1/-1;display:flex;gap:12px;align-items:end;flex-wrap:wrap;padding:16px;background:#ffffffb5;border:1px solid white;border-radius:14px;box-shadow:0 4px 18px #38596605}.boardControls label{font-size:11px;display:flex;flex-direction:column;gap:6px;color:#5f7277}.boardControls input,.boardControls select{height:42px;background:white;border:1px solid #dbe3e4;border-radius:9px;color:#314b54;padding:8px 12px}.boardSearch{flex:1;min-width:220px}.boardControls input{width:100%}.boardControls button{height:42px;font-size:12px}#boardResults{grid-column:1/-1;margin:0;color:#6c7b7c;font-size:12px}body:not(.overview) #boardHero,body:not(.overview) #boardEmpty{display:none}#boardEmpty{max-width:1300px;margin:20px auto;padding:40px;text-align:center;border:1px dashed #c5d3d4;border-radius:14px;color:#6d7c7f}#roster{padding-top:14px;align-items:start;gap:20px;grid-template-columns:repeat(auto-fill,minmax(270px,1fr))}#roster button.boardCard{height:260px;border:1px solid #e4e5e1;background:#fffcf8;border-radius:14px;padding:22px;box-shadow:0 4px 16px #394c4d09;position:relative;transition:transform .15s,box-shadow .15s}#roster button.boardCard:hover{transform:translateY(-3px);box-shadow:0 12px 25px #394c4d17}#roster button.boardCard:focus-visible{outline:3px solid #547f83}#roster .boardCard b{font:700 20px/1.5 Batang,serif;color:#30444d;letter-spacing:-.03em}#roster .boardCardMeta{font-size:11px;line-height:1.7;color:#7a8485;white-space:normal}#roster .boardCard span{font:14px/1.8 Batang,serif;color:#526468;-webkit-line-clamp:5}#roster .boardCard[data-status="feedback"]{background:#f7fbf8;border-top:4px solid #8eb5a4}#roster .boardCard[data-status="empty"]{background:#fafafa;border-top:4px solid #b9bec3}#roster .boardCard[data-status="waiting"]{border-top:4px solid #c9b38b}#roster .boardCard.pastePending{border-right:3px solid #c88a85}#roster .boardCard.revisedPaste{border-left:3px solid #ab92c0}#roster[data-layout="list"]{grid-template-columns:1fr}#roster[data-layout="list"] .boardCard{height:auto;min-height:105px;display:grid;grid-template-columns:minmax(160px,1fr) 1.5fr;gap:6px 24px}#roster[data-layout="list"] .boardCardMeta{grid-column:1;grid-row:2}#roster[data-layout="list"] .boardCard span{grid-column:2;grid-row:1/3;-webkit-line-clamp:3}#roster[data-layout="sections"]{grid-template-columns:repeat(3,minmax(0,1fr));align-items:start}.boardColumn{min-width:0;background:#ffffff60;padding:14px;border:1px solid #ffffffa6;border-radius:16px}.boardColumn h2{font-size:14px;color:#48616a;margin:4px 0 18px}.boardColumn .boardCard{width:100%;margin-bottom:14px}.columnEmpty{color:#7f8d91;font-size:12px;text-align:center;padding:28px 8px}#roster .boardStash{display:none!important}.overview #openBoard{display:none}.overview #feedbackView{display:none}.overview #all{display:none}.overview #newPaper{background:#285c66;color:white}.overview #identity{display:none}#pinPaper{color:#8b692c;font-size:12px}
@@ -197,7 +211,7 @@ function demoApi(url,x={}){let d=JSON.parse(sessionStorage.getItem('munjang-exam
  if(url==='accounts'&&admin&&x.action==='issue'){const m=d.members.find(m=>m.id===x.id);if(!m)throw Error('학생을 선택하세요.');return {name:m.name.split(' · ')[0],room:'체험 강의실',code:String(crypto.getRandomValues(new Uint32Array(1))[0]%10000).padStart(4,'0'),expires:Date.now()+1800000};}
  if(url==='course')return demoCourse(x,d,admin);
  if(url==='state')return {room:'체험 강의실',title:'체험 강의실',id:'d0',admin,members:d.members.filter(m=>admin||m.owner==='d0'),docs:d.docs.filter(v=>admin||d.members.some(m=>m.owner==='d0'&&m.id===v.id))};
- if(url==='write'){if(x.kind==='proof'&&(admin||!d.members.some(m=>m.id===x.id&&m.owner==='d0')))throw Error('학생 본인만 퇴고 기록을 수정할 수 있습니다.');if(d.members.find(m=>m.id===x.id)?.trashed)throw Error('휴지통에 있는 원고입니다. 복원한 뒤 작성하세요.');let doc=d.docs.find(o=>o.id===x.id&&o.kind===x.kind);if(!doc){doc={id:x.id,kind:x.kind,rev:0};d.docs.push(doc)}doc.data=x.data;res.rev=++doc.rev}
+ if(url==='write'){if(['proof','responses'].includes(x.kind)&&(admin||!d.members.some(m=>m.id===x.id&&m.owner==='d0')))throw Error('학생 본인만 퇴고 기록을 수정할 수 있습니다.');if(d.members.find(m=>m.id===x.id)?.trashed)throw Error('휴지통에 있는 원고입니다. 복원한 뒤 작성하세요.');let doc=d.docs.find(o=>o.id===x.id&&o.kind===x.kind);if(!doc){doc={id:x.id,kind:x.kind,rev:0};d.docs.push(doc)}doc.data=x.data;res.rev=++doc.rev}
  if(url==='paper'){res.id=crypto.randomUUID();d.members.push({id:res.id,owner:'d0',name:'예시 생도 가 · '+x.title})}
  if(url==='feedbackbank'&&admin){
  const rows=d.templates||(d.templates=[]);
@@ -429,7 +443,7 @@ function memo(parent,id,quote,text){
  const events=[...get('edits'),{at:0,del:0,add:'',kind:'피드백 반영 완료',time:Date.now(),feedbackId:id,quote,feedback:text}];
  if(put('edits',events)){openedMemos.delete(key);history=events;showCorrection(true);draw()}
  };
- box.append(summary,content,done);parent.append(box)
+ box.append(summary,content,done);reflectionButton(box,'반영 내용 기록',()=>openReflections(0,id));parent.append(box)
 }
 function memoComments(){
  $('memoTools').hidden=teacher;if(teacher)return;
@@ -469,7 +483,7 @@ $('markBtn').onclick=()=>{let data=structuredClone(displayedCorrection||correcti
  correctionRange={...(sel||{start:0,end:0}),data,id:seat.value};$('beforeMark').textContent=data.base.slice(correctionRange.start,correctionRange.end)||data.base.slice(Math.max(0,correctionRange.start-35),correctionRange.start)+' ▏ '+data.base.slice(correctionRange.end,correctionRange.end+35);$('markForm').elements.markType.value=correctionRange.start===correctionRange.end?'insert':'replace';$('newMark').value='';$('markDialog').showModal();$('newMark').focus()};
 $('markForm').onsubmit=e=>{e.preventDefault();let {start,end,data,id}=correctionRange,text=$('newMark').value;if(id!==seat.value)return;const type=$('markForm').elements.markType.value;if((['replace','insert','note'].includes(type)&&!text.trim())||(type==='delete'&&start===end)){alert('이 기호에 필요한 구절이나 문구를 입력하세요.');return}
  if(data.items.some(m=>start<m.end&&end>m.start||m.start>start&&m.start<end)){alert('이미 첨삭한 부분과 겹칩니다. 원문을 다시 선택하세요.');return}
- data.items.push({start,end,text,type,original:data.base.slice(start,end),seq:Date.now()});data.items.sort((a,b)=>a.start-b.start||a.end-b.end);
+ data.items.push({start,end,text,type,original:data.base.slice(start,end),step:pos??get('edits').length,seq:Date.now()});data.items.sort((a,b)=>a.start-b.start||a.end-b.end);
  if(saveCorrection(data)){$('markDialog').close();$('markStatus').textContent='학생에게 첨삭을 반영했습니다.';showCorrection(true)}};
 $('cancelMark').onclick=()=>$('markDialog').close();
 $('removeMark').onmousedown=e=>e.preventDefault();
@@ -1005,7 +1019,7 @@ $('send').onclick=async()=>{
  try{
   const until=Date.now()+15000;while(working&&Date.now()<until)await new Promise(r=>setTimeout(r,40));
   if(working||seat.value!==paper||locked)throw Error('동기화가 끝난 뒤 다시 시도하세요.');
-  if(!feedbackDraft?.id||feedbackDraft.text!==text)feedbackDraft={id:crypto.randomUUID(),text,anchor:body.value.slice(body.selectionStart,body.selectionEnd)||'글 전체'};
+  if(!feedbackDraft?.id||feedbackDraft.text!==text)feedbackDraft={id:crypto.randomUUID(),text,step:typeof pos==="number"?pos:get("edits").length,anchor:body.value.slice(body.selectionStart,body.selectionEnd)||'글 전체'};
   rememberFeedbackDraft();
   if(!get('comments').some(c=>c.id===feedbackDraft.id)){
    if(!put('comments',[...get('comments'),{...feedbackDraft}]))throw Error('의견을 저장 대기열에 넣지 못했습니다.');
@@ -1182,7 +1196,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')for(const menu of do
  }
  function proofSummary(id){
   const data=proofData(id),base=validBases(id).at(-1);
-  return '점검 '+data.checks.filter(Boolean).length+'/4 · '+(base?'기준 이후 편집 기록 '+(get('edits',id).length-base.count)+'건':'기준 미지정');
+  return '점검 '+data.checks.filter(Boolean).length+'/4 · 첨삭 답변 '+get('responses',id).length+'건 · '+(base?'기준 이후 편집 기록 '+(get('edits',id).length-base.count)+'건':'기준 미지정');
  }
  const overviewDialog=courseEl('dialog',undefined,document.body);overviewDialog.id='proofOverview';
  overviewDialog.setAttribute('aria-label','학생 퇴고 현황');
@@ -1221,6 +1235,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')for(const menu of do
   courseEl('strong',seat.selectedOptions[0]?.text||'원고',proofDialog);
   const fmt=t=>new Date(t).toLocaleString('ko-KR',{timeZone:'Asia/Seoul'});
   const summary=courseEl('p','',proofDialog);
+  action(proofDialog,'첨삭 반영 기록 보기',()=>{if(paperKey===proofKey()){proofDialog.close();openReflections(baseline())}});
   const bases=validBases().reverse();
   if(bases.length){
    const label=courseEl('label','비교할 기준 ',proofDialog),select=courseEl('select',undefined,label);
@@ -1267,6 +1282,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')for(const menu of do
   }
   renderMore();proofDialog.showModal();proofDialog.scrollTop=0;
  }
+ action(proof,'첨삭 반영 기록',()=>openReflections(baseline()));
  const inspectProof=action(proof,'퇴고 점검',openProof);
  const setProof=action(proof,'현재 글을 기준으로',()=>{
   if(teacher)return;
@@ -1326,6 +1342,135 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')for(const menu of do
  new ResizeObserver(()=>{if(ribbon.offsetHeight)document.documentElement.style.setProperty('--ribbon-height',ribbon.offsetHeight+'px')}).observe(ribbon);
 }
 // END CLEAN INTERFACE
+
+// Student responses refer to actual edit steps. Never treat a self-report as proof of a change.
+const reflectionDialog=courseEl('dialog',undefined,document.body);
+reflectionDialog.id='reflectionDialog';reflectionDialog.setAttribute('aria-label','첨삭 반영 기록');
+let reflectionGeneration=0;
+function reflectionButton(root,title,fn){
+ const b=courseEl('button',title,root);b.type='button';b.onclick=fn;return b;
+}
+async function reflectionSources(paper){
+ const list=[];
+ function add(key,label,quote,text,step,legacy){
+  list.push({key,label,quote:quote||'',text,step,legacy});
+ }
+ get('comments',paper).forEach((c,i)=>add(['comment',c.id||i],'교수자 의견',c.anchor,c.text,c.step,'comment:'+(c.id||i)));
+ get('correction',paper).forEach((v,i)=>{
+  for(const m of v.items||[]){
+   const type=m.type||(m.start===m.end?'insert':m.text?'replace':'delete');
+   const label={insert:'삽입',replace:'바꾸기',delete:'삭제',note:'의견',paragraph:'문단 나누기'}[type]||'첨삭';
+   add(['mark',i,m.seq],'교수자 · '+(v.title||'첨삭본 '+(i+1)),m.original??v.base.slice(m.start,m.end),label+(m.text?' · '+m.text:''),m.step??v.step,'mark:'+m.seq);
+  }
+ });
+ const {direct,assigned,shared}=await api('course',{action:demoMode?'directReflections':'reflectionSources',paper});
+ for(const r of direct)for(const item of peerItems(r))add(['direct',r.id,item.id,item.start],'동료 · '+r.name+' · 직접 요청',item.quote,item.feedback,r.step);
+ for(const r of assigned)for(const item of peerItems(r))add(['assignment',r.submission,r.reviewer,item.id,item.start],'동료 · '+r.name+' · '+r.title,item.quote,item.feedback,r.step);
+ for(const r of shared)add(['shared',r.id],'동료 · '+r.name+' · 강의실 공유',r.quote,r.text);
+ await Promise.all(list.map(async item=>{
+  const bytes=new TextEncoder().encode(JSON.stringify([paper,item.key,item.quote,item.text]));
+  item.id=Array.from(new Uint8Array(await crypto.subtle.digest('SHA-256',bytes)),n=>n.toString(16).padStart(2,'0')).join('');
+ }));
+ return list;
+}
+async function openReflections(base=0,focusId=''){
+ const paper=seat.value;if(!paper||composing)return;
+ stopReplay();
+ const generation=++reflectionGeneration,root=reflectionDialog;
+ const edited=body.value,start=body.selectionStart,end=body.selectionEnd;
+ const selected=!teacher&&end>start&&end-start<=2000&&!!edited.slice(start,end).trim();
+ root.replaceChildren();
+ const head=courseEl('div',undefined,root);head.className='proofHead';
+ courseEl('h2','첨삭 반영 기록',head);reflectionButton(head,'닫기',()=>root.close());
+ courseEl('strong',seat.selectedOptions[0].text,root);
+ courseEl('p',teacher?'반영 여부와 이유는 학생의 답변입니다. 연결 구절과 비교 화면은 답변 당시의 작성 이력에서 불러옵니다.':'원고를 고친 뒤 본문에서 수정한 구절을 선택하고 이 창을 열면 답변에 연결할 수 있습니다. 답변은 교수자와 본인만 봅니다.',root);
+ if(selected)courseEl('blockquote','선택한 구절 · '+edited.slice(start,end),root);
+ else if(!teacher&&end-start>2000)courseEl('p','구절은 2,000자까지 연결할 수 있습니다.',root);
+ const status=courseEl('p','첨삭을 불러오는 중…',root);status.setAttribute('role','status');
+ root.showModal();root.scrollTop=0;
+ try{
+  const sources=await reflectionSources(paper);
+  if(generation!==reflectionGeneration||!root.open||paper!==seat.value)return;
+  const list=courseEl('div',undefined,root);
+  const legacy=new Map();
+  get('edits',paper).forEach((event,i)=>{
+   if(event.kind==='피드백 반영 완료'&&event.feedbackId)legacy.set(event.feedbackId,{event,step:i+1});
+  });
+  function summary(){
+   const ids=new Set(get('responses',paper).map(v=>v.id));
+   status.textContent=sources.length?'받은 첨삭 '+sources.length+'건 · 답변 '+sources.filter(s=>ids.has(s.id)).length+'건':'이 원고에 받은 첨삭이 없습니다.';
+  }
+  summary();
+  function evidence(card,r){
+   const events=get('edits',paper);
+   courseEl('small',(r.id?'답변 시점 · ':'완료 표시 시점 · ')+courseTime(r.at)+' · '+r.step+'단계',card);
+   if(r.step>events.length||(r.step&&events[r.step-1]?.time!==r.time)){courseEl('p','해당 편집 이력을 확인할 수 없습니다.',card);return}
+   if(r.end>r.start){
+    const extract=courseEl('details',undefined,card);
+    courseEl('summary','학생이 연결한 수정 구절',extract);
+    extract.ontoggle=()=>{if(extract.open&&!extract.querySelector('blockquote'))courseEl('blockquote',revisionText(events,r.step).slice(r.start,r.end),extract)};
+   }
+   if(!r.from)courseEl('small','비교 기준이 없어 작성 이력에서 이전 시점을 선택할 수 있습니다.',card);
+   else if(r.from===r.step)courseEl('small','기준과 답변 시점이 같습니다.',card);
+   reflectionButton(card,r.from?(r.id?'기준과 답변 당시 글 비교':'기준과 완료 당시 글 비교'):'작성 이력 비교',()=>{
+    if(seat.value!==paper)return;
+    openRevisionComparison();$('revisionFrom').value=String(r.from||Math.max(0,r.step-1));$('revisionTo').value=String(r.step);drawRevisionComparison();
+   });
+  }
+  function draw(card,s,editing=false){
+   card.replaceChildren();
+   const r=get('responses',paper).find(v=>v.id===s.id);
+   const old=legacy.get(s.legacy);
+   const marked=old&&old.event.quote===s.quote;
+   courseEl('strong',s.label+' · '+(r?.status||(marked?'기존 반영 완료 표시':'답변 전')),card);
+   if(s.quote)courseEl('blockquote',s.quote,card);
+   courseEl('p',s.text,card);
+   if(r&&!editing){
+    courseEl('p','학생 답변 · '+r.note,card);evidence(card,r);
+    if(!teacher)reflectionButton(card,'답변 수정',()=>draw(card,s,true));
+    return;
+   }
+   if(marked&&!r){
+    courseEl('p','이전에 학생이 반영 완료로 표시했습니다. 별도 답변은 없습니다.',card);
+    evidence(card,{at:old.event.time,time:old.event.time,step:old.step,from:s.step>0&&s.step<=old.step?s.step:0});
+   }
+   if(teacher)return;
+   const form=courseEl('form',undefined,card);
+   const choice=courseEl('select',undefined,courseEl('label','반영 여부 ',form));
+   choice.append(new Option('선택하세요',''),...['반영','일부 반영','미반영','보류'].map(v=>new Option(v,v)));choice.required=true;choice.value=r?.status||'';
+   const note=courseEl('textarea',undefined,courseEl('label','어떻게 고쳤나요? 반영하지 않았다면 그 이유를 적어 주세요.',form));
+   note.rows=2;note.maxLength=1000;note.required=true;note.value=r?.note||'';
+   const link=courseEl('input',undefined,courseEl('label','선택한 구절 연결 ',form));link.type='checkbox';link.checked=selected;link.parentElement.hidden=!selected;
+   const from=s.step||base||0;
+   courseEl('small',s.step?'비교 기준 · 첨삭 대상 원고 '+s.step+'단계':base?'비교 기준 · 퇴고 기준 '+base+'단계':'시점 정보가 없는 의견입니다. 필요하면 퇴고 기준을 먼저 지정하세요.',form);
+   if(r)courseEl('small','다시 저장하면 답변 시점과 연결 구절이 현재 선택으로 바뀝니다.',form);
+   const submit=courseEl('button','답변 저장',form);submit.type='submit';
+   if(r)reflectionButton(form,'취소',()=>draw(card,s));
+   const msg=courseEl('small','',form);msg.setAttribute('role','status');
+   form.onsubmit=async e=>{
+    e.preventDefault();
+    if(teacher||seat.value!==paper||body.value!==edited||locked){msg.textContent='원고 상태가 바뀌었습니다. 내용을 복사한 뒤 다시 열어 주세요.';return}
+    if(!note.value.trim()){msg.textContent='반영 내용이나 이유를 적어 주세요.';return}
+    const events=get('edits'),step=events.length;
+    const answer={id:s.id,status:choice.value,note:note.value.trim(),step,time:events.at(-1)?.time||0,from:Number.isSafeInteger(from)&&from<=step?from:0,at:Date.now(),start:link.checked?start:0,end:link.checked?end:0};
+    const rows=get('responses').filter(v=>v.id!==s.id);rows.push(answer);
+    if(rows.length>500||JSON.stringify(rows).length>450000){msg.textContent='이 원고의 답변 저장 한도에 도달했습니다.';return}
+    if(!put('responses',rows)){msg.textContent='저장 상태를 확인하세요.';return}
+    submit.disabled=true;msg.textContent='저장 중…';
+    try{await flushCourse();if(generation===reflectionGeneration){draw(card,s);summary()}}
+    catch(err){msg.textContent=err.message;submit.disabled=false}
+   };
+  }
+  if(focusId)sources.sort((a,b)=>Number(b.legacy===focusId)-Number(a.legacy===focusId));
+  for(const s of sources)draw(courseEl('section',undefined,list),s);
+  const current=new Set(sources.map(s=>s.id));
+  for(const r of get('responses',paper).filter(v=>!current.has(v.id))){
+   const card=courseEl('section',undefined,list);
+   courseEl('strong','변경되었거나 삭제된 이전 의견 · '+r.status,card);courseEl('p',r.note,card);evidence(card,r);
+  }
+ }catch(err){status.textContent=err.message}
+}
+// END REFLECTIONS
 
 // BEGIN MANUSCRIPT BOARD
 function boardSelect(rows,{query='',filter='all',sort='recent'}={}){
@@ -1454,6 +1599,13 @@ function demoDirectPeer(x,d,admin){
  const snapshot=paper=>{const doc=d.docs.find(v=>v.id===paper&&v.kind==='edits'),events=doc?.data||[],notes={};for(const e of events)if(e.note)notes[e.note.id]=e.note.text;return {text:revisionText(events,events.length),notes,layout:structuredClone(d.docs.find(v=>v.id===paper&&v.kind==='layout')?.data||[]),revision:doc?.rev||0,step:events.length};};
  if(!d.directRequests){d.directRequests=[];for(const [owner,reviewer,completed] of [['d1','d0',0],['d0','d2',Date.now()]]){const snap=snapshot(owner);if(!d.members.some(m=>m.id===owner)||!d.members.some(m=>m.id===reviewer)||!snap.text)continue;d.directRequests.push({id:'demo-direct-'+owner,owner,reviewer,paper:owner,revision:snap.revision,layout_rev:0,snapshot:snap,title:snap.layout[2]?.title||'체험 원고',created:Date.now()-60000,canceled:0,completed,quote:'',feedback:completed?'장면이 잘 떠오릅니다. 마지막 문장에 관찰한 내용을 한 가지 더 넣어 보면 좋겠습니다.':'',rev:completed?1:0});}save();}
  d.directSeen??={};
+ if(x.action==='directReflections'){
+  if(!d.members.some(m=>m.id===x.paper&&(admin||m.owner===uid)))throw Error('원고를 확인하세요.');
+  const name=id=>d.members.find(m=>m.id===id)?.name.split(' · ')[0]||'동료';
+  const direct=d.directRequests.filter(r=>r.paper===x.paper&&r.completed&&!r.canceled).map(r=>({...r,name:name(r.reviewer),step:r.snapshot.step}));
+  const assigned=(d.peerReviews||[]).flatMap(r=>{const v=d.submissions.find(v=>v.id===r.submission&&v.paper===x.paper);return v?[{...r,name:name(r.reviewer),step:v.snapshot.step,title:d.assignments.find(a=>a.id===r.assignment)?.title}]:[]});
+  return {direct,assigned,shared:d.feedback.map((r,id)=>({...r,id})).filter(r=>r.target===x.paper)};
+ }
  if(x.action==='directNotifications')return {items:admin?[]:d.directRequests.filter(r=>!r.canceled&&(r.reviewer===uid?d.directSeen[r.id]===undefined:r.owner===uid&&r.completed&&(d.directSeen[r.id]??-1)<r.rev)).map(r=>({id:r.id,kind:r.reviewer===uid?'request':'completed',version:r.reviewer===uid?0:r.rev}))};
  const named=r=>({...r,seen:d.directSeen[r.id]??-1,ownerName:d.members.find(m=>m.id===r.owner)?.name.split(' · ')[0]||'',reviewerName:d.members.find(m=>m.id===r.reviewer)?.name.split(' · ')[0]||''});
  if(x.action==='directList')return {members:d.members.filter(m=>m.id===m.owner&&m.id!==uid).map(m=>({id:m.id,name:m.name.split(' · ')[0]})),requests:d.directRequests.filter(r=>admin||r.owner===uid||r.reviewer===uid).sort((a,b)=>b.created-a.created).map(r=>{const {snapshot,...v}=named(r);return v})};

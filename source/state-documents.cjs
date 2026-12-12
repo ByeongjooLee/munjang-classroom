@@ -10,7 +10,17 @@ async function selectStateDocs(s,db,after,known){
  for(let i=0;i<selected.length;i+=80){const ids=selected.slice(i,i+80).map(d=>d.cursor);rows.push(...await db.all('SELECT rowid AS cursor,* FROM docs WHERE rowid IN ('+ids.map(()=>'?').join(',')+') ORDER BY rowid',...ids));}
  return rows;
 }
-function validProofDocument(raw){
+function validProofDocument(raw,kind){
+ if(kind==='responses'){
+  if(typeof raw!=='string'||raw.length>450000)return false;
+  let list;try{list=JSON.parse(raw)}catch{return false}
+  const index=n=>Number.isSafeInteger(n)&&n>=0;
+  return Array.isArray(list)&&list.length<=500&&list.every(r=>r&&Object.keys(r).length===9&&typeof r.id==='string'&&/^[a-f0-9]{64}$/.test(r.id)
+   &&['반영','일부 반영','미반영','보류'].includes(r.status)&&typeof r.note==='string'&&r.note.trim()&&r.note.length<=1000
+   &&[r.step,r.from,r.at,r.time,r.start,r.end].every(index)&&r.from<=r.step&&r.end>=r.start&&r.end-r.start<=2000&&r.at<8640000000000000)
+   &&new Set(list.map(r=>r.id)).size===list.length;
+ }
+
  if(typeof raw!=='string'||raw.length>16000)return false;
  let docs;try{docs=JSON.parse(raw)}catch{return false}
  const stamp=n=>Number.isSafeInteger(n)&&n>0&&n<8640000000000000;

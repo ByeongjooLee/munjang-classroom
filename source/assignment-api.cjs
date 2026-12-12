@@ -49,6 +49,15 @@ async function assignmentApi(x,s,db) {
  const deny=(status,message)=>{throw Object.assign(Error(message),{status})};
  const str=(v,n)=>{if(typeof v!=='string'||!v.trim()||v.length>n)deny(400,'입력 내용을 확인하세요.');return v.trim()};
  const action=x.action||'list';
+ if(action==='reflectionSources'){
+  const paper=str(x.paper,160);
+  const owner=await db.get('SELECT owner FROM manuscripts WHERE id=? AND room=? AND (? OR owner=?)',paper,s.room,+s.admin,s.id);
+  if(!owner)deny(403,'이 원고의 첨삭을 확인할 권한이 없습니다.');
+  const direct=await db.all("SELECT r.id,r.quote,r.feedback,m.name,json_extract(r.snapshot,'$.step') AS step FROM direct_peer_requests r JOIN members m ON m.id=r.reviewer WHERE r.paper=? AND r.owner=? AND r.room=? AND r.canceled=0 AND r.completed>0",paper,owner.owner,s.room);
+  const assigned=await db.all("SELECT r.submission,r.reviewer,r.quote,r.feedback,m.name,a.title,json_extract(v.snapshot,'$.step') AS step FROM submissions v JOIN assignments a ON a.id=v.assignment JOIN course_peer_reviews r ON r.submission=v.id AND r.assignment=a.id JOIN members m ON m.id=r.reviewer WHERE v.paper=? AND v.owner=? AND a.room=? AND r.completed>0",paper,owner.owner,s.room);
+  const shared=await db.all('SELECT f.rowid AS id,f.quote,f.text,m.name FROM peerfeedback f JOIN members m ON m.id=f.author WHERE f.target=? AND m.room=?',paper,s.room);
+  return {direct,assigned,shared};
+ }
  if(action==='deriveManuscript')return deriveManuscript(x,s,db);
  if(['directNotifications','directSeen','directList','directSend','directRead','directSave','directCancel'].includes(action))return directPeerApi(x,s,db);
  if(['trashList','trashMove','trashRestore'].includes(action)){

@@ -61,6 +61,13 @@ function demoDirectPeer(x,d,admin){
  const snapshot=paper=>{const doc=d.docs.find(v=>v.id===paper&&v.kind==='edits'),events=doc?.data||[],notes={};for(const e of events)if(e.note)notes[e.note.id]=e.note.text;return {text:revisionText(events,events.length),notes,layout:structuredClone(d.docs.find(v=>v.id===paper&&v.kind==='layout')?.data||[]),revision:doc?.rev||0,step:events.length};};
  if(!d.directRequests){d.directRequests=[];for(const [owner,reviewer,completed] of [['d1','d0',0],['d0','d2',Date.now()]]){const snap=snapshot(owner);if(!d.members.some(m=>m.id===owner)||!d.members.some(m=>m.id===reviewer)||!snap.text)continue;d.directRequests.push({id:'demo-direct-'+owner,owner,reviewer,paper:owner,revision:snap.revision,layout_rev:0,snapshot:snap,title:snap.layout[2]?.title||'체험 원고',created:Date.now()-60000,canceled:0,completed,quote:'',feedback:completed?'장면이 잘 떠오릅니다. 마지막 문장에 관찰한 내용을 한 가지 더 넣어 보면 좋겠습니다.':'',rev:completed?1:0});}save();}
  d.directSeen??={};
+ if(x.action==='directReflections'){
+  if(!d.members.some(m=>m.id===x.paper&&(admin||m.owner===uid)))throw Error('원고를 확인하세요.');
+  const name=id=>d.members.find(m=>m.id===id)?.name.split(' · ')[0]||'동료';
+  const direct=d.directRequests.filter(r=>r.paper===x.paper&&r.completed&&!r.canceled).map(r=>({...r,name:name(r.reviewer),step:r.snapshot.step}));
+  const assigned=(d.peerReviews||[]).flatMap(r=>{const v=d.submissions.find(v=>v.id===r.submission&&v.paper===x.paper);return v?[{...r,name:name(r.reviewer),step:v.snapshot.step,title:d.assignments.find(a=>a.id===r.assignment)?.title}]:[]});
+  return {direct,assigned,shared:d.feedback.map((r,id)=>({...r,id})).filter(r=>r.target===x.paper)};
+ }
  if(x.action==='directNotifications')return {items:admin?[]:d.directRequests.filter(r=>!r.canceled&&(r.reviewer===uid?d.directSeen[r.id]===undefined:r.owner===uid&&r.completed&&(d.directSeen[r.id]??-1)<r.rev)).map(r=>({id:r.id,kind:r.reviewer===uid?'request':'completed',version:r.reviewer===uid?0:r.rev}))};
  const named=r=>({...r,seen:d.directSeen[r.id]??-1,ownerName:d.members.find(m=>m.id===r.owner)?.name.split(' · ')[0]||'',reviewerName:d.members.find(m=>m.id===r.reviewer)?.name.split(' · ')[0]||''});
  if(x.action==='directList')return {members:d.members.filter(m=>m.id===m.owner&&m.id!==uid).map(m=>({id:m.id,name:m.name.split(' · ')[0]})),requests:d.directRequests.filter(r=>admin||r.owner===uid||r.reviewer===uid).sort((a,b)=>b.created-a.created).map(r=>{const {snapshot,...v}=named(r);return v})};

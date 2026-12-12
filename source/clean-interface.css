@@ -89,4 +89,14 @@ del.proofChange{background:#ffe4df;color:#932e21}ins.proofChange{background:#d3f
 #proofDialog label select{max-width:100%;min-width:0}
 #proofDialog input:disabled{opacity:1}
 #proofDialog .proofSave{display:block;color:#205e64}
+#reflectionDialog{width:min(810px,94vw);overflow-wrap:anywhere}
+#reflectionDialog .proofHead{display:flex;justify-content:space-between;align-items:center;background:white;position:sticky;top:-26px;padding:12px 0;z-index:2}
+#reflectionDialog section{padding:16px;border:1px solid var(--line);border-radius:10px;margin:14px 0}
+#reflectionDialog section>strong{color:#205e64}
+#reflectionDialog blockquote{margin:10px 0;border-left:3px solid #60978b;background:#eef5f3;padding:10px;white-space:pre-wrap;max-height:12em;overflow:auto}
+#reflectionDialog p{white-space:pre-wrap}
+#reflectionDialog small,#reflectionDialog label{display:block;margin:8px 0}
+#reflectionDialog textarea{display:block;width:100%;padding:10px;margin-top:5px}
+#reflectionDialog button[type=submit]{background:#205e64;color:white}
+#reflectionDialog summary{cursor:pointer;color:#205e64;padding:10px 0}
 /* END CLEAN INTERFACE */

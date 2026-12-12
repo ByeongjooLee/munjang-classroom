@@ -163,7 +163,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')for(const menu of do
  }
  function proofSummary(id){
   const data=proofData(id),base=validBases(id).at(-1);
-  return '점검 '+data.checks.filter(Boolean).length+'/4 · '+(base?'기준 이후 편집 기록 '+(get('edits',id).length-base.count)+'건':'기준 미지정');
+  return '점검 '+data.checks.filter(Boolean).length+'/4 · 첨삭 답변 '+get('responses',id).length+'건 · '+(base?'기준 이후 편집 기록 '+(get('edits',id).length-base.count)+'건':'기준 미지정');
  }
  const overviewDialog=courseEl('dialog',undefined,document.body);overviewDialog.id='proofOverview';
  overviewDialog.setAttribute('aria-label','학생 퇴고 현황');
@@ -202,6 +202,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')for(const menu of do
   courseEl('strong',seat.selectedOptions[0]?.text||'원고',proofDialog);
   const fmt=t=>new Date(t).toLocaleString('ko-KR',{timeZone:'Asia/Seoul'});
   const summary=courseEl('p','',proofDialog);
+  action(proofDialog,'첨삭 반영 기록 보기',()=>{if(paperKey===proofKey()){proofDialog.close();openReflections(baseline())}});
   const bases=validBases().reverse();
   if(bases.length){
    const label=courseEl('label','비교할 기준 ',proofDialog),select=courseEl('select',undefined,label);
@@ -248,6 +249,7 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')for(const menu of do
   }
   renderMore();proofDialog.showModal();proofDialog.scrollTop=0;
  }
+ action(proof,'첨삭 반영 기록',()=>openReflections(baseline()));
  const inspectProof=action(proof,'퇴고 점검',openProof);
  const setProof=action(proof,'현재 글을 기준으로',()=>{
   if(teacher)return;

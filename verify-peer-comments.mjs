@@ -31,6 +31,21 @@ async function suite(fetcher,label){
  assert.deepEqual((await api('course',{action:'peerRead',assignment,submission:task.submission},b)).review.items,items);
  assert.deepEqual((await api('course',{},a)).peer.received.find(t=>t.reviewer===bid).items,items);
  await api('course',{action:'peerSave',assignment,submission:task.submission,feedback:'old tab',quote:''},b,409);
+ const sources={action:'reflectionSources',paper:aid};
+ await api('course',sources,b,403);
+ for(const token of [a,teacher]){
+  const received=await api('course',sources,token);
+  assert.equal(received.direct.length,1);assert.equal(received.direct[0].step,1);
+  assert.equal(received.assigned.length,1);assert.equal(received.assigned[0].step,1);
+  assert.equal(JSON.parse(received.assigned[0].feedback).items.length,3);
+ }
+ const response={id:aid,kind:'responses',rev:0,data:[{id:'a'.repeat(64),status:'일부 반영',note:'첫 문장 수정',step:1,from:1,at:100,time:0,start:0,end:5}]};
+ await api('write',response,b,403);await api('write',response,teacher,403);
+ await api('write',{...response,data:[{...response.data[0],end:3000}]},a,400);
+ await api('write',response,a);
+ for(const token of [teacher,await login('A')])assert.deepEqual((await api('state',null,token)).docs.find(v=>v.kind==='responses').data,response.data);
+ assert.equal((await api('state',null,b)).docs.some(v=>v.kind==='responses'),false);
+ console.log('PASS '+label+' reflection sources, persistence and access');
  console.log('PASS '+label+' multiple peer comments: legacy preservation, exact duplicate-text anchors, author/teacher views, edit/remove, validation, stale/old-client protection and assignment feedback');
 }
 await suite((url,options)=>worker.fetch(new Request('https://test'+url,options),{DB}),'Worker');
