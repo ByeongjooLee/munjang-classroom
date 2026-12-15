@@ -6,6 +6,7 @@ const assignmentSchema = [
  ...directPeerSchema,
  'CREATE TABLE IF NOT EXISTS manuscript_trash(paper TEXT PRIMARY KEY,deleted INTEGER NOT NULL)',
  'CREATE TABLE IF NOT EXISTS assignments(id TEXT PRIMARY KEY,room TEXT NOT NULL,title TEXT NOT NULL,prompt TEXT NOT NULL,min_chars INTEGER NOT NULL,max_chars INTEGER NOT NULL,due INTEGER,created INTEGER NOT NULL)',
+ 'CREATE TABLE IF NOT EXISTS assignment_templates(assignment TEXT PRIMARY KEY,body TEXT NOT NULL)',
  'CREATE INDEX IF NOT EXISTS assignments_room ON assignments(room)',
  'CREATE TABLE IF NOT EXISTS assignment_papers(assignment TEXT NOT NULL,owner TEXT NOT NULL,paper TEXT NOT NULL UNIQUE,PRIMARY KEY(assignment,owner))',
  'CREATE TABLE IF NOT EXISTS submissions(id TEXT PRIMARY KEY,assignment TEXT NOT NULL,owner TEXT NOT NULL,paper TEXT NOT NULL,kind TEXT NOT NULL,snapshot TEXT NOT NULL,created INTEGER NOT NULL,late INTEGER NOT NULL,reviewed INTEGER NOT NULL DEFAULT 0)',
@@ -127,14 +128,19 @@ async function assignmentApi(x,s,db) {
   if(!Number.isInteger(min)||!Number.isInteger(max)||min<0||max<0||min>1000000||max>1000000||(max&&max<min))deny(400,'권장 분량을 확인하세요.');
   if(due!==null&&(!Number.isSafeInteger(due)||due<0||due>8640000000000000))deny(400,'마감 일시를 확인하세요.');
   const id=crypto.randomUUID();
-  await db.run('INSERT INTO assignments VALUES(?,?,?,?,?,?,?,?)',id,s.room,title,prompt,min,max,due,Date.now());
+  const create=['INSERT INTO assignments VALUES(?,?,?,?,?,?,?,?)',id,s.room,title,prompt,min,max,due,Date.now()];
+  if(x.template!=null&&x.template!==''){
+   if(typeof x.template!=='string'||x.template.includes('\0'))deny(400,'양식 내용을 확인하세요.');
+   const template=str(x.template.replace(/\r\n?/g,'\n'),20000);
+   await db.batch([create,['INSERT INTO assignment_templates VALUES(?,?)',id,template]]);
+  }else await db.run(...create);
   return {id};
  }
  if(action==='list'){
   return {
    peer:await peerOverview(s,db),
    rubrics:await courseRubrics(s,db),
-   assignments:await db.all('SELECT * FROM assignments WHERE room=? ORDER BY created DESC,id',s.room),
+   assignments:await db.all('SELECT a.*,t.body AS template FROM assignments a LEFT JOIN assignment_templates t ON t.assignment=a.id WHERE a.room=? ORDER BY a.created DESC,a.id',s.room),
    members:await db.all('SELECT id,name FROM members WHERE room=? AND (? OR id=?) ORDER BY name,id',s.room,+s.admin,s.id),
    links:await db.all('SELECT p.* FROM assignment_papers p JOIN assignments a ON a.id=p.assignment WHERE a.room=? AND (? OR p.owner=?)',s.room,+s.admin,s.id),
    submissions:await db.all('SELECT v.id,v.assignment,v.owner,v.paper,v.kind,v.created,v.late,v.reviewed FROM submissions v JOIN assignments a ON a.id=v.assignment WHERE a.room=? AND (? OR v.owner=?) ORDER BY v.created,v.rowid',s.room,+s.admin,s.id)
@@ -151,11 +157,23 @@ async function assignmentApi(x,s,db) {
  }
  if(!['start','submit'].includes(action))deny(400,'과제 요청을 확인하세요.');
  if(s.admin)deny(403,'학생 계정으로 제출하세요.');
- const a=await db.get('SELECT * FROM assignments WHERE id=? AND room=?',str(x.assignment,80),s.room);
+ const a=await db.get('SELECT a.*,t.body AS template FROM assignments a LEFT JOIN assignment_templates t ON t.assignment=a.id WHERE a.id=? AND a.room=?',str(x.assignment,80),s.room);
  if(!a)deny(404,'이 강의실의 과제가 아닙니다.');
  let link=await db.get('SELECT * FROM assignment_papers WHERE assignment=? AND owner=?',a.id,s.id);
  if(action==='start'){
   if(link){if(await db.get('SELECT 1 FROM manuscript_trash WHERE paper=?',link.paper))deny(410,'과제 원고가 휴지통에 있습니다. 먼저 복원하세요.');return {paper:link.paper};}
+  if(a.template){
+   if(x.targetPaper)deny(400,'양식 과제는 새 원고로 시작하세요.');
+   const paper=crypto.randomUUID(),event={at:0,del:0,add:a.template,kind:'과제 양식',time:Date.now()};
+   // A concurrent start must never overwrite answers or leave an orphan paper.
+   await db.batch([
+    ['INSERT OR IGNORE INTO assignment_papers VALUES(?,?,?)',a.id,s.id,paper],
+    ['INSERT INTO papers SELECT paper,owner,? FROM assignment_papers WHERE paper=?',a.title,paper],
+    ["INSERT INTO docs(id,kind,data,rev) SELECT paper,'edits',?,1 FROM assignment_papers WHERE paper=?",JSON.stringify([event]),paper]
+   ]);
+   const current=await db.get('SELECT paper FROM assignment_papers WHERE assignment=? AND owner=?',a.id,s.id);
+   return {paper:current.paper};
+  }
   let paper;
   if(x.targetPaper){
    paper=str(x.targetPaper,160);if(await db.get('SELECT 1 FROM manuscript_trash WHERE paper=?',paper))deny(410,'휴지통 원고는 먼저 복원하세요.');
@@ -182,6 +200,7 @@ async function assignmentApi(x,s,db) {
  const edits=JSON.parse(doc.data);let text='',notes={};
  for(const e of edits){text=text.slice(0,e.at)+e.add+text.slice(e.at+e.del);if(e.note)notes[e.note.id]=e.note.text;}
  if(!text.trim())deny(400,'빈 원고는 제출할 수 없습니다.');
+ if(a.template&&text.replace(/\s|\[\[답변\]\]/g,'')===a.template.replace(/\s|\[\[답변\]\]/g,''))deny(400,'양식에 답변을 입력한 뒤 제출하세요.');
  const layout=JSON.parse((await db.get("SELECT data FROM docs WHERE id=? AND kind='layout'",link.paper))?.data||'[]');
  const snapshot=JSON.stringify({text,notes,layout,step:edits.length,revision:doc.rev});
  const now=Date.now();

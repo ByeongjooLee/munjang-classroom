@@ -59,7 +59,7 @@ function updateBoardScope(){if(!state)return;const scope=boardStorageKey();if(sc
 pinButton.onclick=()=>{if(!seat.value)return;boardPins.has(seat.value)?boardPins.delete(seat.value):boardPins.add(seat.value);saveBoardPreferences();updateBoardScope();for(const o of seat.options)queueTile(o.value);scheduleBoard();};
 function scheduleBoard(){if(!boardFrame)boardFrame=requestAnimationFrame(()=>{boardFrame=0;arrangeBoard();});}
 const boardStatusNames={empty:'작성 전',waiting:'피드백 없음',feedback:'피드백 있음'};
-function boardRow(id){const member=state?.members.find(m=>m.id===id),details=manuscriptDetails(get('layout',id)),edits=get('edits',id),snapshot=tileSnapshots.get(id);const text=snapshot?.text||'';const comments=get('comments',id).length,marks=get('correction',id).reduce((n,v)=>n+(v.items?.length||0),0);return {id,name:member?.name.split(' · ')[0]||'',title:details.title||member?.name.split(' · ').slice(1).join(' · ')||'제목 없는 글',author:details.author,text,updated:Number(edits.at(-1)?.time)||0,comments,marks,status:!text.trim()?'empty':comments+marks?'feedback':'waiting',source:!!$('tile'+id)?.classList.contains('pastePending'),pinned:boardPins.has(id)};}
+function boardRow(id){const member=state?.members.find(m=>m.id===id),details=manuscriptDetails(get('layout',id)),edits=get('edits',id),snapshot=tileSnapshots.get(id);const text=snapshot?.text||'';const comments=get('comments',id).length,marks=get('correction',id).reduce((n,v)=>n+(v.items?.length||0),0);return {id,name:member?.name.split(' · ')[0]||'',title:details.title||member?.name.split(' · ').slice(1).join(' · ')||'제목 없는 글',author:details.author,text,updated:Number(edits.at(-1)?.time)||0,comments,marks,status:!text.trim()||(edits.length===1&&edits[0].kind==='과제 양식')?'empty':comments+marks?'feedback':'waiting',source:!!$('tile'+id)?.classList.contains('pastePending'),pinned:boardPins.has(id)};}
 // Keep filter buttons mounted during background sync so keyboard focus is preserved.
 const statusFilters=['all','waiting','feedback','empty'].map(key=>{
  const button=document.createElement('button');
@@ -75,7 +75,7 @@ const statusFilters=['all','waiting','feedback','empty'].map(key=>{
 });
 $('boardMetrics').setAttribute('role','group');
 const basicTile=tile;tile=function(id){basicTile(id);const b=$('tile'+id),r=boardRow(id);b.classList.add('boardCard');b.dataset.paper=id;b.dataset.status=r.status;b.firstChild.textContent=r.title;let meta=b.querySelector('.boardCardMeta');if(!meta){meta=document.createElement('small');meta.className='boardCardMeta';b.insertBefore(meta,b.lastChild);}const date=r.updated?new Date(r.updated).toLocaleDateString('ko-KR',{month:'short',day:'numeric'}):'';
- const notes=[r.pinned?'★ 고정':'',r.source?'출처 확인':'',r.comments?'의견 '+r.comments:'',r.marks?'첨삭 '+r.marks:'',date,r.text.length+'자'];
+ const notes=[get('edits',id)[0]?.kind==='과제 양식'?'양식 과제':'',r.pinned?'★ 고정':'',r.source?'출처 확인':'',r.comments?'의견 '+r.comments:'',r.marks?'첨삭 '+r.marks:'',date,r.text.length+'자'];
  if(teacher){
   b.dataset.writer=r.name;
   if(r.author&&r.author!==r.name)notes.unshift('저자 '+r.author);

@@ -33,14 +33,21 @@ function courseCreateForm(root){
  const due=input('마감 일시 (한국 시각, 비워 두면 마감 없음)','datetime-local');
  courseEl('p','분량은 안내 기준입니다. 마감 뒤 제출도 받으며 지각으로 표시합니다.',form);
  const submit=courseEl('button','과제 배포',form);submit.type='submit';
+ const template=templateUpload(form,title,prompt,submit);
  form.onsubmit=async e=>{e.preventDefault();submit.disabled=true;try{
-  await api('course',{action:'create',title:title.value,prompt:prompt.value,minChars:Number(min.value),maxChars:Number(max.value),due:due.value?new Date(due.value+':00+09:00').getTime():null});
+  await api('course',{action:'create',title:title.value,template:template.value.trim(),prompt:prompt.value,minChars:Number(min.value),maxChars:Number(max.value),due:due.value?new Date(due.value+':00+09:00').getTime():null});
   await showCourse();$('courseStatus').textContent='과제를 배포했습니다.';
  }catch(error){$('courseStatus').textContent=error.message}finally{submit.disabled=false}};
 }
 function renderCourseAssignment(a,data,root){
  const card=courseEl('section',undefined,root);courseEl('h3',a.title,card);
  courseEl('p',a.prompt,card).className='courseText';
+ if(a.template){
+  const preview=courseEl('details',undefined,card);
+  courseEl('summary','과제 양식 미리보기',preview);
+  courseEl('pre',a.template,preview).className='templatePreview';
+  courseEl('p','개인 원고에 양식이 제공됩니다. 교수자는 저장된 입력·수정 과정을 확인할 수 있습니다.',card);
+ }
  const rubric=data.rubrics?.find(r=>r.assignment===a.id)||{criteria:defaultCourseRubric,rev:0,locked:false};
  renderRubricTable(rubric.criteria,card);
  if(teacher)renderRubricEditor(a,rubric,card);
@@ -57,18 +64,26 @@ function renderCourseAssignment(a,data,root){
    const link=links.find(v=>v.owner===m.id),versions=subs.filter(v=>v.owner===m.id),last=versions.at(-1),row=courseEl('tr',undefined,tbody);
    courseEl('td',m.name,row);courseEl('td',last?(last.reviewed?'검토 완료 · ':'')+courseKind(last.kind)+' 제출'+(last.late?' · 지각':''):link?'작성 중':'미시작',row);
    courseEl('td',last?courseTime(last.created):'—',row);const actions=courseEl('td',undefined,row);
-   if(link)courseButton(actions,'작성 중 원고',()=>openCoursePaper(link.paper));
+   if(link){
+    courseButton(actions,a.template?'입력 과정 보기':'작성 중 원고',()=>openCoursePaper(link.paper));
+    if(a.template){
+     const events=get('edits',link.paper);
+     courseEl('small',events.length?'편집 '+(events.length-1)+'단계':'원고 열어 확인',actions);
+    }
+   }
    if(last){courseButton(actions,'제출본·비교',()=>showSubmissionVersions(a,m.name,versions));if(!last.reviewed)courseButton(actions,'검토 완료',async()=>{await api('course',{action:'review',id:last.id});await showCourse()});}
   }
  }else{
   const link=links.find(v=>v.owner===state.id),versions=subs.filter(v=>v.owner===state.id),last=versions.at(-1);
   courseEl('p',last?'최근: '+courseKind(last.kind)+' 제출 · '+courseTime(last.created)+(last.late?' · 지각':'')+(last.reviewed?' · 검토 완료':' · 검토 대기'):link?'작성 중':'아직 시작하지 않았습니다.',card);
   if(!link){
-   courseButton(card,'새 원고로 시작',async()=>{await flushCourse();const result=await api('course',{action:'start',assignment:a.id});await openCoursePaper(result.paper)});
+   courseButton(card,a.template?'양식으로 시작':'새 원고로 시작',async()=>{await flushCourse();const result=await api('course',{action:'start',assignment:a.id});await openCoursePaper(result.paper)});
+   if(!a.template){
    const label=courseEl('label','기존 원고 연결 ',card),select=courseEl('select',undefined,label);
    select.append(new Option('연결할 원고 선택',''));
    for(const m of state.members.filter(m=>!data.links.some(l=>l.paper===m.id)))select.append(new Option(m.name,m.id));
    courseButton(card,'선택한 원고 연결',async()=>{if(!select.value)throw Error('원고를 선택하세요.');await flushCourse();const result=await api('course',{action:'start',assignment:a.id,targetPaper:select.value});await openCoursePaper(result.paper)});
+   }
   }else{
    courseButton(card,'원고 이어쓰기',()=>openCoursePaper(link.paper));
    let pending=null;
@@ -123,7 +138,9 @@ async function openPeerReview(a,task){
 async function openCoursePaper(id){
  await flushCourse();wanted=id;await tick();
  if(!state.members.some(m=>m.id===id))throw Error('원고를 불러오지 못했습니다. 현황을 새로고침하세요.');
+ if(![...seat.options].some(o=>o.value===id))throw Error('원고가 휴지통에 있습니다. 먼저 복원하세요.');
  seat.value=id;change();overview(false);$('courseDialog').close();document.querySelector('main').scrollIntoView();
+ if(!teacher&&history[0]?.kind==='과제 양식'&&history.length===1)selectAnswer(0);
 }
 async function showSubmissionVersions(a,name,versions){
  const root=$('submissionContent');root.replaceChildren();$('submissionTitle').textContent=a.title+' · '+name;
@@ -158,7 +175,13 @@ function demoCourse(x,d,admin){
   const paper=d.members.find(m=>m.id===x.id&&(admin||m.owner==='d0'));if(!paper)throw Error('이 원고를 관리할 권한이 없습니다.');
   paper.trashed=x.action==='trashMove'?Date.now():0;sessionStorage.setItem('munjang-example-v3',JSON.stringify(d));return {ok:true};
  }
- d.assignments??=[];d.courseLinks??=[];d.submissions??=[];const action=x.action||'list',uid='d0';
+ d.assignments??=[];
+ if(!d.assignments.some(a=>a.id==='demo-template'))d.assignments.unshift({
+  id:'demo-template',title:'체험 과제 · 주장과 근거',prompt:'답변 칸을 선택하고 자기 생각을 써 보세요.',
+  template:'1. 내가 주장하고 싶은 것은 무엇인가요?\n[[답변]]\n\n2. 주장을 뒷받침하는 사례를 들어 보세요.\n[[답변]]\n\n3. 예상되는 반론에 어떻게 답할 수 있을까요?\n[[답변]]',
+  min_chars:0,max_chars:0,due:null,created:1
+ });
+ d.courseLinks??=[];d.submissions??=[];const action=x.action||'list',uid='d0';
  const save=()=>sessionStorage.setItem('munjang-example-v3',JSON.stringify(d));
  d.peerRounds??=[];d.peerReviews??=[];
  d.rubrics??=[];
@@ -177,7 +200,7 @@ function demoCourse(x,d,admin){
   const rubrics=d.assignments.map(a=>{const r=d.rubrics.find(r=>r.assignment===a.id),p=d.peerRounds.find(p=>p.assignment===a.id);return {assignment:a.id,criteria:p?(p.plan.rubric||defaultCourseRubric):(r?.criteria||defaultCourseRubric),rev:r?.rev||0,locked:!!p};});
   return {peer,rubrics,assignments:d.assignments,members:d.members.filter(m=>m.id===m.owner&&(admin||m.id===uid)).map(m=>({id:m.id,name:m.name.split(' · ')[0]})),links:d.courseLinks.filter(l=>admin||l.owner===uid),submissions:d.submissions.filter(s=>admin||s.owner===uid).map(({snapshot,...v})=>v)};
  }
- if(action==='create'&&admin){d.assignments.push({id:crypto.randomUUID(),title:x.title,prompt:x.prompt,min_chars:x.minChars,max_chars:x.maxChars,due:x.due,created:Date.now()});save();return {ok:true};}
+ if(action==='create'&&admin){if(x.template?.length>20000)throw Error('양식은 20,000자까지 가능합니다.');d.assignments.unshift({id:crypto.randomUUID(),template:x.template||'',title:x.title,prompt:x.prompt,min_chars:x.minChars,max_chars:x.maxChars,due:x.due,created:Date.now()});save();return {ok:true};}
  if(action==='snapshot'){const row=d.submissions.find(v=>v.id===x.id&&(admin||v.owner===uid));if(!row)throw Error('제출본을 찾을 수 없습니다.');return row;}
  if(action==='review'&&admin){const row=d.submissions.find(v=>v.id===x.id);if(row)row.reviewed=Date.now();save();return {ok:true};}
  if(admin)throw Error('학생 체험에서 제출하세요.');
@@ -185,13 +208,17 @@ function demoCourse(x,d,admin){
  let link=d.courseLinks.find(v=>v.assignment===a.id&&v.owner===uid);
  if(action==='start'){
   if(d.members.find(m=>m.id===(link?.paper||x.targetPaper))?.trashed)throw Error('휴지통에 있는 원고입니다. 복원한 뒤 작성하세요.');
-  if(!link){const paper=x.targetPaper||crypto.randomUUID();if(!x.targetPaper)d.members.push({id:paper,owner:uid,name:'예시 생도 가 · '+a.title});link={assignment:a.id,owner:uid,paper};d.courseLinks.push(link);save();}return {paper:link.paper};
+  if(!link&&a.template&&x.targetPaper)throw Error('양식 과제는 새 원고로 시작하세요.');
+  if(!link){const paper=x.targetPaper||crypto.randomUUID();
+   if(a.template)d.docs.push({id:paper,kind:'edits',rev:1,data:[{at:0,del:0,add:a.template,kind:'과제 양식',time:Date.now()}]});
+   if(!x.targetPaper)d.members.push({id:paper,owner:uid,name:'예시 생도 가 · '+a.title});link={assignment:a.id,owner:uid,paper};d.courseLinks.push(link);save();}return {paper:link.paper};
  }
  if(action==='submit'&&link){
   if(d.members.find(m=>m.id===link.paper)?.trashed)throw Error('휴지통에 있는 원고입니다. 복원한 뒤 작성하세요.');
   if(d.submissions.some(v=>v.id===x.requestId))return {id:x.requestId};
   const doc=d.docs.find(v=>v.id===link.paper&&v.kind==='edits'),events=doc?.data||[],text=revisionText(events,events.length),notes={};
   if(!text.trim())throw Error('빈 원고는 제출할 수 없습니다.');
+  if(a.template&&text.replace(/\s|\[\[답변\]\]/g,'')===a.template.replace(/\s|\[\[답변\]\]/g,''))throw Error('양식에 답변을 입력한 뒤 제출하세요.');
   if(x.kind==='revision'&&!d.submissions.some(v=>v.assignment===a.id&&v.owner===uid&&v.kind==='draft'))throw Error('초고를 먼저 제출하세요.');
   for(const e of events)if(e.note)notes[e.note.id]=e.note.text;
   const now=Date.now();d.submissions.push({id:x.requestId,assignment:a.id,owner:uid,paper:link.paper,kind:x.kind,created:now,late:a.due&&now>a.due?1:0,reviewed:0,snapshot:{text,notes,revision:doc.rev,step:events.length,layout:structuredClone(d.docs.find(v=>v.id===link.paper&&v.kind==='layout')?.data||[])}});save();return {id:x.requestId};

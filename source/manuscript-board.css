@@ -196,4 +196,22 @@ body:is(.student-ui,.teacher-ui){background:#f3f6f5;color:#213a36}
 .teacher-ui #roster .boardCardMeta{line-height:1.5}
 .teacher-ui #boardHero .boardControls .boardSearch input{min-width:0}
 @media(max-width:680px){.teacher-ui #boardMetrics{margin-bottom:67px}}
+
+#ink .source-template{color:#246c68}
+#courseContent .templateUpload,.templatePanel{background:#edf6f3;border:1px solid #d1e6df;border-radius:14px;padding:14px;min-width:0;margin:14px 0}
+.templatePanel[hidden],.templatePanel [hidden]{display:none!important}
+.templatePanel strong,.templateUpload legend{color:#185949;font-weight:700}
+.templatePanel small{display:block;overflow-wrap:anywhere;color:#345854;margin:5px 0;font:13px/1.6 sans-serif}
+.templatePanel button{font-size:13px;padding:7px 10px;margin:3px 0}
+#templatePlay,#nextAnswer{color:white;background:#146956}
+#templateStep{width:100%;accent-color:#146956}
+.templatePreview,.templateDiff pre{white-space:pre-wrap;overflow-wrap:anywhere;max-height:48vh;overflow:auto;padding:14px;background:#f5f8f7;color:#23423e}
+.templateDiff{width:min(1000px,96vw);max-height:90vh;overflow:auto}
+.templateDiff .revisionColumns{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:14px}
+.templateDiff section{min-width:0}
+.templateDiff del{background:#ffe0da}.templateDiff ins{background:#ccf4da}
+#courseContent .templateUpload textarea{display:block;min-height:160px}
+#courseContent .templateUpload input{width:100%}
+#courseContent .templateUpload small{display:block;line-height:1.6}
+#courseContent .templateUpload [role=status]{color:#814c12}
 /* END MANUSCRIPT BOARD */

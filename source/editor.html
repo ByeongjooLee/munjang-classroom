@@ -76,6 +76,16 @@ body.focusWriting{overflow:hidden}.focusWriting main article:first-of-type{posit
 
 
 
+
+
+
+
+
+
+
+
+
+
 /* BEGIN CLEAN INTERFACE */
 :root{--paper:#fff;--canvas:#f5f6f4;--text:#263b38;--muted:#6f7c78;--line:#dfe5e1;--accent:#245e50;--soft:#edf4f0}body{background:var(--canvas);color:var(--text);font:14px/1.6 'Malgun Gothic',sans-serif}button,select,input,textarea{font:inherit}button,select{border:1px solid var(--line);border-radius:8px;padding:8px 12px;color:var(--text);background:white}button:hover,summary:hover{background:var(--soft)}button:disabled{opacity:.5;cursor:default}button:focus-visible,summary:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid #6b9d8e;outline-offset:3px}input,textarea{border:1px solid var(--line);border-radius:8px}button.active,#send,#markBtn,#enter{background:var(--accent);border-color:var(--accent);color:white}h1,h2,h3{letter-spacing:-.035em}h2{font-size:17px}small{color:var(--muted)}header.appHeader{padding:16px 3%;background:white;color:var(--text);border-bottom:1px solid var(--line);gap:20px;justify-content:flex-start}header strong{font:700 25px Batang,serif;letter-spacing:-.1em}header>span{color:var(--muted);font-size:13px}.headerActions{display:flex;gap:8px;align-items:center;margin-left:auto}#net{font-size:12px;max-width:250px;overflow-wrap:anywhere}#courseTab{background:var(--accent);color:white;border-color:var(--accent)}nav.paperBar{padding:12px 3%;gap:10px;background:var(--canvas);border-bottom:1px solid var(--line)}#identity{font-weight:400;font-size:12px;color:var(--muted);order:5;margin-left:auto}#seat{max-width: min(410px,70vw);background:white}.uiMenu{position:relative;display:inline-block}.uiMenu>summary{list-style:none;cursor:pointer;border:1px solid var(--line);border-radius:8px;padding:8px 13px;background:white;white-space:nowrap}.uiMenu>summary::after{content:'⌄';margin-left:10px;color:var(--muted)}summary::-webkit-details-marker{display:none}.uiMenu>.uiMenuPanel{position:absolute;top:calc(100% + 8px);right:0;z-index:80;min-width:225px;padding:12px;background:white;border:1px solid var(--line);box-shadow:0 12px 35px #203c3620;border-radius:12px;display:flex;flex-direction:column;gap:8px}.uiMenu:not([open])>.uiMenuPanel{display:none}.uiMenuPanel label{display:flex;flex-direction:column;gap:6px}.workspaceTools{display:flex;flex-direction:column;gap:6px}.workspaceTools button{text-align:left}.paperBar #newPaper{font-weight:600}main{max-width:1460px;margin:auto;padding:28px 3%;gap:24px;grid-template-columns:minmax(0,860px) 290px;align-items:start}article{min-width:0;border:1px solid var(--line);border-radius:14px;padding:36px 40px;box-shadow:0 3px 14px #253a3304}article h1{font:700 28px/1.5 Batang,serif;margin:10px 0 8px}.paperIntro{font-size:13px;color:var(--muted);margin:0 0 24px}article>hr{border:0;border-top:1px solid var(--line);margin:24px 0}.paperDetails{margin:20px 0}.paperDetails>summary,.replayDetails>summary,.logDetails>summary,.guideDetails>summary,.colorDetails>summary{cursor:pointer;font-weight:600;font-size:13px;padding:10px 0;color:#49665d}.paperDetails>.uiMenuPanel{padding-top:8px}.manuscriptDetails{margin:0;border:0;background:var(--canvas);padding:18px}.manuscriptDetails legend{display:none}.manuscriptDetails label{font-size:12px;color:var(--muted)}.manuscriptDetails input,.manuscriptDetails textarea{background:white;color:var(--text)}.editorToolbar{margin:0 -8px 14px;padding:10px 8px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}#tools{display:flex;gap:6px;align-items:center;flex-wrap:wrap}.editorToolbar button,.editorToolbar summary{padding:6px 10px;font-size:13px}.editorToolbar .uiMenuPanel{left:0;right:auto}#body{outline:none!important;min-height:440px}.colorDetails{margin-top:16px}.colorDetails>summary{color:var(--muted);font-weight:400;font-size:12px}aside{border:1px solid var(--line);border-radius:14px;padding:22px;min-width:0}aside h2{margin-top:10px}#comments{color:#315a53;font-size:14px}#review>small{display:block;margin:14px 0}#msg{min-height:130px;margin:12px 0;resize:vertical}#send{width:100%}#bankPick{width:100%;margin:8px 0}#bankOpen{font-size:12px;border:0;background:transparent;color:var(--accent)}#feedbackSendStatus{font-size:12px;overflow-wrap:anywhere}.replayDetails{border-top:1px solid var(--line);margin-top:22px;padding-top:10px}.replayDetails .uiMenuPanel>h2{display:none}.replayDetails button{font-size:12px;margin:3px}#line{width:100%}#ev{font-size:12px;color:var(--muted)}.teacher-ui .marking main,.marking main{grid-template-columns:repeat(2,minmax(0,1fr))}.marking aside{grid-column:1/-1;max-width:none}.student-ui:not(.showFeedback) main{grid-template-columns:minmax(0,860px) 290px}.student-ui:not(.showFeedback) #correction{display:none}.student-ui:not(.showFeedback) aside{grid-column:auto}.teacher-ui #feedbackView{display:none}.teacher-ui .editorToolbar{display:none}#markTools>p{font-size:13px;color:var(--muted)}#markTools button{margin:3px}#correctionVersions{margin:18px 0;padding:12px;background:var(--soft);border-radius:8px;display:flex;gap:8px;flex-wrap:wrap;align-items:center}#correctionVersions button{font-size:12px}#markedCopy{min-height:440px}#roster{max-width:1500px;margin:auto;padding:24px 3%;gap:16px;grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}#roster button{height:215px;padding:18px;border:1px solid var(--line);border-radius:12px;gap:12px;background:white;box-shadow:0 3px 12px #20382e05}#roster b{font-size:13px;font-weight:600}#roster span{font:14px/1.9 Batang,serif;color:#53625c}#roster button.pastePending,#roster button.pastePending span{background:white;color:#6e3434}#roster button.pastePending{border:1px solid var(--line);border-top:3px solid #b96d67}#roster button.revisedPaste{border-left:3px solid #9271ae}#roster.compact{display:none}#stats{background:transparent;color:var(--muted);font-size:12px;max-width:1400px;margin:auto;padding:8px 3% 24px}#writingLog{max-width:1370px;border:1px solid var(--line);border-radius:12px;padding:14px 24px;margin:0 auto 32px}dialog{border:1px solid var(--line);border-radius:16px;padding:26px;box-shadow:0 24px 80px #162d3233;max-height:88dvh;overflow:auto}dialog::backdrop{background:#132e344d;backdrop-filter:blur(2px)}dialog h2{font-size:22px;margin:0 0 16px}dialog button{margin:3px}dialog label{font-size:13px}#courseContent section{border-color:var(--line);border-radius:12px}#courseContent th,#courseContent td{padding:12px}#courseContent th{background:var(--soft)}.focusWriting main article:first-of-type{inset:16px max(16px,calc((100vw - 1000px)/2));padding:32px 7%;border-radius:12px}.focusWriting .editorToolbar{display:block}.focusWriting .writingExit{margin-bottom:12px}.focusWriting .paperIntro{display:none}
 @media(max-width:900px){header.appHeader{gap:12px}header>span{display:none}.headerActions{gap:6px}#net{max-width:140px}main,.marking main,.student-ui:not(.showFeedback) main{grid-template-columns:1fr}aside,.student-ui:not(.showFeedback) aside{grid-column:1/-1}article{padding:28px}#roster{grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}}
@@ -376,6 +386,24 @@ body:is(.student-ui,.teacher-ui){background:#f3f6f5;color:#213a36}
 .teacher-ui #roster .boardCardMeta{line-height:1.5}
 .teacher-ui #boardHero .boardControls .boardSearch input{min-width:0}
 @media(max-width:680px){.teacher-ui #boardMetrics{margin-bottom:67px}}
+
+#ink .source-template{color:#246c68}
+#courseContent .templateUpload,.templatePanel{background:#edf6f3;border:1px solid #d1e6df;border-radius:14px;padding:14px;min-width:0;margin:14px 0}
+.templatePanel[hidden],.templatePanel [hidden]{display:none!important}
+.templatePanel strong,.templateUpload legend{color:#185949;font-weight:700}
+.templatePanel small{display:block;overflow-wrap:anywhere;color:#345854;margin:5px 0;font:13px/1.6 sans-serif}
+.templatePanel button{font-size:13px;padding:7px 10px;margin:3px 0}
+#templatePlay,#nextAnswer{color:white;background:#146956}
+#templateStep{width:100%;accent-color:#146956}
+.templatePreview,.templateDiff pre{white-space:pre-wrap;overflow-wrap:anywhere;max-height:48vh;overflow:auto;padding:14px;background:#f5f8f7;color:#23423e}
+.templateDiff{width:min(1000px,96vw);max-height:90vh;overflow:auto}
+.templateDiff .revisionColumns{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:14px}
+.templateDiff section{min-width:0}
+.templateDiff del{background:#ffe0da}.templateDiff ins{background:#ccf4da}
+#courseContent .templateUpload textarea{display:block;min-height:160px}
+#courseContent .templateUpload input{width:100%}
+#courseContent .templateUpload small{display:block;line-height:1.6}
+#courseContent .templateUpload [role=status]{color:#814c12}
 /* END MANUSCRIPT BOARD */
 </style>
 <header><strong>문장실</strong><span>국어 글쓰기 실습실</span><button id="demoSwitch" hidden>교수자 체험</button><button id="peerTab" hidden>동료 첨삭</button><button hidden id="bankTab">자주 쓰는 피드백</button><button id="courseTab">과제·제출</button><button id="quizTab">학습퀴즈</button><small id="net" role="status"></small><button id="role">나가기</button></header><div id="activities" hidden><button id="back">원고로 돌아가기</button><h1 id="actTitle"></h1><div id="actContent"></div><p role="status" id="actStatus"></p></div><nav><button id="newPaper" hidden>새 글쓰기</button><button id="accounts" hidden>학생 계정·복구 관리</button><b id="identity"></b><button hidden id="switchUser">학생 전환</button><select id="seat" aria-label="원고 선택"></select><span id="tools"><button id="para">¶ 문단 나누기</button> <button id="quote">“ ” 직접인용</button> <button id="foot">¹ 각주</button> <label>글자 크기 <select id="fontSize" aria-label="원고 글자 크기"><option value="12">12 px</option><option value="14">14 px</option><option value="16">16 px</option><option value="18">18 px</option><option value="20">20 px</option><option value="22">22 px</option><option value="24">24 px</option><option value="28">28 px</option><option value="32">32 px</option></select></label> <button id="indent">문단 들여쓰기</button> <button id="outdent">들여쓰기 줄이기</button>  <select id="align" aria-label="원고 전체 정렬"><option value="left">원고 왼쪽 정렬</option><option value="center">원고 가운데 정렬</option><option value="right">원고 오른쪽 정렬</option></select></span><label>저장 형식 <select id="fileFormat"><option value="pdf">PDF (인쇄에서 PDF로 저장)</option><option value="txt">TXT</option><option value="docx">DOCX</option><option value="hwp">HWP</option></select></label> <button id="downloadPaper">원고 저장</button><small id="exportMsg" role="status"></small><button hidden id="all">전체 원고 보기</button></nav><p id="empty" hidden>학생이 이름과 교번을 입력하면 여기에 원고가 표시됩니다.</p><div id="roster" hidden></div><main><article><small id="originalLabel">개인 원고</small><h1>나의 글</h1><p>여기에 글을 쓰면 입력·수정 과정이 기록됩니다. 교수자는 원고를 보며 선택한 구절에 의견을 남길 수 있습니다.</p><hr><div class="paperInput"><div id="ink" aria-hidden="true"></div><textarea id="body" aria-label="본문" placeholder="첫 문단을 시작하세요."></textarea></div><small id="pasteHint">붙여넣은 글은 빨간색, 그 부분을 수정한 글은 보라색입니다. 색은 편집 이력에 따른 표시이며 표절 판정이 아닙니다.</small><hr><small>각주</small><pre id="notes"></pre></article><article id="correction" hidden><small>교수자 첨삭</small><h1>첨삭본</h1><div id="markTools"><p>아래 원문에서 고칠 구절을 선택하거나 글을 넣을 위치를 클릭하세요.</p><button id="markBtn">선택 위치 첨삭</button> <button id="removeMark">선택한 첨삭 삭제</button> <button id="undoMark">마지막 첨삭 취소</button><small role="status" id="markStatus"></small></div><p id="anchorInfo"></p><div id="markedCopy" tabindex="0"></div><pre id="markedNotes"></pre></article><aside><section id="guide"><h2>쓰기 도움말</h2><p>새로운 생각을 시작하는 곳에서 새 문단을 시작하세요.</p><p>직접인용은 원문의 표현을 그대로 옮기고 출처와 쪽수를 밝히세요. 보충 설명은 해당 구절 뒤에 각주로 넣으세요.</p></section><h2>교수자 피드백</h2><div id="memoTools" hidden><button id="openMemos">모두 열기</button> <button id="closeMemos">모두 닫기</button></div><pre id="comments"></pre><section id="review" hidden><small>본문에서 구절을 선택하고 의견을 적으세요.</small><select id="bankPick" aria-label="저장한 피드백"><option value="">저장한 피드백 선택</option></select><button id="bankOpen">피드백 추가·관리</button><textarea id="msg" aria-label="교수자 의견"></textarea><button id="send">의견 보내기</button><hr><h2>작성 과정</h2><input type="range" id="line" min="0" aria-label="편집 시점"><p id="ev"></p><button id="previousRevision">이전 편집</button> <button id="nextRevision">다음 편집</button> <button id="replay">작성 과정 재생</button> <label>재생 속도 <select id="replaySpeed"><option value="1400">0.5배속</option><option value="700" selected>1배속</option><option value="350">2배속</option><option value="233.333">3배속</option><option value="140">5배속</option><option value="70">10배속</option></select></label> <button id="compareRevisions">두 시점 비교</button> <button id="live">현재 글 보기</button></section></aside></main><div id="printPaper"></div><footer id="stats"></footer><section id="writingLog" hidden><h2>원고 작성 기록</h2><p id="logTitle"></p><ol id="logRows" reversed></ol><button id="moreLog">이전 기록 더 보기</button></section><dialog id="dialog"><form id="form"><h2 id="title"></h2><label id="ql">인용 구절<textarea id="qt"></textarea></label><p><label>출처 또는 설명<textarea id="src" required placeholder="저자, 『서명』, 출판사, 연도, 쪽수"></textarea></label></p><button>삽입</button> <button type="button" id="cancel">취소</button></form></dialog>
@@ -486,23 +514,23 @@ if(first){$('bankTab').hidden=!teacher;if(teacher)readBank().catch(e=>$('net').t
 window.onbeforeunload=e=>{if(queue.size){e.preventDefault();e.returnValue=''}};
 $('role').onclick=async()=>{await tick();if(queue.size)return;await api('logout',{});sessionStorage.removeItem('roomSession');location.replace('/')};let provenance=[],before=null,provenancePending=null;
 // BEGIN PROVENANCE
-// -1: pasted verbatim; -2: edited from pasted text; >0: cited paste.
+// -3: assignment template (not a paste); -1: pasted verbatim; -2: edited from pasted text; >0: cited paste.
 function advanceProvenance(state,e,mutable=false){
- const old=state.marks,removed=old.slice(e.at,e.at+e.del),hasSource=m=>m!==0&&m!==undefined;
+ const old=state.marks,removed=old.slice(e.at,e.at+e.del),hasSource=m=>m===-1||m===-2||m>0;
  if(!e.del&&!e.add.length)return state;
  const inherited=removed.some(hasSource)||state.pending===e.at||(!e.del&&hasSource(old[e.at-1])&&hasSource(old[e.at]));
- const mark=e.kind==='붙여넣기'?-1:e.note?0:inherited?-2:0;
+ const mark=e.kind==='과제 양식'?-3:e.kind==='붙여넣기'?-1:e.note?0:inherited?-2:0;
  let marks;
  if(mutable){const len=old.length,start=Math.min(Math.max(0,e.at),len),end=Math.min(start+e.del,len),size=len-(end-start)+e.add.length;marks=old;if(size>len)marks.length=size;marks.copyWithin(start+e.add.length,end,len);marks.length=size;marks.fill(mark,start,start+e.add.length);}
  else marks=old.slice(0,e.at).concat(Array(e.add.length).fill(mark),old.slice(e.at+e.del));
  return {marks,pending:e.kind==='붙여넣기'||e.note?null:inherited?e.at+e.add.length:null};
 }
-function provenanceColor(mark,cited){return mark===-2?'purple':mark!==0&&!cited.has(mark)?'red':'normal';}
+function provenanceColor(mark,cited){return mark===-3?'template':mark===-2?'purple':mark!==0&&!cited.has(mark)?'red':'normal';}
 // END PROVENANCE
 
 function apply(e){const next=advanceProvenance({marks:provenance,pending:provenancePending},e,true);provenance=next.marks;provenancePending=next.pending;
 if(e.note)provenance=provenance.map(mark=>mark===e.note.id?-1:mark);
-if(e.note?.selection){const [a,b]=e.note.selection;for(let i=a;i<b;i++)if(provenance[i]&&provenance[i]!==-2)provenance[i]=e.note.id}
+if(e.note?.selection){const [a,b]=e.note.selection;for(let i=a;i<b;i++)if(provenance[i]&&provenance[i]!==-3&&provenance[i]!==-2)provenance[i]=e.note.id}
 draft=draft.slice(0,e.at)+e.add+draft.slice(e.at+e.del);if(e.note)notes[e.note.id]=e.note.text}
 function applyFormat(){syncManuscriptDetails();const [align='left',size=18]=get('layout');const px=[12,14,16,18,20,22,24,28,32].includes(Number(size))?Number(size):18;$('align').value=align;$('fontSize').value=px;body.style.textAlign=align;for(const el of [body,$('ink'),$('markedCopy')])el.style.fontSize=px+'px';paint();requestAnimationFrame(sizeWritingPaper)}
 function load(){
@@ -535,13 +563,13 @@ function renderWritingLog(){
  for(let i=history.length-1;i>=Math.max(0,history.length-logCount);i--){
   const e=history[i],row=document.createElement('li'),parts=[new Date(e.time).toLocaleString('ko-KR'),e.kind];
   if(e.del)parts.push(e.del+'자 삭제');
-  if(e.add)parts.push('입력 «'+e.add.replaceAll('\n','↵')+'»');
+  if(e.kind==='과제 양식')parts.push('교수자 제공 · '+e.add.length+'자');else if(e.add)parts.push('입력 «'+e.add.replaceAll('\n','↵')+'»');
   if(e.feedbackId)parts.push('「'+e.quote+'」 '+e.feedback);if(e.note?.text)parts.push('출처 '+e.note.text);
   row.textContent=parts.join(' · ');fragment.append(row)
  }
  rows.replaceChildren(fragment);$('moreLog').hidden=history.length<=logCount
 }
-$('moreLog').onclick=()=>{logCount+=50;logHistory=null;renderWritingLog()};function draw(){renderWritingLog();paint();const ids=[...new Set([...draft.matchAll(/〔(\d+)〕/g)].map(m=>m[1]))];$('notes').textContent=ids.map(id=>'〔'+id+'〕 '+(notes[id]||'출처 미등록')).join('\n');renderComments();$('stats').textContent=(seat.selectedOptions[0]?.text||'')+'　·　'+draft.length+'자　·　'+draft.split(/\n+/).filter(x=>x.trim()).length+'문단　·　편집 기록 '+history.length+'건';$('line').max=history.length;$('line').value=pos??history.length;let e=history[(pos??history.length)-1];$('ev').textContent=e?new Date(e.time).toLocaleTimeString()+' · '+e.kind:'작성 전'}
+$('moreLog').onclick=()=>{logCount+=50;logHistory=null;renderWritingLog()};function draw(){renderWritingLog();paint();drawTemplate();const ids=[...new Set([...draft.matchAll(/〔(\d+)〕/g)].map(m=>m[1]))];$('notes').textContent=ids.map(id=>'〔'+id+'〕 '+(notes[id]||'출처 미등록')).join('\n');renderComments();$('stats').textContent=(seat.selectedOptions[0]?.text||'')+'　·　'+draft.length+'자　·　'+draft.split(/\n+/).filter(x=>x.trim()).length+'문단　·　편집 기록 '+history.length+'건';$('line').max=history.length;$('line').value=pos??history.length;let e=history[(pos??history.length)-1];$('ev').textContent=e?new Date(e.time).toLocaleTimeString()+' · '+e.kind:'작성 전'}
 const tileSnapshots=new Map(),pendingTiles=new Set();let tileFrame=0;
 function queueTile(id){pendingTiles.add(id);if(!tileFrame)tileFrame=requestAnimationFrame(flushTiles);}
 function flushTiles(){tileFrame=0;const start=performance.now();for(const id of pendingTiles){pendingTiles.delete(id);if([...seat.options].some(o=>o.value===id))tile(id);if(performance.now()-start>8)break;}if(pendingTiles.size)tileFrame=requestAnimationFrame(flushTiles);}
@@ -550,7 +578,7 @@ function tile(id){
  if(cached?.source===edits&&cached.length===edits.length){({text,marks}=cached);}else{
  for(const e of edits){const provenanceStep=advanceProvenance({marks,pending},e,true);marks=provenanceStep.marks;pending=provenanceStep.pending;text=text.slice(0,e.at)+e.add+text.slice(e.at+e.del);
  if(e.note)marks=marks.map(mark=>mark===e.note.id?-1:mark);
-if(e.note?.selection){const [a,b]=e.note.selection;for(let i=a;i<b;i++)if(marks[i]&&marks[i]!==-2)marks[i]=e.note.id}}
+if(e.note?.selection){const [a,b]=e.note.selection;for(let i=a;i<b;i++)if(marks[i]&&marks[i]!==-3&&marks[i]!==-2)marks[i]=e.note.id}}
  tileSnapshots.set(id,{source:edits,length:edits.length,text,marks});}
  const cited=new Set([...text.matchAll(/〔(\d+)〕/g)].map(m=>Number(m[1])));
  const pastePending=marks.some(m=>m===-1||m>0&&!cited.has(m));const revisedPaste=marks.includes(-2);
@@ -751,7 +779,7 @@ function stopReplay(){clearInterval(replayTimer);replayTimer=null;$('replay').te
 $('replay').onclick=()=>{
  if(replayTimer!==null){stopReplay();return}
  if(!history.length)return;
- if(pos===null||pos>=history.length)pos=0;
+ if(pos===null||pos>=history.length)pos=history[0]?.kind==='과제 양식'&&history.length>1?1:0;
  load();$('replay').textContent='재생 일시정지';
  replayTimer=setInterval(()=>{pos=Math.min(pos+1,history.length);load();if(pos>=history.length)stopReplay()},Number($('replaySpeed').value))
 };
@@ -879,6 +907,185 @@ function makePeerPlan(members,submissions){
  for(const m of members.filter(m=>!latest.has(m.id)).sort((a,b)=>a.id.localeCompare(b.id)))assign(m,[...writers].sort((a,b)=>loads.get(a.id)-loads.get(b.id)||a.id.localeCompare(b.id)).slice(0,2));
  return {members:members.map(m=>({id:m.id,name:m.name})),tasks};
 }
+// Document text stays in the browser until the teacher confirms publication.
+async function readTemplateFile(file){
+ if(file.size>5*1024*1024)throw Error('5MB 이하 문서를 선택하세요.');
+ const bytes=new Uint8Array(await file.arrayBuffer()),decode=data=>new TextDecoder('utf-8',{fatal:true}).decode(data);
+ let text;
+ if(/\.txt$/i.test(file.name))text=decode(bytes);
+ else if(/\.(docx|hwpx)$/i.test(file.name)){
+  const word=/\.docx$/i.test(file.name);
+  const parts=await templateParts(bytes,word);
+  text=parts.map(data=>templateParagraphs(decode(data),word)).join('\n\n');
+ }else throw Error('한글은 HWPX, 워드는 DOCX로 저장한 뒤 올려 주세요. UTF-8 TXT도 지원합니다.');
+ text=text.replace(/\r\n?/g,'\n').trim();
+ if(!text||text.includes('\0'))throw Error('문서에서 읽을 수 있는 본문을 찾지 못했습니다.');
+ if(text.length>20000)throw Error('양식은 20,000자까지 가능합니다. 문서를 줄여 다시 올려 주세요.');
+ return text;
+}
+async function templateParts(bytes,word){
+ const view=new DataView(bytes.buffer,bytes.byteOffset,bytes.length),u16=i=>view.getUint16(i,true),u32=i=>view.getUint32(i,true);
+ const invalid=()=>{throw Error('문서 형식 또는 압축 상태를 확인하세요. 암호가 없는 DOCX·HWPX 파일이어야 합니다.')};
+ let end=bytes.length-22;
+ while(end>=0&&end>=bytes.length-65557&&u32(end)!==0x06054b50)end--;
+ if(end<0||u32(end)!==0x06054b50||u16(end+10)>4096)invalid();
+ const entries=[];
+ let remaining=8*1024*1024;
+ for(let i=0,p=u32(end+16);i<u16(end+10);i++){
+  if(u32(p)!==0x02014b50)invalid();
+  const len=u16(p+28),name=new TextDecoder().decode(bytes.subarray(p+46,p+46+len));
+  const match=word?name.match(/^word\/document\.xml$/i):name.match(/^Contents\/section(\d+)\.xml$/i);
+  if(match){
+   const at=u32(p+42),method=u16(p+10),size=u32(p+24),packed=u32(p+20);
+   if((u16(p+8)&1)||![0,8].includes(method)||u32(at)!==0x04034b50||entries.length>=100)invalid();
+   remaining-=size;
+   if(remaining<0)throw Error('문서 구조가 너무 큽니다. 본문만 TXT로 저장해 주세요.');
+   const start=at+30+u16(at+26)+u16(at+28);
+   if(start+packed>end)invalid();
+   entries.push({order:Number(match[1]||0),size,method,data:bytes.subarray(start,start+packed),crc:u32(p+16)});
+  }
+  p+=46+len+u16(p+30)+u16(p+32);
+ }
+ if(!entries.length)invalid();
+ const parts=[];
+ for(const entry of entries.sort((a,b)=>a.order-b.order)){
+  let data=entry.data;
+  if(entry.method===8){
+   const reader=new Blob([data]).stream().pipeThrough(new DecompressionStream('deflate-raw')).getReader();
+   data=new Uint8Array(entry.size);
+   let offset=0;
+   for(;;){
+    const {done,value}=await reader.read();if(done)break;
+    if(offset+value.length>data.length){await reader.cancel();invalid()}
+    data.set(value,offset);offset+=value.length;
+   }
+   if(offset!==entry.size)invalid();
+  }
+  let crc=-1;
+  for(const byte of data){crc^=byte;for(let i=0;i<8;i++)crc=(crc>>>1)^((crc&1)?0xedb88320:0)}
+  if(data.length!==entry.size||(~crc>>>0)!==entry.crc)invalid();
+  parts.push(data);
+ }
+ return parts;
+}
+function templateParagraphs(xml,word){
+ if(/<!DOCTYPE|<!ENTITY/i.test(xml))throw Error('지원하지 않는 XML 문서입니다.');
+ const doc=new DOMParser().parseFromString(xml,'application/xml');
+ if(doc.querySelector('parsererror'))throw Error('문서의 본문을 해석하지 못했습니다.');
+ const lines=[];
+ function visit(node,depth){
+  if(depth>100)throw Error('문서 구조가 너무 복잡합니다.');
+  const tag=node.localName;
+  if(['del','moveFrom','header','footer','footNote','endNote','memo','script','drawing','pic','linesegarray'].includes(tag))return;
+  if(tag==='p'&&node.getElementsByTagNameNS('*','tbl').length){
+   for(const child of node.children)visit(child,depth+1);
+   return;
+  }
+  if(tag==='t'){lines.push(node.textContent);return}
+  if(tag==='p'){
+   let line='';
+   const walk=doc.createTreeWalker(node,NodeFilter.SHOW_ELEMENT|NodeFilter.SHOW_TEXT,{acceptNode(n){
+    if(['del','moveFrom','footNote','endNote','memo','drawing','pic','script'].includes(n.localName))return NodeFilter.FILTER_REJECT;
+    return NodeFilter.FILTER_ACCEPT;
+   }});
+   for(let n=walk.nextNode();n;n=walk.nextNode()){
+    if(n.nodeType===3&&n.parentNode.localName==='t')line+=n.nodeValue;
+    else if(n.localName==='tab')line+='\t';
+    else if(['br','cr','lineBreak'].includes(n.localName))line+='\n';
+   }
+   lines.push(line);return;
+  }
+  if(tag==='tr'){
+   const cells=[];
+   for(const cell of node.children)if(cell.localName==='tc'){
+    const start=lines.length;visit(cell,depth+1);
+    cells.push(lines.splice(start).join(' ').trim()||'[[답변]]');
+   }
+   if(cells.length)lines.push(cells.join('  |  '));
+   return;
+  }
+  for(const child of node.children)visit(child,depth+1);
+ }
+ visit(word?doc.getElementsByTagNameNS('*','body')[0]||doc.documentElement:doc.documentElement,0);
+ return lines.join('\n');
+}
+function templateUpload(form,title,prompt,submit){
+ const group=courseEl('fieldset',undefined,form);
+ prompt.parentElement.after(group);
+ group.className='templateUpload';
+ courseEl('legend','과제 양식 · 선택 사항',group);
+ const file=courseEl('input',undefined,courseEl('label','문서 불러오기 ',group));
+ file.type='file';file.accept='.docx,.hwpx,.txt';
+ courseEl('small','DOCX · HWPX · UTF-8 TXT, 최대 5MB. 문단과 표 안의 글자를 가져옵니다. 그림과 서식은 제외되며 빈 표 칸은 [[답변]]으로 바뀝니다.',group);
+ const status=courseEl('p','',group);status.setAttribute('role','status');
+ const preview=courseEl('textarea',undefined,courseEl('label','배포할 양식 미리보기 · 수정 가능',group));
+ preview.maxLength=20000;preview.rows=6;preview.placeholder='1. 글의 핵심 주장을 쓰세요.\n[[답변]]';
+ const insert=courseEl('button','답변 칸 넣기',group),clear=courseEl('button','양식 비우기',group);
+ insert.type=clear.type='button';
+ const refresh=()=>{status.textContent=preview.value.length+' / 20,000자 · 답변 칸 '+(preview.value.match(/\[\[답변\]\]/g)||[]).length+'개'};
+ preview.oninput=refresh;
+ insert.onclick=()=>{if(preview.value.length-preview.selectionEnd+preview.selectionStart+6>20000){status.textContent='양식은 20,000자까지 가능합니다.';return}preview.setRangeText('[[답변]]',preview.selectionStart,preview.selectionEnd,'end');preview.focus();refresh()};
+ clear.onclick=()=>{file.value=preview.value='';refresh()};
+ file.onchange=async()=>{
+  const f=file.files[0];if(!f)return;
+  if(preview.value.trim()&&!confirm('현재 양식을 선택한 문서 내용으로 바꿀까요?')){file.value='';return}
+  submit.disabled=file.disabled=preview.disabled=insert.disabled=clear.disabled=true;status.textContent='본문을 읽고 있습니다.';
+  try{
+   preview.value=await readTemplateFile(f);
+   if(!title.value)title.value=f.name.replace(/\.[^.]+$/,'').slice(0,120);
+   if(!prompt.value)prompt.value='양식의 문항을 읽고 답변을 작성하세요.';
+   refresh();
+  }catch(e){file.value='';status.textContent=e instanceof TypeError||e instanceof RangeError?'파일을 읽지 못했습니다. UTF-8 TXT나 암호 없는 DOCX·HWPX를 확인해 주세요.':e.message}
+  finally{submit.disabled=file.disabled=preview.disabled=insert.disabled=clear.disabled=false}
+ };
+ courseEl('small','학생별로 편집 가능한 원고가 만들어집니다. [[답변]]을 넣으면 해당 위치로 바로 이동할 수 있습니다. 정답과 개인정보가 없는지 확인하세요.',group);
+ return preview;
+}
+const templatePanel=document.createElement('section');
+templatePanel.className='templatePanel';templatePanel.hidden=true;
+templatePanel.innerHTML='<strong>과제 양식</strong><small id="templateProgress"></small><div id="templateStudent"><button type="button" id="nextAnswer">다음 답변 칸</button> <small>청록색은 제공된 양식입니다. 입력 과정은 교수자가 볼 수 있습니다.</small></div><div id="templateTeacher"><button type="button" id="templatePlay">입력 과정 재생</button> <button type="button" id="templateLive">최신 원고</button> <button type="button" id="templateCompare">원본과 비교</button><input aria-label="양식 이후 편집 단계" type="range" id="templateStep" min="1"></div>';
+body.closest('article').querySelector('h1+p').after(templatePanel);
+$('templateStep').oninput=()=>{stopReplay();pos=Number($('templateStep').value);load()};
+$('templateLive').onclick=()=>$('live').click();
+$('templatePlay').onclick=()=>{$('replay').click();syncTemplatePlay()};
+function syncTemplatePlay(){
+ if(!templatePanel.hidden)$('templatePlay').textContent=$('replay').textContent==='재생 일시정지'?'재생 일시정지':'입력 과정 재생';
+}
+new MutationObserver(syncTemplatePlay).observe($('replay'),{childList:true});
+$('templateCompare').onclick=()=>{
+ stopReplay();
+ const dialog=courseEl('dialog',undefined,document.body);
+ dialog.className='templateDiff';
+ courseEl('h2','과제 양식과 현재 단계 비교',dialog);
+ const close=courseEl('button','닫기',dialog);close.onclick=()=>dialog.close();dialog.onclose=()=>dialog.remove();
+ const info=courseEl('p','',dialog),columns=courseEl('div',undefined,dialog);
+ columns.className='revisionColumns';
+ const make=label=>{const area=courseEl('section',undefined,columns);courseEl('h3',label,area);return courseEl('pre',undefined,area)};
+ info.textContent=renderRevisionRuns(history[0].add,draft,make('교수자 양식'),make('선택한 단계'));
+ dialog.showModal();
+};
+function selectAnswer(from){
+ const marker='[[답변]]',at=body.value.indexOf(marker,from);
+ if(at<0&&from)return selectAnswer(0);
+ if(at<0)return;
+ body.focus({preventScroll:true});body.setSelectionRange(at,at+marker.length);
+ body.scrollIntoView({block:'center'});
+}
+$('nextAnswer').onclick=()=>selectAnswer(body.selectionEnd);
+function drawTemplate(){
+ const active=history[0]?.kind==='과제 양식';
+ templatePanel.hidden=!active;
+ if(!active)return;
+ syncTemplatePlay();
+ $('templateTeacher').hidden=!teacher;$('templateStudent').hidden=teacher;
+ const step=pos??history.length,event=history[step-1],count=Math.max(0,step-1);
+ $('templateStep').max=history.length;$('templateStep').value=Math.max(step,1);
+ $('templatePlay').disabled=$('templateStep').disabled=history.length<2;
+ $('nextAnswer').hidden=!draft.includes('[[답변]]');
+ const added=draft.length-provenance.reduce((n,m)=>n+(m===-3),0);
+ $('templateProgress').textContent='양식 제외 '+added+'자 · '+(teacher?'편집 '+count+' / '+(history.length-1)+'단계'+(count?' · '+new Date(event.time).toLocaleString('ko-KR')+' · '+event.kind:''):'남은 답변 칸 '+(draft.match(/\[\[답변\]\]/g)||[]).length+'개');
+}
+
 let courseGeneration=0;
 const courseKind=k=>k==='draft'?'초고':'수정본';
 const courseTime=t=>t?new Date(t).toLocaleString('ko-KR',{timeZone:'Asia/Seoul'})+' (한국 시각)':'마감 없음';
@@ -914,14 +1121,21 @@ function courseCreateForm(root){
  const due=input('마감 일시 (한국 시각, 비워 두면 마감 없음)','datetime-local');
  courseEl('p','분량은 안내 기준입니다. 마감 뒤 제출도 받으며 지각으로 표시합니다.',form);
  const submit=courseEl('button','과제 배포',form);submit.type='submit';
+ const template=templateUpload(form,title,prompt,submit);
  form.onsubmit=async e=>{e.preventDefault();submit.disabled=true;try{
-  await api('course',{action:'create',title:title.value,prompt:prompt.value,minChars:Number(min.value),maxChars:Number(max.value),due:due.value?new Date(due.value+':00+09:00').getTime():null});
+  await api('course',{action:'create',title:title.value,template:template.value.trim(),prompt:prompt.value,minChars:Number(min.value),maxChars:Number(max.value),due:due.value?new Date(due.value+':00+09:00').getTime():null});
   await showCourse();$('courseStatus').textContent='과제를 배포했습니다.';
  }catch(error){$('courseStatus').textContent=error.message}finally{submit.disabled=false}};
 }
 function renderCourseAssignment(a,data,root){
  const card=courseEl('section',undefined,root);courseEl('h3',a.title,card);
  courseEl('p',a.prompt,card).className='courseText';
+ if(a.template){
+  const preview=courseEl('details',undefined,card);
+  courseEl('summary','과제 양식 미리보기',preview);
+  courseEl('pre',a.template,preview).className='templatePreview';
+  courseEl('p','개인 원고에 양식이 제공됩니다. 교수자는 저장된 입력·수정 과정을 확인할 수 있습니다.',card);
+ }
  const rubric=data.rubrics?.find(r=>r.assignment===a.id)||{criteria:defaultCourseRubric,rev:0,locked:false};
  renderRubricTable(rubric.criteria,card);
  if(teacher)renderRubricEditor(a,rubric,card);
@@ -938,18 +1152,26 @@ function renderCourseAssignment(a,data,root){
    const link=links.find(v=>v.owner===m.id),versions=subs.filter(v=>v.owner===m.id),last=versions.at(-1),row=courseEl('tr',undefined,tbody);
    courseEl('td',m.name,row);courseEl('td',last?(last.reviewed?'검토 완료 · ':'')+courseKind(last.kind)+' 제출'+(last.late?' · 지각':''):link?'작성 중':'미시작',row);
    courseEl('td',last?courseTime(last.created):'—',row);const actions=courseEl('td',undefined,row);
-   if(link)courseButton(actions,'작성 중 원고',()=>openCoursePaper(link.paper));
+   if(link){
+    courseButton(actions,a.template?'입력 과정 보기':'작성 중 원고',()=>openCoursePaper(link.paper));
+    if(a.template){
+     const events=get('edits',link.paper);
+     courseEl('small',events.length?'편집 '+(events.length-1)+'단계':'원고 열어 확인',actions);
+    }
+   }
    if(last){courseButton(actions,'제출본·비교',()=>showSubmissionVersions(a,m.name,versions));if(!last.reviewed)courseButton(actions,'검토 완료',async()=>{await api('course',{action:'review',id:last.id});await showCourse()});}
   }
  }else{
   const link=links.find(v=>v.owner===state.id),versions=subs.filter(v=>v.owner===state.id),last=versions.at(-1);
   courseEl('p',last?'최근: '+courseKind(last.kind)+' 제출 · '+courseTime(last.created)+(last.late?' · 지각':'')+(last.reviewed?' · 검토 완료':' · 검토 대기'):link?'작성 중':'아직 시작하지 않았습니다.',card);
   if(!link){
-   courseButton(card,'새 원고로 시작',async()=>{await flushCourse();const result=await api('course',{action:'start',assignment:a.id});await openCoursePaper(result.paper)});
+   courseButton(card,a.template?'양식으로 시작':'새 원고로 시작',async()=>{await flushCourse();const result=await api('course',{action:'start',assignment:a.id});await openCoursePaper(result.paper)});
+   if(!a.template){
    const label=courseEl('label','기존 원고 연결 ',card),select=courseEl('select',undefined,label);
    select.append(new Option('연결할 원고 선택',''));
    for(const m of state.members.filter(m=>!data.links.some(l=>l.paper===m.id)))select.append(new Option(m.name,m.id));
    courseButton(card,'선택한 원고 연결',async()=>{if(!select.value)throw Error('원고를 선택하세요.');await flushCourse();const result=await api('course',{action:'start',assignment:a.id,targetPaper:select.value});await openCoursePaper(result.paper)});
+   }
   }else{
    courseButton(card,'원고 이어쓰기',()=>openCoursePaper(link.paper));
    let pending=null;
@@ -1004,7 +1226,9 @@ async function openPeerReview(a,task){
 async function openCoursePaper(id){
  await flushCourse();wanted=id;await tick();
  if(!state.members.some(m=>m.id===id))throw Error('원고를 불러오지 못했습니다. 현황을 새로고침하세요.');
+ if(![...seat.options].some(o=>o.value===id))throw Error('원고가 휴지통에 있습니다. 먼저 복원하세요.');
  seat.value=id;change();overview(false);$('courseDialog').close();document.querySelector('main').scrollIntoView();
+ if(!teacher&&history[0]?.kind==='과제 양식'&&history.length===1)selectAnswer(0);
 }
 async function showSubmissionVersions(a,name,versions){
  const root=$('submissionContent');root.replaceChildren();$('submissionTitle').textContent=a.title+' · '+name;
@@ -1039,7 +1263,13 @@ function demoCourse(x,d,admin){
   const paper=d.members.find(m=>m.id===x.id&&(admin||m.owner==='d0'));if(!paper)throw Error('이 원고를 관리할 권한이 없습니다.');
   paper.trashed=x.action==='trashMove'?Date.now():0;sessionStorage.setItem('munjang-example-v3',JSON.stringify(d));return {ok:true};
  }
- d.assignments??=[];d.courseLinks??=[];d.submissions??=[];const action=x.action||'list',uid='d0';
+ d.assignments??=[];
+ if(!d.assignments.some(a=>a.id==='demo-template'))d.assignments.unshift({
+  id:'demo-template',title:'체험 과제 · 주장과 근거',prompt:'답변 칸을 선택하고 자기 생각을 써 보세요.',
+  template:'1. 내가 주장하고 싶은 것은 무엇인가요?\n[[답변]]\n\n2. 주장을 뒷받침하는 사례를 들어 보세요.\n[[답변]]\n\n3. 예상되는 반론에 어떻게 답할 수 있을까요?\n[[답변]]',
+  min_chars:0,max_chars:0,due:null,created:1
+ });
+ d.courseLinks??=[];d.submissions??=[];const action=x.action||'list',uid='d0';
  const save=()=>sessionStorage.setItem('munjang-example-v3',JSON.stringify(d));
  d.peerRounds??=[];d.peerReviews??=[];
  d.rubrics??=[];
@@ -1058,7 +1288,7 @@ function demoCourse(x,d,admin){
   const rubrics=d.assignments.map(a=>{const r=d.rubrics.find(r=>r.assignment===a.id),p=d.peerRounds.find(p=>p.assignment===a.id);return {assignment:a.id,criteria:p?(p.plan.rubric||defaultCourseRubric):(r?.criteria||defaultCourseRubric),rev:r?.rev||0,locked:!!p};});
   return {peer,rubrics,assignments:d.assignments,members:d.members.filter(m=>m.id===m.owner&&(admin||m.id===uid)).map(m=>({id:m.id,name:m.name.split(' · ')[0]})),links:d.courseLinks.filter(l=>admin||l.owner===uid),submissions:d.submissions.filter(s=>admin||s.owner===uid).map(({snapshot,...v})=>v)};
  }
- if(action==='create'&&admin){d.assignments.push({id:crypto.randomUUID(),title:x.title,prompt:x.prompt,min_chars:x.minChars,max_chars:x.maxChars,due:x.due,created:Date.now()});save();return {ok:true};}
+ if(action==='create'&&admin){if(x.template?.length>20000)throw Error('양식은 20,000자까지 가능합니다.');d.assignments.unshift({id:crypto.randomUUID(),template:x.template||'',title:x.title,prompt:x.prompt,min_chars:x.minChars,max_chars:x.maxChars,due:x.due,created:Date.now()});save();return {ok:true};}
  if(action==='snapshot'){const row=d.submissions.find(v=>v.id===x.id&&(admin||v.owner===uid));if(!row)throw Error('제출본을 찾을 수 없습니다.');return row;}
  if(action==='review'&&admin){const row=d.submissions.find(v=>v.id===x.id);if(row)row.reviewed=Date.now();save();return {ok:true};}
  if(admin)throw Error('학생 체험에서 제출하세요.');
@@ -1066,13 +1296,17 @@ function demoCourse(x,d,admin){
  let link=d.courseLinks.find(v=>v.assignment===a.id&&v.owner===uid);
  if(action==='start'){
   if(d.members.find(m=>m.id===(link?.paper||x.targetPaper))?.trashed)throw Error('휴지통에 있는 원고입니다. 복원한 뒤 작성하세요.');
-  if(!link){const paper=x.targetPaper||crypto.randomUUID();if(!x.targetPaper)d.members.push({id:paper,owner:uid,name:'예시 생도 가 · '+a.title});link={assignment:a.id,owner:uid,paper};d.courseLinks.push(link);save();}return {paper:link.paper};
+  if(!link&&a.template&&x.targetPaper)throw Error('양식 과제는 새 원고로 시작하세요.');
+  if(!link){const paper=x.targetPaper||crypto.randomUUID();
+   if(a.template)d.docs.push({id:paper,kind:'edits',rev:1,data:[{at:0,del:0,add:a.template,kind:'과제 양식',time:Date.now()}]});
+   if(!x.targetPaper)d.members.push({id:paper,owner:uid,name:'예시 생도 가 · '+a.title});link={assignment:a.id,owner:uid,paper};d.courseLinks.push(link);save();}return {paper:link.paper};
  }
  if(action==='submit'&&link){
   if(d.members.find(m=>m.id===link.paper)?.trashed)throw Error('휴지통에 있는 원고입니다. 복원한 뒤 작성하세요.');
   if(d.submissions.some(v=>v.id===x.requestId))return {id:x.requestId};
   const doc=d.docs.find(v=>v.id===link.paper&&v.kind==='edits'),events=doc?.data||[],text=revisionText(events,events.length),notes={};
   if(!text.trim())throw Error('빈 원고는 제출할 수 없습니다.');
+  if(a.template&&text.replace(/\s|\[\[답변\]\]/g,'')===a.template.replace(/\s|\[\[답변\]\]/g,''))throw Error('양식에 답변을 입력한 뒤 제출하세요.');
   if(x.kind==='revision'&&!d.submissions.some(v=>v.assignment===a.id&&v.owner===uid&&v.kind==='draft'))throw Error('초고를 먼저 제출하세요.');
   for(const e of events)if(e.note)notes[e.note.id]=e.note.text;
   const now=Date.now();d.submissions.push({id:x.requestId,assignment:a.id,owner:uid,paper:link.paper,kind:x.kind,created:now,late:a.due&&now>a.due?1:0,reviewed:0,snapshot:{text,notes,revision:doc.rev,step:events.length,layout:structuredClone(d.docs.find(v=>v.id===link.paper&&v.kind==='layout')?.data||[])}});save();return {id:x.requestId};
@@ -1866,7 +2100,7 @@ function updateBoardScope(){if(!state)return;const scope=boardStorageKey();if(sc
 pinButton.onclick=()=>{if(!seat.value)return;boardPins.has(seat.value)?boardPins.delete(seat.value):boardPins.add(seat.value);saveBoardPreferences();updateBoardScope();for(const o of seat.options)queueTile(o.value);scheduleBoard();};
 function scheduleBoard(){if(!boardFrame)boardFrame=requestAnimationFrame(()=>{boardFrame=0;arrangeBoard();});}
 const boardStatusNames={empty:'작성 전',waiting:'피드백 없음',feedback:'피드백 있음'};
-function boardRow(id){const member=state?.members.find(m=>m.id===id),details=manuscriptDetails(get('layout',id)),edits=get('edits',id),snapshot=tileSnapshots.get(id);const text=snapshot?.text||'';const comments=get('comments',id).length,marks=get('correction',id).reduce((n,v)=>n+(v.items?.length||0),0);return {id,name:member?.name.split(' · ')[0]||'',title:details.title||member?.name.split(' · ').slice(1).join(' · ')||'제목 없는 글',author:details.author,text,updated:Number(edits.at(-1)?.time)||0,comments,marks,status:!text.trim()?'empty':comments+marks?'feedback':'waiting',source:!!$('tile'+id)?.classList.contains('pastePending'),pinned:boardPins.has(id)};}
+function boardRow(id){const member=state?.members.find(m=>m.id===id),details=manuscriptDetails(get('layout',id)),edits=get('edits',id),snapshot=tileSnapshots.get(id);const text=snapshot?.text||'';const comments=get('comments',id).length,marks=get('correction',id).reduce((n,v)=>n+(v.items?.length||0),0);return {id,name:member?.name.split(' · ')[0]||'',title:details.title||member?.name.split(' · ').slice(1).join(' · ')||'제목 없는 글',author:details.author,text,updated:Number(edits.at(-1)?.time)||0,comments,marks,status:!text.trim()||(edits.length===1&&edits[0].kind==='과제 양식')?'empty':comments+marks?'feedback':'waiting',source:!!$('tile'+id)?.classList.contains('pastePending'),pinned:boardPins.has(id)};}
 // Keep filter buttons mounted during background sync so keyboard focus is preserved.
 const statusFilters=['all','waiting','feedback','empty'].map(key=>{
  const button=document.createElement('button');
@@ -1882,7 +2116,7 @@ const statusFilters=['all','waiting','feedback','empty'].map(key=>{
 });
 $('boardMetrics').setAttribute('role','group');
 const basicTile=tile;tile=function(id){basicTile(id);const b=$('tile'+id),r=boardRow(id);b.classList.add('boardCard');b.dataset.paper=id;b.dataset.status=r.status;b.firstChild.textContent=r.title;let meta=b.querySelector('.boardCardMeta');if(!meta){meta=document.createElement('small');meta.className='boardCardMeta';b.insertBefore(meta,b.lastChild);}const date=r.updated?new Date(r.updated).toLocaleDateString('ko-KR',{month:'short',day:'numeric'}):'';
- const notes=[r.pinned?'★ 고정':'',r.source?'출처 확인':'',r.comments?'의견 '+r.comments:'',r.marks?'첨삭 '+r.marks:'',date,r.text.length+'자'];
+ const notes=[get('edits',id)[0]?.kind==='과제 양식'?'양식 과제':'',r.pinned?'★ 고정':'',r.source?'출처 확인':'',r.comments?'의견 '+r.comments:'',r.marks?'첨삭 '+r.marks:'',date,r.text.length+'자'];
  if(teacher){
   b.dataset.writer=r.name;
   if(r.author&&r.author!==r.name)notes.unshift('저자 '+r.author);
