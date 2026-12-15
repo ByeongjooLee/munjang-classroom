@@ -234,4 +234,14 @@ body:is(.student-ui,.teacher-ui){background:#f3f6f5;color:#213a36}
 .formPage .sheetLine .sheetAnswer:empty:before{content:"";display:block;min-height:1.3em}
 .formPage .sheetAnswer .source-red{color:#ba2335}
 .formPage .sheetAnswer .source-purple{color:#7b35b0}
+#exitClassroom{width:min(416px,92vw);padding:26px;border:1px solid #dbe7e1;border-radius:20px;color:#193d35;background:white;box-shadow:0 20px 76px #122f2650}
+#exitClassroom::backdrop{background:#112f285c;backdrop-filter:blur(3px)}
+#exitClassroom h2{font:700 21px/1.45 sans-serif;letter-spacing:-.04em;margin:0}
+#exitClassroom p{font-size:14px;line-height:1.7;word-break:keep-all;color:#51665e;margin:14px 0}
+#exitClassroom #exitStatus{color:#974329}
+#exitClassroom #exitStatus:empty{display:none}
+#exitClassroom>div{display:flex;flex-wrap:wrap;gap:10px;justify-content:flex-end;margin-top:22px}
+#exitClassroom button{margin:0;padding:10px 15px;border-radius:11px}
+#exitClassroom #stayHere{background:#146956;color:white}
+#exitClassroom #leaveHere{color:#953c2b;background:white;border:1px solid #ebcdc6}
 /* END MANUSCRIPT BOARD */

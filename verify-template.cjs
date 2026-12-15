@@ -84,6 +84,10 @@ const fields=[...w.document.querySelectorAll('article .formPage textarea')];asse
 fields[1].value='둘';fields[1].dispatchEvent(new w.Event('input'));
 fields[0].value='첫째';fields[0].dispatchEvent(new w.Event('input'));
 assert.equal(fields[1].value,'둘');assert.equal(fields[2].value,'');
+fields[0].focus();fields[0].setSelectionRange(0,1);
+w.history.back();await pause();assert(find('#exitClassroom').open);
+find('#stayHere').click();assert(!find('#exitClassroom').open);
+assert.equal(fields[0].value,'첫째');assert.equal(fields[1].value,'둘');assert.equal(fields[0].selectionEnd,1);
 await w.tick();
 console.log('PASS demo upload, distribution, answer selection, editing, teacher diff and replay');w.close();process.exit(0)
 })().catch(e=>{console.error(e.stack.slice(0,580));process.exit(1)});
