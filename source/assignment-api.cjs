@@ -1,6 +1,8 @@
 const {deriveSchema,deriveManuscript}=require('./derive-manuscript-api.cjs');
 const {directPeerSchema,directPeerApi,peerItems,packPeerItems}=require('./direct-peer-api.cjs');
+const {validSheet,sheetAnswers}=require('./sheet.cjs');
 const assignmentSchema = [
+ 'CREATE TABLE IF NOT EXISTS assignment_forms(assignment TEXT PRIMARY KEY,data TEXT NOT NULL)',
  'CREATE INDEX IF NOT EXISTS papers_owner ON papers(owner)',
  ...deriveSchema,
  ...directPeerSchema,
@@ -132,7 +134,12 @@ async function assignmentApi(x,s,db) {
   if(x.template!=null&&x.template!==''){
    if(typeof x.template!=='string'||x.template.includes('\0'))deny(400,'양식 내용을 확인하세요.');
    const template=str(x.template.replace(/\r\n?/g,'\n'),20000);
-   await db.batch([create,['INSERT INTO assignment_templates VALUES(?,?)',id,template]]);
+   const ops=[create,['INSERT INTO assignment_templates VALUES(?,?)',id,template]];
+   if(x.sheet){
+    if(!validSheet(x.sheet,template))deny(400,'답변 칸과 문서 크기를 확인하세요.');
+    ops.push(['INSERT INTO assignment_forms VALUES(?,?)',id,JSON.stringify(x.sheet)]);
+   }
+   await db.batch(ops);
   }else await db.run(...create);
   return {id};
  }
@@ -140,7 +147,7 @@ async function assignmentApi(x,s,db) {
   return {
    peer:await peerOverview(s,db),
    rubrics:await courseRubrics(s,db),
-   assignments:await db.all('SELECT a.*,t.body AS template FROM assignments a LEFT JOIN assignment_templates t ON t.assignment=a.id WHERE a.room=? ORDER BY a.created DESC,a.id',s.room),
+   assignments:await db.all('SELECT a.*,t.body AS template,f.data AS sheetData FROM assignments a LEFT JOIN assignment_templates t ON t.assignment=a.id LEFT JOIN assignment_forms f ON f.assignment=a.id WHERE a.room=? ORDER BY a.created DESC,a.id',s.room),
    members:await db.all('SELECT id,name FROM members WHERE room=? AND (? OR id=?) ORDER BY name,id',s.room,+s.admin,s.id),
    links:await db.all('SELECT p.* FROM assignment_papers p JOIN assignments a ON a.id=p.assignment WHERE a.room=? AND (? OR p.owner=?)',s.room,+s.admin,s.id),
    submissions:await db.all('SELECT v.id,v.assignment,v.owner,v.paper,v.kind,v.created,v.late,v.reviewed FROM submissions v JOIN assignments a ON a.id=v.assignment WHERE a.room=? AND (? OR v.owner=?) ORDER BY v.created,v.rowid',s.room,+s.admin,s.id)
@@ -157,7 +164,7 @@ async function assignmentApi(x,s,db) {
  }
  if(!['start','submit'].includes(action))deny(400,'과제 요청을 확인하세요.');
  if(s.admin)deny(403,'학생 계정으로 제출하세요.');
- const a=await db.get('SELECT a.*,t.body AS template FROM assignments a LEFT JOIN assignment_templates t ON t.assignment=a.id WHERE a.id=? AND a.room=?',str(x.assignment,80),s.room);
+ const a=await db.get('SELECT a.*,t.body AS template,f.data AS sheetData FROM assignments a LEFT JOIN assignment_templates t ON t.assignment=a.id LEFT JOIN assignment_forms f ON f.assignment=a.id WHERE a.id=? AND a.room=?',str(x.assignment,80),s.room);
  if(!a)deny(404,'이 강의실의 과제가 아닙니다.');
  let link=await db.get('SELECT * FROM assignment_papers WHERE assignment=? AND owner=?',a.id,s.id);
  if(action==='start'){
@@ -165,6 +172,7 @@ async function assignmentApi(x,s,db) {
   if(a.template){
    if(x.targetPaper)deny(400,'양식 과제는 새 원고로 시작하세요.');
    const paper=crypto.randomUUID(),event={at:0,del:0,add:a.template,kind:'과제 양식',time:Date.now()};
+   if(a.sheetData)event.sheet=JSON.parse(a.sheetData);
    // A concurrent start must never overwrite answers or leave an orphan paper.
    await db.batch([
     ['INSERT OR IGNORE INTO assignment_papers VALUES(?,?,?)',a.id,s.id,paper],
@@ -202,7 +210,9 @@ async function assignmentApi(x,s,db) {
  if(!text.trim())deny(400,'빈 원고는 제출할 수 없습니다.');
  if(a.template&&text.replace(/\s|\[\[답변\]\]/g,'')===a.template.replace(/\s|\[\[답변\]\]/g,''))deny(400,'양식에 답변을 입력한 뒤 제출하세요.');
  const layout=JSON.parse((await db.get("SELECT data FROM docs WHERE id=? AND kind='layout'",link.paper))?.data||'[]');
- const snapshot=JSON.stringify({text,notes,layout,step:edits.length,revision:doc.rev});
+ const answers=a.sheetData?sheetAnswers(edits,text):undefined;
+ if(answers&&!answers.some(v=>v.trim()))deny(400,'답변을 작성하세요.');
+ const snapshot=JSON.stringify({text,notes,layout,step:edits.length,revision:doc.rev,answers});
  const now=Date.now();
  await db.run('INSERT OR IGNORE INTO submissions(id,assignment,owner,paper,kind,snapshot,created,late) VALUES(?,?,?,?,?,?,?,?)',id,a.id,s.id,link.paper,x.kind,snapshot,now,a.due&&now>a.due?1:0);
  // A retried request must never expose or claim another student's submission.

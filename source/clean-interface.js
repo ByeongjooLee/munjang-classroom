@@ -119,7 +119,12 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')for(const menu of do
   group.setAttribute('role','tabpanel');group.setAttribute('aria-labelledby',button.id);
   button.onkeydown=e=>{
    const next={ArrowRight:(i+1)%menus.length,ArrowLeft:(i+menus.length-1)%menus.length,Home:0,End:menus.length-1}[e.key];
-   if(next!==undefined){e.preventDefault();activate(next,true)}
+   if(next!==undefined){
+    e.preventDefault();let target=next;
+    const direction=e.key==='ArrowLeft'?-1:1;
+    for(let skip=0;skip<menus.length&&getComputedStyle(menus[target]).display==='none';skip++)target=(target+direction+menus.length)%menus.length;
+    activate(target,true);
+   }
   };
   menus.push(button);groups.push(group);editorToolbar.append(group);
  }
@@ -310,7 +315,9 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')for(const menu of do
  const syncRibbon=syncManuscriptDetails;
  syncManuscriptDetails=()=>{
   syncRibbon();traceButton.textContent=teacher?'첨삭 구절 변화':'첨삭 반영 기록';migrateProof();proofLabel();setProof.hidden=teacher;rosterProof.hidden=!teacher;inspectProof.textContent=teacher?'학생 퇴고 기록':'퇴고 점검';
-  if(roleMode!==teacher){roleMode=teacher;activate(teacher?2:3)}
+  const fixed=!!get('edits')[0]?.sheet;
+  const modeKey=teacher+':'+fixed;
+  if(roleMode!==modeKey){roleMode=modeKey;activate(teacher||fixed?2:3)}
   newDoc.hidden=studentFormat.hidden=teacher;teacherFormat.hidden=feedbackEntry.hidden=jumpToFeedback.hidden=!teacher;
   const layout=get('layout');
   teacherFormat.textContent='학생 원고 서식 · '+(layout[1]||18)+' px · '+({left:'왼쪽',right:'오른쪽',center:'가운데'}[layout[0]]||'왼쪽')+' 정렬 (읽기 전용)';

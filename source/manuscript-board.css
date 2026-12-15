@@ -214,4 +214,24 @@ body:is(.student-ui,.teacher-ui){background:#f3f6f5;color:#213a36}
 #courseContent .templateUpload input{width:100%}
 #courseContent .templateUpload small{display:block;line-height:1.6}
 #courseContent .templateUpload [role=status]{color:#814c12}
+
+.formPage{box-sizing:border-box;min-width:0;max-width:100%;margin:14px 0;padding:18px;background:#fff;color:#202723;text-align:left;font:16px/1.6 'Malgun Gothic',sans-serif;overflow-x:auto;white-space:normal}
+.formPage .sheetLine{min-height:1.45em;white-space:pre-wrap;word-break:normal;overflow-wrap:anywhere}
+.formPage table,#courseContent .formPage table{width:100%;min-width:0;table-layout:fixed;border-collapse:collapse;margin:10px 0;background:white}
+.formPage table td,#courseContent .formPage table td{box-sizing:border-box;vertical-align:middle;border:1px solid #414842;padding:7px 9px;overflow-wrap:anywhere;white-space:normal;color:#202723;text-align:left;font:inherit}
+.formPage .sheetAnswer{display:block;min-height:2.35em;width:100%;box-sizing:border-box;background:#edf6f2;white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;text-align:inherit;color:#174c42;border:1px dashed #85b4a5;border-radius:5px;padding:6px;margin:3px 0}
+.formPage textarea.sheetAnswer{resize:vertical;line-height:1.6;max-height:55vh;overflow:auto;caret-color:#16382d}
+.formPage .sheetAnswer:focus,.formPage .recentAnswer{outline:2px solid #146956;background:#f4fffb}
+#courseContent .formPage button{padding:4px 8px;font:600 12px sans-serif;background:#e0f4eb;color:#155b49;border:1px solid #86bfab}
+#courseContent .formPage button:hover{background:#146956;color:#fff}
+.lockedForm .paperInput,.lockedForm .paperDetails,.lockedForm .colorDetails,.lockedForm #officeTab1,.lockedForm #officeTab4,.lockedForm.student-ui #officeTab3{display:none!important}
+.lockedForm article>.formPage{padding:0;margin:16px 0}
+.formPage[hidden]{display:none!important}
+@media(max-width:680px){.formPage{padding:5px}.formPage table td,#courseContent .formPage table td{padding:4px}.formPage table,#courseContent .formPage table{min-width:400px}}
+@media print{#printPaper.formPage{font-size:12pt!important;overflow:visible;background:white;print-color-adjust:exact;-webkit-print-color-adjust:exact}#printPaper.formPage tr{break-inside:avoid}#printPaper.formPage .sheetAnswer{padding:0;background:none;border:none;color:inherit}#printPaper.formPage table{min-width:0}}
+#courseContent .templateUpload label[hidden],#courseContent .templateUpload button[hidden]{display:none!important}
+.formPage .sheetLine span{white-space:pre-wrap}
+.formPage .sheetLine .sheetAnswer:empty:before{content:"";display:block;min-height:1.3em}
+.formPage .sheetAnswer .source-red{color:#ba2335}
+.formPage .sheetAnswer .source-purple{color:#7b35b0}
 /* END MANUSCRIPT BOARD */

@@ -30,6 +30,8 @@ const assignment=fs.readFileSync('source/assignment-api.cjs','utf8');
 vm.runInContext(assignment.slice(assignment.indexOf('const defaultCourseRubric='),assignment.indexOf('async function courseRubrics(')),ctx);
 vm.runInContext(assignment.slice(assignment.indexOf('function makePeerPlan('),assignment.indexOf('async function peerOverview(')),ctx);
 vm.runInContext(fs.readFileSync('source/direct-peer-api.cjs','utf8').split('const directPeerSchema=')[0],ctx);
+vm.runInContext(fs.readFileSync('source/sheet.cjs','utf8').split('module.exports=')[0],ctx);
+vm.runInContext(fs.readFileSync('source/sheet-ui.js','utf8').split('function documentSheet(')[0],ctx);
 const ui=fs.readFileSync('source/course-ui.js','utf8');vm.runInContext(ui.slice(ui.indexOf('function demoCourse('),ui.indexOf('function renderRubricTable(')),ctx);
 ctx.demoCourse({action:'rubricSet',assignment:'demo-observation',rev:0,criteria:[{name:'내용',description:'장면의 구체성'}]},d,true);
 ctx.demoCourse({action:'peerAssign',assignment:'demo-observation'},d,true);

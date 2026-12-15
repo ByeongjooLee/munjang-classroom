@@ -86,6 +86,18 @@ body.focusWriting{overflow:hidden}.focusWriting main article:first-of-type{posit
 
 
 
+
+
+
+
+
+
+
+
+
+
+
+
 /* BEGIN CLEAN INTERFACE */
 :root{--paper:#fff;--canvas:#f5f6f4;--text:#263b38;--muted:#6f7c78;--line:#dfe5e1;--accent:#245e50;--soft:#edf4f0}body{background:var(--canvas);color:var(--text);font:14px/1.6 'Malgun Gothic',sans-serif}button,select,input,textarea{font:inherit}button,select{border:1px solid var(--line);border-radius:8px;padding:8px 12px;color:var(--text);background:white}button:hover,summary:hover{background:var(--soft)}button:disabled{opacity:.5;cursor:default}button:focus-visible,summary:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid #6b9d8e;outline-offset:3px}input,textarea{border:1px solid var(--line);border-radius:8px}button.active,#send,#markBtn,#enter{background:var(--accent);border-color:var(--accent);color:white}h1,h2,h3{letter-spacing:-.035em}h2{font-size:17px}small{color:var(--muted)}header.appHeader{padding:16px 3%;background:white;color:var(--text);border-bottom:1px solid var(--line);gap:20px;justify-content:flex-start}header strong{font:700 25px Batang,serif;letter-spacing:-.1em}header>span{color:var(--muted);font-size:13px}.headerActions{display:flex;gap:8px;align-items:center;margin-left:auto}#net{font-size:12px;max-width:250px;overflow-wrap:anywhere}#courseTab{background:var(--accent);color:white;border-color:var(--accent)}nav.paperBar{padding:12px 3%;gap:10px;background:var(--canvas);border-bottom:1px solid var(--line)}#identity{font-weight:400;font-size:12px;color:var(--muted);order:5;margin-left:auto}#seat{max-width: min(410px,70vw);background:white}.uiMenu{position:relative;display:inline-block}.uiMenu>summary{list-style:none;cursor:pointer;border:1px solid var(--line);border-radius:8px;padding:8px 13px;background:white;white-space:nowrap}.uiMenu>summary::after{content:'⌄';margin-left:10px;color:var(--muted)}summary::-webkit-details-marker{display:none}.uiMenu>.uiMenuPanel{position:absolute;top:calc(100% + 8px);right:0;z-index:80;min-width:225px;padding:12px;background:white;border:1px solid var(--line);box-shadow:0 12px 35px #203c3620;border-radius:12px;display:flex;flex-direction:column;gap:8px}.uiMenu:not([open])>.uiMenuPanel{display:none}.uiMenuPanel label{display:flex;flex-direction:column;gap:6px}.workspaceTools{display:flex;flex-direction:column;gap:6px}.workspaceTools button{text-align:left}.paperBar #newPaper{font-weight:600}main{max-width:1460px;margin:auto;padding:28px 3%;gap:24px;grid-template-columns:minmax(0,860px) 290px;align-items:start}article{min-width:0;border:1px solid var(--line);border-radius:14px;padding:36px 40px;box-shadow:0 3px 14px #253a3304}article h1{font:700 28px/1.5 Batang,serif;margin:10px 0 8px}.paperIntro{font-size:13px;color:var(--muted);margin:0 0 24px}article>hr{border:0;border-top:1px solid var(--line);margin:24px 0}.paperDetails{margin:20px 0}.paperDetails>summary,.replayDetails>summary,.logDetails>summary,.guideDetails>summary,.colorDetails>summary{cursor:pointer;font-weight:600;font-size:13px;padding:10px 0;color:#49665d}.paperDetails>.uiMenuPanel{padding-top:8px}.manuscriptDetails{margin:0;border:0;background:var(--canvas);padding:18px}.manuscriptDetails legend{display:none}.manuscriptDetails label{font-size:12px;color:var(--muted)}.manuscriptDetails input,.manuscriptDetails textarea{background:white;color:var(--text)}.editorToolbar{margin:0 -8px 14px;padding:10px 8px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}#tools{display:flex;gap:6px;align-items:center;flex-wrap:wrap}.editorToolbar button,.editorToolbar summary{padding:6px 10px;font-size:13px}.editorToolbar .uiMenuPanel{left:0;right:auto}#body{outline:none!important;min-height:440px}.colorDetails{margin-top:16px}.colorDetails>summary{color:var(--muted);font-weight:400;font-size:12px}aside{border:1px solid var(--line);border-radius:14px;padding:22px;min-width:0}aside h2{margin-top:10px}#comments{color:#315a53;font-size:14px}#review>small{display:block;margin:14px 0}#msg{min-height:130px;margin:12px 0;resize:vertical}#send{width:100%}#bankPick{width:100%;margin:8px 0}#bankOpen{font-size:12px;border:0;background:transparent;color:var(--accent)}#feedbackSendStatus{font-size:12px;overflow-wrap:anywhere}.replayDetails{border-top:1px solid var(--line);margin-top:22px;padding-top:10px}.replayDetails .uiMenuPanel>h2{display:none}.replayDetails button{font-size:12px;margin:3px}#line{width:100%}#ev{font-size:12px;color:var(--muted)}.teacher-ui .marking main,.marking main{grid-template-columns:repeat(2,minmax(0,1fr))}.marking aside{grid-column:1/-1;max-width:none}.student-ui:not(.showFeedback) main{grid-template-columns:minmax(0,860px) 290px}.student-ui:not(.showFeedback) #correction{display:none}.student-ui:not(.showFeedback) aside{grid-column:auto}.teacher-ui #feedbackView{display:none}.teacher-ui .editorToolbar{display:none}#markTools>p{font-size:13px;color:var(--muted)}#markTools button{margin:3px}#correctionVersions{margin:18px 0;padding:12px;background:var(--soft);border-radius:8px;display:flex;gap:8px;flex-wrap:wrap;align-items:center}#correctionVersions button{font-size:12px}#markedCopy{min-height:440px}#roster{max-width:1500px;margin:auto;padding:24px 3%;gap:16px;grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}#roster button{height:215px;padding:18px;border:1px solid var(--line);border-radius:12px;gap:12px;background:white;box-shadow:0 3px 12px #20382e05}#roster b{font-size:13px;font-weight:600}#roster span{font:14px/1.9 Batang,serif;color:#53625c}#roster button.pastePending,#roster button.pastePending span{background:white;color:#6e3434}#roster button.pastePending{border:1px solid var(--line);border-top:3px solid #b96d67}#roster button.revisedPaste{border-left:3px solid #9271ae}#roster.compact{display:none}#stats{background:transparent;color:var(--muted);font-size:12px;max-width:1400px;margin:auto;padding:8px 3% 24px}#writingLog{max-width:1370px;border:1px solid var(--line);border-radius:12px;padding:14px 24px;margin:0 auto 32px}dialog{border:1px solid var(--line);border-radius:16px;padding:26px;box-shadow:0 24px 80px #162d3233;max-height:88dvh;overflow:auto}dialog::backdrop{background:#132e344d;backdrop-filter:blur(2px)}dialog h2{font-size:22px;margin:0 0 16px}dialog button{margin:3px}dialog label{font-size:13px}#courseContent section{border-color:var(--line);border-radius:12px}#courseContent th,#courseContent td{padding:12px}#courseContent th{background:var(--soft)}.focusWriting main article:first-of-type{inset:16px max(16px,calc((100vw - 1000px)/2));padding:32px 7%;border-radius:12px}.focusWriting .editorToolbar{display:block}.focusWriting .writingExit{margin-bottom:12px}.focusWriting .paperIntro{display:none}
 @media(max-width:900px){header.appHeader{gap:12px}header>span{display:none}.headerActions{gap:6px}#net{max-width:140px}main,.marking main,.student-ui:not(.showFeedback) main{grid-template-columns:1fr}aside,.student-ui:not(.showFeedback) aside{grid-column:1/-1}article{padding:28px}#roster{grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}}
@@ -404,6 +416,26 @@ body:is(.student-ui,.teacher-ui){background:#f3f6f5;color:#213a36}
 #courseContent .templateUpload input{width:100%}
 #courseContent .templateUpload small{display:block;line-height:1.6}
 #courseContent .templateUpload [role=status]{color:#814c12}
+
+.formPage{box-sizing:border-box;min-width:0;max-width:100%;margin:14px 0;padding:18px;background:#fff;color:#202723;text-align:left;font:16px/1.6 'Malgun Gothic',sans-serif;overflow-x:auto;white-space:normal}
+.formPage .sheetLine{min-height:1.45em;white-space:pre-wrap;word-break:normal;overflow-wrap:anywhere}
+.formPage table,#courseContent .formPage table{width:100%;min-width:0;table-layout:fixed;border-collapse:collapse;margin:10px 0;background:white}
+.formPage table td,#courseContent .formPage table td{box-sizing:border-box;vertical-align:middle;border:1px solid #414842;padding:7px 9px;overflow-wrap:anywhere;white-space:normal;color:#202723;text-align:left;font:inherit}
+.formPage .sheetAnswer{display:block;min-height:2.35em;width:100%;box-sizing:border-box;background:#edf6f2;white-space:pre-wrap;overflow-wrap:anywhere;font:inherit;text-align:inherit;color:#174c42;border:1px dashed #85b4a5;border-radius:5px;padding:6px;margin:3px 0}
+.formPage textarea.sheetAnswer{resize:vertical;line-height:1.6;max-height:55vh;overflow:auto;caret-color:#16382d}
+.formPage .sheetAnswer:focus,.formPage .recentAnswer{outline:2px solid #146956;background:#f4fffb}
+#courseContent .formPage button{padding:4px 8px;font:600 12px sans-serif;background:#e0f4eb;color:#155b49;border:1px solid #86bfab}
+#courseContent .formPage button:hover{background:#146956;color:#fff}
+.lockedForm .paperInput,.lockedForm .paperDetails,.lockedForm .colorDetails,.lockedForm #officeTab1,.lockedForm #officeTab4,.lockedForm.student-ui #officeTab3{display:none!important}
+.lockedForm article>.formPage{padding:0;margin:16px 0}
+.formPage[hidden]{display:none!important}
+@media(max-width:680px){.formPage{padding:5px}.formPage table td,#courseContent .formPage table td{padding:4px}.formPage table,#courseContent .formPage table{min-width:400px}}
+@media print{#printPaper.formPage{font-size:12pt!important;overflow:visible;background:white;print-color-adjust:exact;-webkit-print-color-adjust:exact}#printPaper.formPage tr{break-inside:avoid}#printPaper.formPage .sheetAnswer{padding:0;background:none;border:none;color:inherit}#printPaper.formPage table{min-width:0}}
+#courseContent .templateUpload label[hidden],#courseContent .templateUpload button[hidden]{display:none!important}
+.formPage .sheetLine span{white-space:pre-wrap}
+.formPage .sheetLine .sheetAnswer:empty:before{content:"";display:block;min-height:1.3em}
+.formPage .sheetAnswer .source-red{color:#ba2335}
+.formPage .sheetAnswer .source-purple{color:#7b35b0}
 /* END MANUSCRIPT BOARD */
 </style>
 <header><strong>문장실</strong><span>국어 글쓰기 실습실</span><button id="demoSwitch" hidden>교수자 체험</button><button id="peerTab" hidden>동료 첨삭</button><button hidden id="bankTab">자주 쓰는 피드백</button><button id="courseTab">과제·제출</button><button id="quizTab">학습퀴즈</button><small id="net" role="status"></small><button id="role">나가기</button></header><div id="activities" hidden><button id="back">원고로 돌아가기</button><h1 id="actTitle"></h1><div id="actContent"></div><p role="status" id="actStatus"></p></div><nav><button id="newPaper" hidden>새 글쓰기</button><button id="accounts" hidden>학생 계정·복구 관리</button><b id="identity"></b><button hidden id="switchUser">학생 전환</button><select id="seat" aria-label="원고 선택"></select><span id="tools"><button id="para">¶ 문단 나누기</button> <button id="quote">“ ” 직접인용</button> <button id="foot">¹ 각주</button> <label>글자 크기 <select id="fontSize" aria-label="원고 글자 크기"><option value="12">12 px</option><option value="14">14 px</option><option value="16">16 px</option><option value="18">18 px</option><option value="20">20 px</option><option value="22">22 px</option><option value="24">24 px</option><option value="28">28 px</option><option value="32">32 px</option></select></label> <button id="indent">문단 들여쓰기</button> <button id="outdent">들여쓰기 줄이기</button>  <select id="align" aria-label="원고 전체 정렬"><option value="left">원고 왼쪽 정렬</option><option value="center">원고 가운데 정렬</option><option value="right">원고 오른쪽 정렬</option></select></span><label>저장 형식 <select id="fileFormat"><option value="pdf">PDF (인쇄에서 PDF로 저장)</option><option value="txt">TXT</option><option value="docx">DOCX</option><option value="hwp">HWP</option></select></label> <button id="downloadPaper">원고 저장</button><small id="exportMsg" role="status"></small><button hidden id="all">전체 원고 보기</button></nav><p id="empty" hidden>학생이 이름과 교번을 입력하면 여기에 원고가 표시됩니다.</p><div id="roster" hidden></div><main><article><small id="originalLabel">개인 원고</small><h1>나의 글</h1><p>여기에 글을 쓰면 입력·수정 과정이 기록됩니다. 교수자는 원고를 보며 선택한 구절에 의견을 남길 수 있습니다.</p><hr><div class="paperInput"><div id="ink" aria-hidden="true"></div><textarea id="body" aria-label="본문" placeholder="첫 문단을 시작하세요."></textarea></div><small id="pasteHint">붙여넣은 글은 빨간색, 그 부분을 수정한 글은 보라색입니다. 색은 편집 이력에 따른 표시이며 표절 판정이 아닙니다.</small><hr><small>각주</small><pre id="notes"></pre></article><article id="correction" hidden><small>교수자 첨삭</small><h1>첨삭본</h1><div id="markTools"><p>아래 원문에서 고칠 구절을 선택하거나 글을 넣을 위치를 클릭하세요.</p><button id="markBtn">선택 위치 첨삭</button> <button id="removeMark">선택한 첨삭 삭제</button> <button id="undoMark">마지막 첨삭 취소</button><small role="status" id="markStatus"></small></div><p id="anchorInfo"></p><div id="markedCopy" tabindex="0"></div><pre id="markedNotes"></pre></article><aside><section id="guide"><h2>쓰기 도움말</h2><p>새로운 생각을 시작하는 곳에서 새 문단을 시작하세요.</p><p>직접인용은 원문의 표현을 그대로 옮기고 출처와 쪽수를 밝히세요. 보충 설명은 해당 구절 뒤에 각주로 넣으세요.</p></section><h2>교수자 피드백</h2><div id="memoTools" hidden><button id="openMemos">모두 열기</button> <button id="closeMemos">모두 닫기</button></div><pre id="comments"></pre><section id="review" hidden><small>본문에서 구절을 선택하고 의견을 적으세요.</small><select id="bankPick" aria-label="저장한 피드백"><option value="">저장한 피드백 선택</option></select><button id="bankOpen">피드백 추가·관리</button><textarea id="msg" aria-label="교수자 의견"></textarea><button id="send">의견 보내기</button><hr><h2>작성 과정</h2><input type="range" id="line" min="0" aria-label="편집 시점"><p id="ev"></p><button id="previousRevision">이전 편집</button> <button id="nextRevision">다음 편집</button> <button id="replay">작성 과정 재생</button> <label>재생 속도 <select id="replaySpeed"><option value="1400">0.5배속</option><option value="700" selected>1배속</option><option value="350">2배속</option><option value="233.333">3배속</option><option value="140">5배속</option><option value="70">10배속</option></select></label> <button id="compareRevisions">두 시점 비교</button> <button id="live">현재 글 보기</button></section></aside></main><div id="printPaper"></div><footer id="stats"></footer><section id="writingLog" hidden><h2>원고 작성 기록</h2><p id="logTitle"></p><ol id="logRows" reversed></ol><button id="moreLog">이전 기록 더 보기</button></section><dialog id="dialog"><form id="form"><h2 id="title"></h2><label id="ql">인용 구절<textarea id="qt"></textarea></label><p><label>출처 또는 설명<textarea id="src" required placeholder="저자, 『서명』, 출판사, 연도, 쪽수"></textarea></label></p><button>삽입</button> <button type="button" id="cancel">취소</button></form></dialog>
@@ -541,7 +573,7 @@ function load(){
  if(selection){body.setSelectionRange(Math.min(selection[0],draft.length),Math.min(selection[1],draft.length),selection[2]);body.scrollTop=scroll[0];body.scrollLeft=scroll[1]}
  loadedPaper=seat.value;showCorrection();applyFormat();draw()
 }
-function record(kind,note){if(!seat.value)return;const next=body.value;const anchor=before;before=null;if(next===draft&&kind!=='붙여넣기')return;let a=0,b=0;while(a<next.length&&a<draft.length&&next[a]===draft[a])a++;while(b<next.length-a&&b<draft.length-a&&next.at(-1-b)===draft.at(-1-b))b++;
+function record(kind,note){if(history[0]?.sheet){body.value=draft;before=null;return}if(!seat.value)return;const next=body.value;const anchor=before;before=null;if(next===draft&&kind!=='붙여넣기')return;let a=0,b=0;while(a<next.length&&a<draft.length&&next[a]===draft[a])a++;while(b<next.length-a&&b<draft.length-a&&next.at(-1-b)===draft.at(-1-b))b++;
 if(anchor){const [start,end]=anchor,tail=draft.length-end;if(next.length>=start+tail&&next.startsWith(draft.slice(0,start))&&next.endsWith(draft.slice(end))){a=start;b=tail}}
 const e={at:a,del:draft.length-a-b,add:next.slice(a,next.length-b),kind,time:Date.now(),note};history.push(e);apply(e);put('edits',history);if(!composing&&get('correction').length)showCorrection();draw()}
 function paint(){const layer=$('ink');layer.replaceChildren();const active=new Set([...draft.matchAll(/〔(\d+)〕/g)].map(m=>Number(m[1])));let start=0;
@@ -907,8 +939,366 @@ function makePeerPlan(members,submissions){
  for(const m of members.filter(m=>!latest.has(m.id)).sort((a,b)=>a.id.localeCompare(b.id)))assign(m,[...writers].sort((a,b)=>loads.get(a.id)-loads.get(b.id)||a.id.localeCompare(b.id)).slice(0,2));
  return {members:members.map(m=>({id:m.id,name:m.name})),tasks};
 }
+// Shared by the editor, local server and Worker. No HTML or executable styles.
+const answerToken='[[답변]]';
+function sheetText(blocks){
+ let total=0;
+ function flatten(nodes,parent,depth){
+  if(!Array.isArray(nodes)||depth>14)throw Error('양식 구조를 확인하세요.');
+  return nodes.map(n=>{
+   if(++total>5000||!n||!({root:['p','table'],table:['tr'],tr:['td'],td:['p','table'],p:['run','answer']})[parent]?.includes(n.tag))throw Error('지원하지 않는 양식 구조입니다.');
+   if(n.tag==='answer')return answerToken;
+   if(n.tag==='run'){
+    if(typeof n.text!=='string'||n.text.includes(answerToken))throw Error('문항을 확인하세요.');
+    return n.text;
+   }
+   return flatten(n.children,n.tag,depth+1);
+  }).join(parent==='p'?'':parent==='tr'?'  |  ':'\n');
+ }
+ return flatten(blocks,'root',0).trim();
+}
+function validSheet(form,text){
+ try{
+  const size=JSON.stringify(form).length;
+  const count=text.split(answerToken).length-1;
+  return size<=180000&&count>0&&count<=150&&sheetText(form)===text;
+ }catch{return false}
+}
+function sheetState(events,end=events.length,cache){
+ const seed=events[0];
+ const resume=cache&&cache.events===events&&cache.end<=end&&cache.seed===seed;
+ const ranges=resume?cache.ranges:Array.from(seed.add.matchAll(/\[\[답변\]\]/g),m=>({at:m.index,size:answerToken.length,empty:true}));
+ for(let i=resume?Math.max(1,cache.end):1;i<end;i++){
+  const e=events[i];
+  if(e.kind==='피드백 반영 완료'&&e.add===''&&e.del===0&&e.at===0)continue;
+  const r=ranges[e.slot];
+  if(!Number.isInteger(e.slot)||!r||!Number.isInteger(e.at)||!Number.isInteger(e.del)||e.del<0||typeof e.add!=='string'||e.at<r.at||e.at+e.del>r.at+r.size||e.note)throw Error('답변 칸만 수정할 수 있습니다.');
+  if((r.empty||e.blank)&&(e.at!==r.at||e.del!==r.size))throw Error('답변 범위를 확인하세요.');
+  if(e.blank&&e.add!==answerToken)throw Error('답변 표시를 확인하세요.');
+  const delta=e.add.length-e.del;
+  r.size+=delta;r.empty=!!e.blank;
+  if(r.size<1||r.size>20000)throw Error('답변 길이를 확인하세요.');
+  for(let j=e.slot+1;j<ranges.length;j++)ranges[j].at+=delta;
+ }
+ if(cache)Object.assign(cache,{events,end,seed,ranges});
+ return ranges;
+}
+function sheetAnswers(events,text){
+ return sheetState(events).map(r=>r.empty?'':text.slice(r.at,r.at+r.size));
+}
+function validSheetWrite(previous,raw){
+ try{
+  const edits=JSON.parse(raw);
+  if(!previous)return !edits[0]?.sheet;
+  const old=JSON.parse(previous);
+  if(edits.length<old.length||old.some((e,i)=>JSON.stringify(e)!==JSON.stringify(edits[i])))return false;
+  sheetState(edits);
+  return true;
+ }catch{return false}
+}
+// Extract only the supported document properties. Never import author HTML or URLs.
+function parseSheetXml(xml){
+ if(/<!DOCTYPE|<!ENTITY/i.test(xml))throw Error('지원하지 않는 XML 문서입니다.');
+ const doc=new DOMParser().parseFromString(xml,'application/xml');
+ if(doc.querySelector('parsererror'))throw Error('문서 본문을 읽지 못했습니다.');
+ return doc;
+}
+function textSheet(text){
+ return text.split('\n').map(line=>({tag:'p',children:sheetRuns([{tag:'run',text:line}])}));
+}
+function sheetRuns(runs){
+ const full=runs.map(r=>r.text).join('');
+ const result=[];let offset=0,skip=0,next=full.indexOf(answerToken);
+ for(const r of runs){
+  const end=offset+r.text.length;
+  let i=Math.max(offset,skip);
+  while(next!==-1&&next<end){
+   if(next>i)result.push({...r,text:full.slice(i,next)});
+   result.push({tag:'answer',style:r.style});
+   i=skip=next+answerToken.length;next=full.indexOf(answerToken,skip);
+  }
+  if(i<end)result.push({...r,text:full.slice(i,end)});
+  offset=end;
+ }
+ return result;
+}
+function documentSheet(parts,word){
+ const decode=bytes=>new TextDecoder('utf-8',{fatal:true}).decode(bytes);
+ const styles=parts.styles?parseSheetXml(decode(parts.styles)):null;
+ const many=(n,k)=>Array.from(n?.getElementsByTagNameNS('*',k)||[]);
+ const one=(n,k)=>many(n,k)[0],children=(n,k)=>Array.from(n?.children||[]).filter(v=>v.localName===k);
+ const attr=(n,k='val')=>Array.from(n?.attributes||[]).find(a=>a.localName===k)?.value;
+ const on=n=>!!n&&!['false','0','none','NONE'].includes(attr(n));
+ const index=(name,key='id')=>new Map(many(styles,name).map(n=>[attr(n,key),n]));
+ const chars=index('charPr'),paras=index('paraPr'),fills=index('borderFill'),fonts=index('font'),named=index('style','styleId');
+ const color=v=>/^#?[a-f\d]{6}$/i.test(v||'')?'#'+v.replace('#',''):undefined;
+ const unit=word?15:75;
+ const px=(value,scale=unit)=>Number(value)>0?Math.round(Number(value)/scale*100)/100+'px':undefined;
+ function font(n){
+  if(!n)return {};
+  const face=word?(attr(one(n,'rFonts'),'eastAsia')||attr(one(n,'rFonts'),'ascii')):attr(fonts.get(attr(one(n,'fontRef'),'hangul')),'face');
+  const out={fontFamily:face,fontSize:word?px(attr(one(n,'sz')),1.5):px(attr(n,'height')),color:color(word?attr(one(n,'color')):attr(n,'textColor'))};
+  if(on(one(n,word?'b':'bold')))out.fontWeight='bold';
+  if(on(one(n,word?'i':'italic')))out.fontStyle='italic';
+  if(word?on(one(n,'u')):attr(one(n,'underline'),'type')&&attr(one(n,'underline'),'type')!=='NONE')out.textDecoration='underline';
+  return Object.fromEntries(Object.entries(out).filter(([,v])=>v));
+ }
+ function para(p){
+  const prop=word?one(p,'pPr'):paras.get(attr(p,'paraPrIDRef'));
+  const base=word?named.get(attr(one(prop,'pStyle'))):null;
+  const align=(word?attr(one(prop,'jc'))||attr(one(base,'jc')):attr(one(prop,'align'),'horizontal'))?.toLowerCase();
+  const space=one(prop,'spacing');
+  const style={...font(one(base,'rPr')),...font(one(prop,'rPr')),textAlign:align==='both'?'justify':align,marginTop:px(attr(space,'before')),marginBottom:px(attr(space,'after'))};
+  const runs=[];
+  function collect(n,s,depth){
+   if(depth>75)throw Error('복잡한 문서 구조입니다.');
+   if(['del','moveFrom','footNote','endNote','header','footer','memo','drawing','pic','script','tbl','pPr','rPr','linesegarray'].includes(n.localName))return;
+   if(['r','run'].includes(n.localName))s=font(word?one(n,'rPr'):chars.get(attr(n,'charPrIDRef')));
+   if(n.nodeType===3&&n.parentNode.localName==='t')runs.push({tag:'run',text:n.nodeValue,style:s});
+   else if(['br','cr','lineBreak','tab'].includes(n.localName))runs.push({tag:'run',text:n.localName==='tab'?'\t':'\n',style:s});
+   else for(const c of n.childNodes)collect(c,s,depth+1);
+  }
+  collect(p,{},0);
+  return {tag:'p',style,children:sheetRuns(runs)};
+ }
+ function borderStyle(edge){
+  if(!edge)return;
+  const type=attr(edge,word?'val':'type')?.toLowerCase();
+  if(['none','nil'].includes(type))return 'none';
+  const size=word?Number(attr(edge,'sz'))/6:parseFloat(attr(edge,'width'))*3.78;
+  return Math.min(9,Math.max(1,Math.round(size||1)))+'px '+({double:'double',dashed:'dashed',dash:'dashed',dotted:'dotted',dot:'dotted'}[type]||'solid')+' '+(color(attr(edge,'color'))||'#333333');
+ }
+ function table(n,depth){
+  const rows=[],widths=children(one(n,'tblGrid'),'gridCol').map(c=>Number(attr(c,'w'))||0);
+  const defaults=one(children(n,'tblPr')[0],'tblBorders');
+  const active=new Map();
+  for(const row of children(n,'tr')){
+   let col=0;const cells=[];
+   for(const cell of children(row,'tc')){
+    const prop=word?children(cell,'tcPr')[0]:cell,span=one(prop,'cellSpan');
+    const x=Number(word?attr(one(prop,'gridSpan')):attr(span,'colSpan'))||1;
+    const merge=one(prop,'vMerge');
+    if(word&&merge&&attr(merge)!=='restart'&&active.has(col)){
+     active.get(col).rows++;col+=x;continue;
+    }
+    const dim=one(prop,'cellSz'),fill=fills.get(attr(cell,'borderFillIDRef')),v=attr(one(prop,'vAlign'))||attr(one(prop,'subList'),'vertAlign');
+    const style={backgroundColor:color(word?attr(one(prop,'shd'),'fill'):attr(one(fill,'winBrush'),'faceColor')),
+     verticalAlign:v?.toLowerCase()==='center'?'middle':v?.toLowerCase(),
+     height:px(word?attr(one(row,'trHeight')):attr(dim,'height'))};
+    for(const side of ['top','bottom','left','right']){
+     const edge=word?(one(one(prop,'tcBorders'),side)||one(defaults,side)||one(defaults,['left','right'].includes(side)?'insideV':'insideH')):one(fill,side+'Border');
+     style['border'+side[0].toUpperCase()+side.slice(1)]=borderStyle(edge);
+    }
+    if(!word)col=Number(attr(one(cell,'cellAddr'),'colAddr')??col);
+    if(x===1&&!widths[col]&&col>=0&&col<100)widths[col]=Number(word?attr(one(prop,'tcW'),'w'):attr(dim,'width'))||0;
+    const content=blocks(cell,depth+1);
+    if(!sheetText(content).trim()){
+     if(!content.length)content.push({tag:'p',children:[]});
+     const target=content.find(b=>b.tag==='p');
+     if(target)target.children=[{tag:'answer',style:target.children[0]?.style}];
+    }
+    const c={tag:'td',cols:x,rows:Number(attr(span,'rowSpan'))||1,style,children:content};
+    if(merge)active.set(col,c);else active.delete(col);
+    cells.push(c);col+=x;
+   }
+   rows.push({tag:'tr',children:cells});
+  }
+  return {tag:'table',widths,children:rows};
+ }
+ function blocks(root,depth=0){
+  if(depth>75)throw Error('복잡한 문서 구조입니다.');
+  const out=[];
+  for(const child of root.children){
+   const tag=child.localName;
+   if(tag==='tbl')out.push(table(child,depth));
+   else if(tag==='p'){
+    const item=para(child),tables=many(child,'tbl').filter(t=>{let par=t.parentNode;while(par&&par!==child){if(par.localName==='tbl')return false;par=par.parentNode}return true});
+    if(item.children.length||!tables.length)out.push(item);
+    for(const t of tables)out.push(table(t,depth));
+   }else if(['body','sdt','sdtContent','customXml','subList','ins'].includes(tag))out.push(...blocks(child,depth+1));
+  }
+  return out;
+ }
+ return parts.flatMap(bytes=>blocks(parseSheetXml(decode(bytes)).documentElement));
+}
+function applySheetStyle(el,s={}){
+ for(const [key,value] of Object.entries(s||{})){
+  if(typeof value!=='string')continue;
+  if((['color','backgroundColor'].includes(key)&&/^#[0-9a-f]{6}$/i.test(value))||
+   (key==='fontFamily'&&/^[\w가-힣 -]{1,60}$/.test(value))||
+   (['height','marginTop','marginBottom','fontSize'].includes(key)&&/^\d{1,3}(\.\d+)?px$/.test(value))||
+   (/^border(Left|Top|Right|Bottom)$/.test(key)&&/^(none|[1-9]px (solid|dashed|dotted|double) #[a-f\d]{6})$/i.test(value))||
+   ({textAlign:['left','center','right','justify'],verticalAlign:['top','middle','bottom'],fontWeight:['bold'],fontStyle:['italic'],textDecoration:['underline']})[key]?.includes?.(value))el.style[key]=value;
+ }
+}
+function renderSheet(root,form,{design,edit,answers=[]}={}){
+ root.replaceChildren();root.classList.add('formPage');
+ const fields=[];
+ let index=0;
+ function build(parent,n,siblings){
+  if(n.tag==='run'){
+   const span=courseEl('span',n.text,parent);applySheetStyle(span,n.style);return;
+  }
+  if(n.tag==='answer'){
+   const number=index++;
+   if(design){
+    const remove=courseEl('button','답변 '+index+' ×',parent);remove.type='button';remove.title='답변 칸 해제';
+    remove.onclick=()=>{siblings.splice(siblings.indexOf(n),1);design()};return;
+   }
+   const field=courseEl(edit?'textarea':'span',undefined,parent);
+   field.className='sheetAnswer';field.setAttribute('aria-label','답변 '+index);applySheetStyle(field,n.style);
+   if(edit){
+    field.rows=1;field.maxLength=20000;field.placeholder='답변 '+index;field.value=answers[number]||'';
+    bindAnswer(field,number);
+   }else field.textContent=answers[number]||'';
+   fields.push(field);return;
+  }
+  const el=courseEl(n.tag==='p'?'div':n.tag,undefined,parent);
+  applySheetStyle(el,n.style);
+  if(n.tag==='td'){
+   el.colSpan=Math.min(100,Math.max(1,Number(n.cols)||1));el.rowSpan=Math.min(300,Math.max(1,Number(n.rows)||1));
+  }
+  if(n.tag==='table'&&Array.isArray(n.widths)&&n.widths.length&&n.widths.every(w=>Number.isFinite(w)&&w>0)){
+   const group=courseEl('colgroup',undefined,el),total=n.widths.reduce((a,b)=>a+b,0);
+   for(const width of n.widths)courseEl('col',undefined,group).style.width=(100*width/total)+'%';
+  }
+  if(n.tag==='p')el.className='sheetLine';
+  for(const child of n.children)build(el,child,n.children);
+  if(n.tag==='p'&&design&&!n.children.some(c=>c.tag==='answer')){
+   const button=courseEl('button','＋',el);button.type='button';button.title='여기에 답변 칸 추가';button.setAttribute('aria-label',el.textContent.slice(0,30)+' 답변 칸 추가');
+   button.onclick=()=>{n.children.push({tag:'answer'});design()};
+  }
+ }
+ for(const block of form)build(root,block,form);
+ return fields;
+}
+const sheetRoot=document.createElement('div');
+body.closest('.paperInput').before(sheetRoot);sheetRoot.hidden=true;
+const sheetCache={};
+let sheetPaper='',sheetFields=[],fieldRanges=[],sheetIndex=-1;
+function resizeAnswer(field){
+ field.style.height='auto';field.style.height=(field.scrollHeight+4)+'px';
+}
+function bindAnswer(field,slot){
+ const id=seat.value;
+ function mirror(){
+  const r=fieldRanges[slot];if(id!==seat.value||!r)return;
+  sheetIndex=slot;
+  range=[r.at+field.selectionStart,r.at+field.selectionEnd];
+  body.setSelectionRange(...range);
+ }
+ field.onfocus=field.onselect=field.onkeyup=field.onmouseup=mirror;
+ field.oncompositionstart=()=>{composing=true};
+ field.oncompositionend=()=>{composing=false;write('한글 조합')};
+ field.oninput=e=>write(e.inputType==='insertFromPaste'?'붙여넣기':e.isComposing?'한글 조합':e.inputType?.startsWith('delete')?'삭제':'입력');
+ function write(kind){
+  if(id!==seat.value||teacher||!field.isConnected)return;
+  const r=fieldRanges[slot],old=draft.slice(r.at,r.at+r.size);
+  if(locked||pos!==null){field.value=r.empty?'':old;return}
+  const now=field.value||answerToken;
+  if(old===now&&r.empty===!field.value)return;
+  let start=0,tail=0;
+  if(!r.empty&&field.value){
+   while(start<Math.min(old.length,now.length)&&old[start]===now[start])start++;
+   while(tail<Math.min(old.length,now.length)-start&&old.at(-1-tail)===now.at(-1-tail))tail++;
+  }
+  const event={at:r.at+start,del:old.length-start-tail,add:now.slice(start,now.length-tail),slot,blank:!field.value,kind,time:Date.now()};
+  history.push(event);apply(event);body.value=draft;put('edits',history);
+  if(!composing&&get('correction').length)showCorrection();
+  draw();mirror();resizeAnswer(field);
+ }
+}
+function drawSheet(){
+ const form=history[0]?.sheet;
+ document.body.classList.toggle('lockedForm',!!form);
+ sheetRoot.hidden=!form;
+ if(!form){if(sheetPaper){sheetPaper='';sheetFields=[];sheetCache.events=sheetCache.seed=null;sheetRoot.replaceChildren()}return}
+ body.readOnly=true;
+ fieldRanges=sheetState(history,pos??history.length,sheetCache);
+ const key=seat.value+':'+teacher;
+ if(sheetPaper!==key){
+  sheetPaper=key;sheetIndex=-1;
+  sheetFields=renderSheet(sheetRoot,form,{edit:!teacher});
+  requestAnimationFrame(()=>sheetFields.forEach(f=>{if(f.tagName==='TEXTAREA')resizeAnswer(f)}));
+ }
+ let empty=0;
+ sheetFields.forEach((field,i)=>{
+  const r=fieldRanges[i],value=r.empty?'':draft.slice(r.at,r.at+r.size);
+  if(!value.trim())empty++;
+  if(teacher){
+   field.replaceChildren();
+   for(let start=0;start<value.length;){
+    let end=start+1;
+    const mark=provenance[r.at+start];
+    while(end<value.length&&provenance[r.at+end]===mark)end++;
+    const run=courseEl('span',value.slice(start,end),field);
+    if(mark===-1||mark===-2)run.className=mark===-1?'source-red':'source-purple';
+    start=end;
+   }
+   field.classList.toggle('recentAnswer',history[(pos??history.length)-1]?.slot===i);
+  }else if(field.value!==value&&!composing){field.value=value;resizeAnswer(field)}
+ });
+ $('nextAnswer').hidden=!sheetFields.length;
+ if(!teacher)$('templateProgress').textContent='답변 '+(sheetFields.length-empty)+' / '+sheetFields.length+'개';
+}
+function focusAnswer(first=false){
+ const i=first?0:(sheetIndex+1)%sheetFields.length;
+ const field=sheetFields[i];if(!field)return;
+ field.focus({preventScroll:true});field.scrollIntoView({block:'center'});
+}
+function showSheetSnapshot(parent,sheet,answers){
+ const details=courseEl('details',undefined,parent);details.open=true;
+ courseEl('summary','제출 양식 보기',details);
+ renderSheet(courseEl('div',undefined,details),sheet,{answers});
+}
+// Export the fixed structure without carrying embedded files or original document metadata.
+function sheetWordXml(form,answers,esc){
+ let index=0;
+ const hex=c=>/^#[\da-f]{6}$/i.test(c)?c.slice(1):'';
+ function paragraph(p){
+  const align={left:'left',right:'right',center:'center',justify:'both'}[p.style?.textAlign]||'left';
+  const runs=p.children.map(r=>{
+   const s={...p.style,...r.style},size=Math.round(parseFloat(s.fontSize)*1.5);
+   const face=/^[\w가-힣 -]{1,60}$/.test(s.fontFamily||'')?s.fontFamily:'';
+   const props=[face&&'<w:rFonts w:eastAsia="'+face+'" w:ascii="'+face+'"/>',s.fontWeight==='bold'&&'<w:b/>',s.fontStyle==='italic'&&'<w:i/>',hex(s.color)&&'<w:color w:val="'+hex(s.color)+'"/>',size>0&&size<500&&'<w:sz w:val="'+size+'"/>',s.textDecoration==='underline'&&'<w:u w:val="single"/>'].filter(Boolean).join('');
+   const value=r.tag==='answer'?(answers[index++]||''):r.text;
+   return '<w:r><w:rPr>'+props+'</w:rPr>'+value.split('\n').map(line=>'<w:t xml:space="preserve">'+esc(line)+'</w:t>').join('<w:br/>')+'</w:r>';
+  });
+  return '<w:p><w:pPr><w:jc w:val="'+align+'"/></w:pPr>'+runs.join('')+'</w:p>';
+ }
+ function table(t){
+  const carry=new Map(),rows=[];
+  let count=1;
+  for(const row of t.children){
+   let pos=0;const cells=[];
+   function emit(c,continued){
+    const cols=Math.max(1,Math.min(Number(c.cols)||1,100)),span=Math.max(1,Math.min(Number(c.rows)||1,300));
+    const s=c.style||{},fill=hex(s.backgroundColor),height=Math.round(parseFloat(s.height)*15);
+    if(!continued&&span>1)carry.set(pos,{c,left:span-1});
+    const props=(cols>1?'<w:gridSpan w:val="'+cols+'"/>':'')+(continued?'<w:vMerge/>':span>1?'<w:vMerge w:val="restart"/>':'')+(fill?'<w:shd w:fill="'+fill+'"/>':'');
+    const content=continued?'<w:p/>':blocks(c.children);
+    cells.push({height,xml:'<w:tc><w:tcPr>'+props+'</w:tcPr>'+content+(content.endsWith('</w:p>')?'':'<w:p/>')+'</w:tc>'});
+    pos+=cols;
+   }
+   function advance(){
+    while(carry.has(pos)){const item=carry.get(pos);if(--item.left===0)carry.delete(pos);emit(item.c,true)}
+   }
+   for(const c of row.children){advance();emit(c,false)}
+   advance();count=Math.max(count,pos);
+   const height=Math.max(0,...cells.map(c=>c.height||0));
+   rows.push('<w:tr>'+(height>0&&height<20000?'<w:trPr><w:trHeight w:val="'+height+'"/></w:trPr>':'')+cells.map(c=>c.xml).join('')+'</w:tr>');
+  }
+  const sizes=Array.from({length:count},(_,i)=>Number(t.widths?.[i])||1),total=sizes.reduce((a,b)=>a+b,0);
+  const grid=sizes.map(v=>'<w:gridCol w:w="'+Math.round(v*9000/total)+'"/>').join('');
+  const borders=['top','left','bottom','right','insideH','insideV'].map(k=>'<w:'+k+' w:val="single" w:sz="5" w:color="444444"/>').join('');
+  return '<w:tbl><w:tblPr><w:tblW w:w="5000" w:type="pct"/><w:tblBorders>'+borders+'</w:tblBorders></w:tblPr><w:tblGrid>'+grid+'</w:tblGrid>'+rows.join('')+'</w:tbl>';
+ }
+ function blocks(nodes){return nodes.map(n=>n.tag==='table'?table(n):paragraph(n)).join('')}
+ return blocks(form);
+}
+
 // Document text stays in the browser until the teacher confirms publication.
-async function readTemplateFile(file){
+async function readTemplateFile(file,output={}){
  if(file.size>5*1024*1024)throw Error('5MB 이하 문서를 선택하세요.');
  const bytes=new Uint8Array(await file.arrayBuffer()),decode=data=>new TextDecoder('utf-8',{fatal:true}).decode(data);
  let text;
@@ -916,11 +1306,13 @@ async function readTemplateFile(file){
  else if(/\.(docx|hwpx)$/i.test(file.name)){
   const word=/\.docx$/i.test(file.name);
   const parts=await templateParts(bytes,word);
-  text=parts.map(data=>templateParagraphs(decode(data),word)).join('\n\n');
+  output.blocks=documentSheet(parts,word);text=sheetText(output.blocks);
  }else throw Error('한글은 HWPX, 워드는 DOCX로 저장한 뒤 올려 주세요. UTF-8 TXT도 지원합니다.');
  text=text.replace(/\r\n?/g,'\n').trim();
  if(!text||text.includes('\0'))throw Error('문서에서 읽을 수 있는 본문을 찾지 못했습니다.');
  if(text.length>20000)throw Error('양식은 20,000자까지 가능합니다. 문서를 줄여 다시 올려 주세요.');
+ if(!output.blocks)output.blocks=textSheet(text);
+ if(JSON.stringify(output.blocks).length>180000)throw Error('양식이 복잡합니다. 표 또는 서식을 줄여 주세요.');
  return text;
 }
 async function templateParts(bytes,word){
@@ -935,14 +1327,15 @@ async function templateParts(bytes,word){
   if(u32(p)!==0x02014b50)invalid();
   const len=u16(p+28),name=new TextDecoder().decode(bytes.subarray(p+46,p+46+len));
   const match=word?name.match(/^word\/document\.xml$/i):name.match(/^Contents\/section(\d+)\.xml$/i);
-  if(match){
+  const style=word?/^word\/styles\.xml$/i.test(name):/^Contents\/header\.xml$/i.test(name);
+  if(match||style){
    const at=u32(p+42),method=u16(p+10),size=u32(p+24),packed=u32(p+20);
    if((u16(p+8)&1)||![0,8].includes(method)||u32(at)!==0x04034b50||entries.length>=100)invalid();
    remaining-=size;
    if(remaining<0)throw Error('문서 구조가 너무 큽니다. 본문만 TXT로 저장해 주세요.');
    const start=at+30+u16(at+26)+u16(at+28);
    if(start+packed>end)invalid();
-   entries.push({order:Number(match[1]||0),size,method,data:bytes.subarray(start,start+packed),crc:u32(p+16)});
+   entries.push({style,order:Number(match?.[1]||0),size,method,data:bytes.subarray(start,start+packed),crc:u32(p+16)});
   }
   p+=46+len+u16(p+30)+u16(p+32);
  }
@@ -964,50 +1357,9 @@ async function templateParts(bytes,word){
   let crc=-1;
   for(const byte of data){crc^=byte;for(let i=0;i<8;i++)crc=(crc>>>1)^((crc&1)?0xedb88320:0)}
   if(data.length!==entry.size||(~crc>>>0)!==entry.crc)invalid();
-  parts.push(data);
+  if(entry.style)parts.styles=data;else parts.push(data);
  }
  return parts;
-}
-function templateParagraphs(xml,word){
- if(/<!DOCTYPE|<!ENTITY/i.test(xml))throw Error('지원하지 않는 XML 문서입니다.');
- const doc=new DOMParser().parseFromString(xml,'application/xml');
- if(doc.querySelector('parsererror'))throw Error('문서의 본문을 해석하지 못했습니다.');
- const lines=[];
- function visit(node,depth){
-  if(depth>100)throw Error('문서 구조가 너무 복잡합니다.');
-  const tag=node.localName;
-  if(['del','moveFrom','header','footer','footNote','endNote','memo','script','drawing','pic','linesegarray'].includes(tag))return;
-  if(tag==='p'&&node.getElementsByTagNameNS('*','tbl').length){
-   for(const child of node.children)visit(child,depth+1);
-   return;
-  }
-  if(tag==='t'){lines.push(node.textContent);return}
-  if(tag==='p'){
-   let line='';
-   const walk=doc.createTreeWalker(node,NodeFilter.SHOW_ELEMENT|NodeFilter.SHOW_TEXT,{acceptNode(n){
-    if(['del','moveFrom','footNote','endNote','memo','drawing','pic','script'].includes(n.localName))return NodeFilter.FILTER_REJECT;
-    return NodeFilter.FILTER_ACCEPT;
-   }});
-   for(let n=walk.nextNode();n;n=walk.nextNode()){
-    if(n.nodeType===3&&n.parentNode.localName==='t')line+=n.nodeValue;
-    else if(n.localName==='tab')line+='\t';
-    else if(['br','cr','lineBreak'].includes(n.localName))line+='\n';
-   }
-   lines.push(line);return;
-  }
-  if(tag==='tr'){
-   const cells=[];
-   for(const cell of node.children)if(cell.localName==='tc'){
-    const start=lines.length;visit(cell,depth+1);
-    cells.push(lines.splice(start).join(' ').trim()||'[[답변]]');
-   }
-   if(cells.length)lines.push(cells.join('  |  '));
-   return;
-  }
-  for(const child of node.children)visit(child,depth+1);
- }
- visit(word?doc.getElementsByTagNameNS('*','body')[0]||doc.documentElement:doc.documentElement,0);
- return lines.join('\n');
 }
 function templateUpload(form,title,prompt,submit){
  const group=courseEl('fieldset',undefined,form);
@@ -1016,34 +1368,53 @@ function templateUpload(form,title,prompt,submit){
  courseEl('legend','과제 양식 · 선택 사항',group);
  const file=courseEl('input',undefined,courseEl('label','문서 불러오기 ',group));
  file.type='file';file.accept='.docx,.hwpx,.txt';
- courseEl('small','DOCX · HWPX · UTF-8 TXT, 최대 5MB. 문단과 표 안의 글자를 가져옵니다. 그림과 서식은 제외되며 빈 표 칸은 [[답변]]으로 바뀝니다.',group);
+ courseEl('small','DOCX · HWPX · UTF-8 TXT, 최대 5MB. 표와 문단을 불러옵니다. 빈 칸과 [[답변]]은 답변 칸이 됩니다. 그림·복잡한 배치·일부 글꼴은 달라질 수 있으니 배포 전 확인하세요.',group);
  const status=courseEl('p','',group);status.setAttribute('role','status');
  const preview=courseEl('textarea',undefined,courseEl('label','배포할 양식 미리보기 · 수정 가능',group));
  preview.maxLength=20000;preview.rows=6;preview.placeholder='1. 글의 핵심 주장을 쓰세요.\n[[답변]]';
  const insert=courseEl('button','답변 칸 넣기',group),clear=courseEl('button','양식 비우기',group);
  insert.type=clear.type='button';
- const refresh=()=>{status.textContent=preview.value.length+' / 20,000자 · 답변 칸 '+(preview.value.match(/\[\[답변\]\]/g)||[]).length+'개'};
+ const design=courseEl('div',undefined,group);
+ let fromFile=false;
+ function refresh(){
+  if(!fromFile)preview.sheet=textSheet(preview.value);
+  const plain=sheetText(preview.sheet);
+  if(fromFile)preview.value=plain;
+  const count=plain.split(answerToken).length-1;
+  status.textContent=plain.length+' / 20,000자 · 답변 칸 '+count+'개';
+  design.hidden=!plain&&!fromFile;
+  preview.parentElement.hidden=insert.hidden=fromFile;
+  preview.dataset.uploaded=String(fromFile);
+  if(fromFile&&!count)status.textContent+=' · ＋를 눌러 답변 칸을 지정하세요.';
+  renderSheet(design,preview.sheet,{design:()=>{
+   if(!fromFile)preview.value=sheetText(preview.sheet);
+   refresh();
+  }});
+ }
+ refresh();
  preview.oninput=refresh;
  insert.onclick=()=>{if(preview.value.length-preview.selectionEnd+preview.selectionStart+6>20000){status.textContent='양식은 20,000자까지 가능합니다.';return}preview.setRangeText('[[답변]]',preview.selectionStart,preview.selectionEnd,'end');preview.focus();refresh()};
- clear.onclick=()=>{file.value=preview.value='';refresh()};
+ clear.onclick=()=>{fromFile=false;file.value=preview.value='';refresh()};
  file.onchange=async()=>{
   const f=file.files[0];if(!f)return;
   if(preview.value.trim()&&!confirm('현재 양식을 선택한 문서 내용으로 바꿀까요?')){file.value='';return}
   submit.disabled=file.disabled=preview.disabled=insert.disabled=clear.disabled=true;status.textContent='본문을 읽고 있습니다.';
   try{
-   preview.value=await readTemplateFile(f);
+   const output={};
+   preview.value=await readTemplateFile(f,output);
+   preview.sheet=output.blocks;fromFile=true;
    if(!title.value)title.value=f.name.replace(/\.[^.]+$/,'').slice(0,120);
    if(!prompt.value)prompt.value='양식의 문항을 읽고 답변을 작성하세요.';
    refresh();
   }catch(e){file.value='';status.textContent=e instanceof TypeError||e instanceof RangeError?'파일을 읽지 못했습니다. UTF-8 TXT나 암호 없는 DOCX·HWPX를 확인해 주세요.':e.message}
   finally{submit.disabled=file.disabled=preview.disabled=insert.disabled=clear.disabled=false}
  };
- courseEl('small','학생별로 편집 가능한 원고가 만들어집니다. [[답변]]을 넣으면 해당 위치로 바로 이동할 수 있습니다. 정답과 개인정보가 없는지 확인하세요.',group);
+ courseEl('small','＋로 답변 칸을 추가하고 ×로 해제하세요. 학생은 답변 칸만 수정할 수 있습니다. 양식이 맞는지 확인한 뒤 배포하세요.',group);
  return preview;
 }
 const templatePanel=document.createElement('section');
 templatePanel.className='templatePanel';templatePanel.hidden=true;
-templatePanel.innerHTML='<strong>과제 양식</strong><small id="templateProgress"></small><div id="templateStudent"><button type="button" id="nextAnswer">다음 답변 칸</button> <small>청록색은 제공된 양식입니다. 입력 과정은 교수자가 볼 수 있습니다.</small></div><div id="templateTeacher"><button type="button" id="templatePlay">입력 과정 재생</button> <button type="button" id="templateLive">최신 원고</button> <button type="button" id="templateCompare">원본과 비교</button><input aria-label="양식 이후 편집 단계" type="range" id="templateStep" min="1"></div>';
+templatePanel.innerHTML='<strong>과제 양식</strong><small id="templateProgress"></small><div id="templateStudent"><button type="button" id="nextAnswer">다음 답변 칸</button> <small>입력 과정은 교수자가 볼 수 있습니다.</small></div><div id="templateTeacher"><button type="button" id="templatePlay">입력 과정 재생</button> <button type="button" id="templateLive">최신 원고</button> <button type="button" id="templateCompare">원본과 비교</button><input aria-label="양식 이후 편집 단계" type="range" id="templateStep" min="1"></div>';
 body.closest('article').querySelector('h1+p').after(templatePanel);
 $('templateStep').oninput=()=>{stopReplay();pos=Number($('templateStep').value);load()};
 $('templateLive').onclick=()=>$('live').click();
@@ -1065,17 +1436,18 @@ $('templateCompare').onclick=()=>{
  dialog.showModal();
 };
 function selectAnswer(from){
+ if(history[0]?.sheet)return focusAnswer(true);
  const marker='[[답변]]',at=body.value.indexOf(marker,from);
  if(at<0&&from)return selectAnswer(0);
  if(at<0)return;
  body.focus({preventScroll:true});body.setSelectionRange(at,at+marker.length);
  body.scrollIntoView({block:'center'});
 }
-$('nextAnswer').onclick=()=>selectAnswer(body.selectionEnd);
+$('nextAnswer').onclick=()=>history[0]?.sheet?focusAnswer():selectAnswer(body.selectionEnd);
 function drawTemplate(){
  const active=history[0]?.kind==='과제 양식';
  templatePanel.hidden=!active;
- if(!active)return;
+ if(!active){drawSheet();return}
  syncTemplatePlay();
  $('templateTeacher').hidden=!teacher;$('templateStudent').hidden=teacher;
  const step=pos??history.length,event=history[step-1],count=Math.max(0,step-1);
@@ -1084,6 +1456,7 @@ function drawTemplate(){
  $('nextAnswer').hidden=!draft.includes('[[답변]]');
  const added=draft.length-provenance.reduce((n,m)=>n+(m===-3),0);
  $('templateProgress').textContent='양식 제외 '+added+'자 · '+(teacher?'편집 '+count+' / '+(history.length-1)+'단계'+(count?' · '+new Date(event.time).toLocaleString('ko-KR')+' · '+event.kind:''):'남은 답변 칸 '+(draft.match(/\[\[답변\]\]/g)||[]).length+'개');
+ drawSheet();
 }
 
 let courseGeneration=0;
@@ -1123,7 +1496,9 @@ function courseCreateForm(root){
  const submit=courseEl('button','과제 배포',form);submit.type='submit';
  const template=templateUpload(form,title,prompt,submit);
  form.onsubmit=async e=>{e.preventDefault();submit.disabled=true;try{
-  await api('course',{action:'create',title:title.value,template:template.value.trim(),prompt:prompt.value,minChars:Number(min.value),maxChars:Number(max.value),due:due.value?new Date(due.value+':00+09:00').getTime():null});
+  const plain=template.value.trim();
+  if((plain||template.dataset.uploaded==='true')&&!validSheet(template.sheet,plain))throw Error('양식에 답변 칸을 1~150개 지정하고 20,000자 이내인지 확인하세요.');
+  await api('course',{action:'create',title:title.value,template:plain,sheet:plain?template.sheet:null,prompt:prompt.value,minChars:Number(min.value),maxChars:Number(max.value),due:due.value?new Date(due.value+':00+09:00').getTime():null});
   await showCourse();$('courseStatus').textContent='과제를 배포했습니다.';
  }catch(error){$('courseStatus').textContent=error.message}finally{submit.disabled=false}};
 }
@@ -1133,7 +1508,8 @@ function renderCourseAssignment(a,data,root){
  if(a.template){
   const preview=courseEl('details',undefined,card);
   courseEl('summary','과제 양식 미리보기',preview);
-  courseEl('pre',a.template,preview).className='templatePreview';
+  if(a.sheetData)renderSheet(courseEl('div',undefined,preview),JSON.parse(a.sheetData));
+  else courseEl('pre',a.template,preview).className='templatePreview';
   courseEl('p','개인 원고에 양식이 제공됩니다. 교수자는 저장된 입력·수정 과정을 확인할 수 있습니다.',card);
  }
  const rubric=data.rubrics?.find(r=>r.assignment===a.id)||{criteria:defaultCourseRubric,rev:0,locked:false};
@@ -1245,9 +1621,11 @@ async function showSubmissionVersions(a,name,versions){
  async function render(){const seq=++generation;summary.textContent='불러오는 중';try{
   const results=await Promise.all(selectors.map(s=>api('course',{action:'snapshot',id:s.value})));
   if(seq!==generation)return;
-  const [a,b]=results.map(r=>r.snapshot);
-  const difference=renderRevisionRuns(a.text,b.text,bodies[0],bodies[1]);
+  const [left,right]=results.map(r=>r.snapshot);
+  const difference=renderRevisionRuns(left.text,right.text,bodies[0],bodies[1]);
   for(let i=0;i<2;i++){
+   const previous=bodies[i].parentElement.querySelector('details');if(previous)previous.remove();
+   if(a.sheetData&&results[i].snapshot.answers)showSheetSnapshot(bodies[i].parentElement,JSON.parse(a.sheetData),results[i].snapshot.answers);
    const snapshot=results[i].snapshot,ids=[...new Set([...snapshot.text.matchAll(/〔(\d+)〕/g)].map(m=>m[1]))];notes[i].textContent=[...manuscriptHeading(snapshot.layout),'',...ids.map(id=>'〔'+id+'〕 '+(snapshot.notes[id]||'출처 미등록'))].join('\n');
   }
   summary.textContent=difference+' 저장된 제출본은 읽기 전용입니다.';
@@ -1269,6 +1647,15 @@ function demoCourse(x,d,admin){
   template:'1. 내가 주장하고 싶은 것은 무엇인가요?\n[[답변]]\n\n2. 주장을 뒷받침하는 사례를 들어 보세요.\n[[답변]]\n\n3. 예상되는 반론에 어떻게 답할 수 있을까요?\n[[답변]]',
   min_chars:0,max_chars:0,due:null,created:1
  });
+ const demoSheet=d.assignments.find(a=>a.id==='demo-template');
+ if(!demoSheet.sheetData&&!d.courseLinks?.some(l=>l.assignment===demoSheet.id)){
+  const questions=demoSheet.template.split('\n').filter(t=>t&&t!==answerToken);
+  const grid=[{tag:'table',widths:[36,64],children:questions.map(text=>({tag:'tr',children:[
+   {tag:'td',style:{backgroundColor:'#e1f2ea',fontWeight:'bold'},children:textSheet(text)},
+   {tag:'td',style:{height:'92px'},children:textSheet(answerToken)}
+  ]}))}];
+  demoSheet.template=sheetText(grid);demoSheet.sheetData=JSON.stringify(grid);
+ }
  d.courseLinks??=[];d.submissions??=[];const action=x.action||'list',uid='d0';
  const save=()=>sessionStorage.setItem('munjang-example-v3',JSON.stringify(d));
  d.peerRounds??=[];d.peerReviews??=[];
@@ -1288,7 +1675,7 @@ function demoCourse(x,d,admin){
   const rubrics=d.assignments.map(a=>{const r=d.rubrics.find(r=>r.assignment===a.id),p=d.peerRounds.find(p=>p.assignment===a.id);return {assignment:a.id,criteria:p?(p.plan.rubric||defaultCourseRubric):(r?.criteria||defaultCourseRubric),rev:r?.rev||0,locked:!!p};});
   return {peer,rubrics,assignments:d.assignments,members:d.members.filter(m=>m.id===m.owner&&(admin||m.id===uid)).map(m=>({id:m.id,name:m.name.split(' · ')[0]})),links:d.courseLinks.filter(l=>admin||l.owner===uid),submissions:d.submissions.filter(s=>admin||s.owner===uid).map(({snapshot,...v})=>v)};
  }
- if(action==='create'&&admin){if(x.template?.length>20000)throw Error('양식은 20,000자까지 가능합니다.');d.assignments.unshift({id:crypto.randomUUID(),template:x.template||'',title:x.title,prompt:x.prompt,min_chars:x.minChars,max_chars:x.maxChars,due:x.due,created:Date.now()});save();return {ok:true};}
+ if(action==='create'&&admin){if(x.template?.length>20000)throw Error('양식은 20,000자까지 가능합니다.');d.assignments.unshift({id:crypto.randomUUID(),sheetData:x.sheet?JSON.stringify(x.sheet):null,template:x.template||'',title:x.title,prompt:x.prompt,min_chars:x.minChars,max_chars:x.maxChars,due:x.due,created:Date.now()});save();return {ok:true};}
  if(action==='snapshot'){const row=d.submissions.find(v=>v.id===x.id&&(admin||v.owner===uid));if(!row)throw Error('제출본을 찾을 수 없습니다.');return row;}
  if(action==='review'&&admin){const row=d.submissions.find(v=>v.id===x.id);if(row)row.reviewed=Date.now();save();return {ok:true};}
  if(admin)throw Error('학생 체험에서 제출하세요.');
@@ -1298,7 +1685,7 @@ function demoCourse(x,d,admin){
   if(d.members.find(m=>m.id===(link?.paper||x.targetPaper))?.trashed)throw Error('휴지통에 있는 원고입니다. 복원한 뒤 작성하세요.');
   if(!link&&a.template&&x.targetPaper)throw Error('양식 과제는 새 원고로 시작하세요.');
   if(!link){const paper=x.targetPaper||crypto.randomUUID();
-   if(a.template)d.docs.push({id:paper,kind:'edits',rev:1,data:[{at:0,del:0,add:a.template,kind:'과제 양식',time:Date.now()}]});
+   if(a.template)d.docs.push({id:paper,kind:'edits',rev:1,data:[{at:0,del:0,add:a.template,kind:'과제 양식',time:Date.now(),sheet:a.sheetData?JSON.parse(a.sheetData):undefined}]});
    if(!x.targetPaper)d.members.push({id:paper,owner:uid,name:'예시 생도 가 · '+a.title});link={assignment:a.id,owner:uid,paper};d.courseLinks.push(link);save();}return {paper:link.paper};
  }
  if(action==='submit'&&link){
@@ -1309,7 +1696,7 @@ function demoCourse(x,d,admin){
   if(a.template&&text.replace(/\s|\[\[답변\]\]/g,'')===a.template.replace(/\s|\[\[답변\]\]/g,''))throw Error('양식에 답변을 입력한 뒤 제출하세요.');
   if(x.kind==='revision'&&!d.submissions.some(v=>v.assignment===a.id&&v.owner===uid&&v.kind==='draft'))throw Error('초고를 먼저 제출하세요.');
   for(const e of events)if(e.note)notes[e.note.id]=e.note.text;
-  const now=Date.now();d.submissions.push({id:x.requestId,assignment:a.id,owner:uid,paper:link.paper,kind:x.kind,created:now,late:a.due&&now>a.due?1:0,reviewed:0,snapshot:{text,notes,revision:doc.rev,step:events.length,layout:structuredClone(d.docs.find(v=>v.id===link.paper&&v.kind==='layout')?.data||[])}});save();return {id:x.requestId};
+  const now=Date.now();d.submissions.push({id:x.requestId,assignment:a.id,owner:uid,paper:link.paper,kind:x.kind,created:now,late:a.due&&now>a.due?1:0,reviewed:0,snapshot:{text,notes,answers:a.sheetData?sheetAnswers(events,text):undefined,revision:doc.rev,step:events.length,layout:structuredClone(d.docs.find(v=>v.id===link.paper&&v.kind==='layout')?.data||[])}});save();return {id:x.requestId};
  }
  throw Error('요청을 확인하세요.');
 }
@@ -1594,7 +1981,12 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')for(const menu of do
   group.setAttribute('role','tabpanel');group.setAttribute('aria-labelledby',button.id);
   button.onkeydown=e=>{
    const next={ArrowRight:(i+1)%menus.length,ArrowLeft:(i+menus.length-1)%menus.length,Home:0,End:menus.length-1}[e.key];
-   if(next!==undefined){e.preventDefault();activate(next,true)}
+   if(next!==undefined){
+    e.preventDefault();let target=next;
+    const direction=e.key==='ArrowLeft'?-1:1;
+    for(let skip=0;skip<menus.length&&getComputedStyle(menus[target]).display==='none';skip++)target=(target+direction+menus.length)%menus.length;
+    activate(target,true);
+   }
   };
   menus.push(button);groups.push(group);editorToolbar.append(group);
  }
@@ -1785,7 +2177,9 @@ document.addEventListener('keydown',e=>{if(e.key==='Escape')for(const menu of do
  const syncRibbon=syncManuscriptDetails;
  syncManuscriptDetails=()=>{
   syncRibbon();traceButton.textContent=teacher?'첨삭 구절 변화':'첨삭 반영 기록';migrateProof();proofLabel();setProof.hidden=teacher;rosterProof.hidden=!teacher;inspectProof.textContent=teacher?'학생 퇴고 기록':'퇴고 점검';
-  if(roleMode!==teacher){roleMode=teacher;activate(teacher?2:3)}
+  const fixed=!!get('edits')[0]?.sheet;
+  const modeKey=teacher+':'+fixed;
+  if(roleMode!==modeKey){roleMode=modeKey;activate(teacher||fixed?2:3)}
   newDoc.hidden=studentFormat.hidden=teacher;teacherFormat.hidden=feedbackEntry.hidden=jumpToFeedback.hidden=!teacher;
   const layout=get('layout');
   teacherFormat.textContent='학생 원고 서식 · '+(layout[1]||18)+' px · '+({left:'왼쪽',right:'오른쪽',center:'가운데'}[layout[0]]||'왼쪽')+' 정렬 (읽기 전용)';
@@ -2317,11 +2711,11 @@ function zipText(entries){
  let c=header(46);c.u32(0,0x02014b50);c.u16(4,20);c.u16(6,20);c.u32(16,crc);c.u32(20,file.length);c.u32(24,file.length);c.u16(28,path.length);c.u32(42,pos);central.push(c.a,path);pos+=30+path.length+file.length}
  let end=header(22),count=Object.keys(entries).length;end.u32(0,0x06054b50);end.u16(8,count);end.u16(10,count);end.u32(12,central.reduce((n,b)=>n+b.length,0));end.u32(16,pos);return new Blob([...blocks,...central,end.a],{type:'application/vnd.openxmlformats-officedocument.wordprocessingml.document'})}
 function wordFile(lines){const esc=t=>t.replace(/[\x00-\x08\x0b\x0c\x0e-\x1f]/g,'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');const half=Math.round(Number($('fontSize').value)*1.5);
-return zipText({'[Content_Types].xml':'<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/></Types>','_rels/.rels':'<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>','word/document.xml':'<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body>'+lines.map(v=>'<w:p><w:pPr><w:jc w:val="'+$('align').value+'"/></w:pPr><w:r><w:rPr><w:sz w:val="'+half+'"/></w:rPr><w:t xml:space="preserve">'+esc(v)+'</w:t></w:r></w:p>').join('')+'<w:sectPr/></w:body></w:document>'})}
+return zipText({'[Content_Types].xml':'<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/></Types>','_rels/.rels':'<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>','word/document.xml':'<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body>'+(history[0]?.sheet?sheetWordXml(history[0].sheet,sheetAnswers(history.slice(0,pos??history.length),draft),esc):lines.map(v=>'<w:p><w:pPr><w:jc w:val="'+$('align').value+'"/></w:pPr><w:r><w:rPr><w:sz w:val="'+half+'"/></w:rPr><w:t xml:space="preserve">'+esc(v)+'</w:t></w:r></w:p>').join(''))+'<w:sectPr/></w:body></w:document>'})}
 let hwpReady;
 async function hwpFile(lines){if(!hwpReady){hwpReady=(async()=>{const ctx=document.createElement('canvas').getContext('2d');globalThis.measureTextWidth=(font,text)=>{ctx.font=font;return ctx.measureText(text).width};let base='https://cdn.jsdelivr.net/npm/@rhwp/core@0.9.1/';let lib=await import(base+'rhwp.js');await lib.default({module_or_path:base+'rhwp_bg.wasm'});return lib.HwpDocument})().catch(e=>{hwpReady=null;throw e})}const Doc=await hwpReady,doc=Doc.createEmpty();try{doc.createBlankDocument();lines.forEach((line,i)=>{if(i)doc.splitParagraph(0,i-1,doc.getParagraphLength(0,i-1));if(line)doc.insertText(0,i,0,line)});const bytes=doc.exportHwp();if(bytes[0]!==208||bytes[1]!==207)throw Error('잘못된 한글 파일');const check=new Doc(bytes);try{if(check.getParagraphCount(0)<lines.length)throw Error('문단 저장을 확인할 수 없습니다.')}finally{check.free()}return new Blob([bytes],{type:'application/x-hwp'})}finally{doc.free()}}
 $('downloadPaper').onclick=async()=>{const format=$('fileFormat').value,title=manuscriptDetails(get('layout')).title||seat.selectedOptions[0]?.text||'원고',raw=body.value,notesText=$('notes').textContent;const lines=[...manuscriptHeading(get('layout'),title),'',...raw.split('\n'),...(notesText?['','각주',...notesText.split('\n')]:[])],name=title.replace(/[\\/:*?"<>|]/g,'_');let btn=$('downloadPaper');btn.disabled=true;
-try{if(format==='pdf'){const sheet=$('printPaper');sheet.textContent=lines.join('\n');sheet.style.fontSize=body.style.fontSize;sheet.style.textAlign=body.style.textAlign;const old=document.title;document.title=name;try{window.print()}finally{document.title=old}return}
+try{if(format==='pdf'){const sheet=$('printPaper');sheet.classList.remove('formPage');sheet.textContent=lines.join('\n');if(history[0]?.sheet)renderSheet(sheet,history[0].sheet,{answers:sheetAnswers(history.slice(0,pos??history.length),draft)});sheet.style.fontSize=body.style.fontSize;sheet.style.textAlign=body.style.textAlign;const old=document.title;document.title=name;try{window.print()}finally{document.title=old}return}
 const blob=format==='txt'?new Blob(['\ufeff'+lines.join('\r\n')],{type:'text/plain;charset=utf-8'}):format==='docx'?wordFile(lines):await hwpFile(lines);
 const href=URL.createObjectURL(blob),link=document.createElement('a');link.href=href;link.download=name+'.'+format;link.click();setTimeout(()=>URL.revokeObjectURL(href),30000);$('exportMsg').textContent=format.toUpperCase()+' 파일을 생성했습니다.'}catch(e){$('exportMsg').textContent='파일 저장 실패: '+e.message}finally{btn.disabled=false}};
 if(demoMode){let asTeacher=new URLSearchParams(location.search).get('demo')==='teacher';$('demoSwitch').hidden=false;$('demoSwitch').textContent=asTeacher?'학생 체험':'교수자 체험';$('demoSwitch').onclick=async()=>{await tick();if(!queue.size)location.assign('/editor?demo='+(asTeacher?'student':'teacher'))};$('role').onclick=async()=>{await tick();if(!queue.size)location.assign('/')}}tick();

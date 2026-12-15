@@ -1,3 +1,4 @@
+const {validSheetWrite}=require('./sheet.cjs');
 const {selectStateDocs,validProofDocument}=require('./state-documents.cjs');
 const http=require('node:http'), fs=require('node:fs'),path=require('node:path'),crypto=require('node:crypto'),os=require('node:os');
 const {DatabaseSync}=require('node:sqlite');
@@ -64,6 +65,10 @@ if(url==='/api/answer'&&!session.admin){if(!db.prepare('SELECT id FROM quizzes W
 if(url!=='/api/write')fail(404,'없는 요청입니다.');const m=db.prepare('SELECT room,owner FROM manuscripts WHERE id=?').get(x.id);
 if(!m||m.room!==session.room||(session.admin?!['comments','correction'].includes(x.kind):m.owner!==session.id||!['edits','layout','proof','responses'].includes(x.kind)))fail(403,'저장 권한이 없습니다.');
 if(db.prepare('SELECT 1 FROM manuscript_trash WHERE paper=?').get(x.id))fail(410,'휴지통에 있는 원고입니다. 복원한 뒤 작성하세요.');
-const dataText=typeof x.dataJson==='string'?x.dataJson:JSON.stringify(x.data);if(['proof','responses'].includes(x.kind)&&!validProofDocument(dataText,x.kind))fail(400,'퇴고 기록을 확인하세요.');if(typeof x.dataJson==='string'){const v=db.prepare("SELECT json_valid(?) AS valid,CASE WHEN json_valid(?) THEN json_type(?) ELSE NULL END AS type").get(dataText,dataText,dataText);if(!v.valid||v.type!=='array')fail(400,'잘못된 원고입니다.');}else if(!Array.isArray(x.data))fail(400,'잘못된 원고입니다.');const previous=db.prepare('SELECT rev,data=? AS same FROM docs WHERE id=? AND kind=?').get(dataText,x.id,x.kind);let rev=previous?.rev||0;if(previous?.same&&(x.rev===rev||x.rev+1===rev))return send(200,{rev});if(rev!==x.rev)fail(409,'다른 창에서 먼저 수정했습니다. 이 창의 글을 복사한 뒤 다시 입장하세요.');db.prepare('INSERT OR REPLACE INTO docs VALUES(?,?,?,?)').run(x.id,x.kind,dataText,++rev);send(200,{rev})
+if(x.kind==='layout'){
+ const query='SELECT 1 FROM assignment_papers p JOIN assignment_forms f ON f.assignment=p.assignment WHERE p.paper=?';
+ if(db.prepare(query).get(x.id))fail(400,'교수자가 지정한 양식은 변경할 수 없습니다.');
+}
+const dataText=typeof x.dataJson==='string'?x.dataJson:JSON.stringify(x.data);if(['proof','responses'].includes(x.kind)&&!validProofDocument(dataText,x.kind))fail(400,'퇴고 기록을 확인하세요.');if(typeof x.dataJson==='string'){const v=db.prepare("SELECT json_valid(?) AS valid,CASE WHEN json_valid(?) THEN json_type(?) ELSE NULL END AS type").get(dataText,dataText,dataText);if(!v.valid||v.type!=='array')fail(400,'잘못된 원고입니다.');}else if(!Array.isArray(x.data))fail(400,'잘못된 원고입니다.');const previous=db.prepare('SELECT rev,data=? AS same,CASE WHEN kind=\'edits\' AND json_type(data,\'$[0].sheet\')=\'array\' THEN data END AS lockedSheet FROM docs WHERE id=? AND kind=?').get(dataText,x.id,x.kind);if(x.kind==='edits'&&(previous?.lockedSheet||dataText.includes('"sheet"'))&&!validSheetWrite(previous?.lockedSheet,dataText))fail(400,'양식은 변경할 수 없습니다. 답변 칸에 입력하세요.');let rev=previous?.rev||0;if(previous?.same&&(x.rev===rev||x.rev+1===rev))return send(200,{rev});if(rev!==x.rev)fail(409,'다른 창에서 먼저 수정했습니다. 이 창의 글을 복사한 뒤 다시 입장하세요.');db.prepare('INSERT OR REPLACE INTO docs VALUES(?,?,?,?)').run(x.id,x.kind,dataText,++rev);send(200,{rev})
 }catch(e){send(e.status||400,{error:e.status?e.message:'요청을 처리할 수 없습니다.'})}});
 server.listen(Number(process.env.PORT||3817),process.env.HOST||'127.0.0.1',()=>console.log('문장실 http://'+server.address().address+':'+server.address().port));
