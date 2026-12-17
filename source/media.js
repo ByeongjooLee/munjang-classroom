@@ -3,7 +3,7 @@ const figurePattern=/【(?:그림|표) \d+】/g;
 function figureData(key,layout){
  const m=layout?.[2]?.media?.[key];
  if(!m||typeof m.caption!=='string')return;
- if(key.startsWith('【그림'))return typeof m.src==='string'&&/^data:image\/jpeg;base64,[A-Za-z0-9+/]+=*$/.test(m.src)&&[40,70,100].includes(m.width)&&Number.isFinite(m.ratio)&&m.ratio>0&&m.ratio<=100?m:null;
+ if(key.startsWith('【그림'))return typeof m.src==='string'&&/^data:image\/jpeg;base64,[A-Za-z0-9+/]+=*$/.test(m.src)&&m.width===mediaWidth(m)&&Number.isFinite(m.ratio)&&m.ratio>0&&m.ratio<=100?m:null;
  return Array.isArray(m.rows)&&m.rows.length&&m.rows.length<=20&&m.rows.every(r=>Array.isArray(r)&&r.length&&r.length<=8&&r.every(c=>typeof c==='string'))?m:null;
 }
 function showMediaCopy(parent,snapshot){
@@ -22,7 +22,7 @@ function renderFigures(root,text,layout){
   if(m.src){
    const image=courseEl('img',undefined,fig);image.src=m.src;image.alt=m.caption||key;image.style.width=m.width+'%';
   }else{
-   const table=courseEl('table',undefined,fig);
+   const table=courseEl('table',undefined,fig);table.style.width=mediaWidth(m)+'%';
    m.rows.forEach((row,i)=>{const tr=table.insertRow();row.forEach(c=>courseEl(i?'td':'th',c,tr))});
   }
   courseEl('figcaption',key+' '+m.caption,fig);
@@ -98,6 +98,135 @@ function syncRegion(r,start,end,cited){
  }
  r.ink.append('\u200b');
 }
+function mediaWidth(m){return Number.isInteger(m?.width)&&m.width>=20&&m.width<=100?m.width:100}
+function selectWidth(select,n){
+ select.replaceChildren();
+ for(const v of [...new Set([20,40,55,70,85,100,n])].sort((a,b)=>a-b))select.add(new Option(v+'%',v));
+ select.value=n;
+}
+// The painted text shares line breaks with the textarea. Use its visible glyphs to locate the drop caret.
+function figureTarget(x,y){
+ const bounds=inlinePaper.getBoundingClientRect();
+ if(x<bounds.left-16||x>bounds.right+16||y<bounds.top-12||y>bounds.bottom+12)return;
+ let best,dist=Infinity;
+ for(const r of regions){
+  const box=r.ink.getBoundingClientRect(),d=Math.max(box.top-y,y-box.bottom,0);
+  if(d<dist){best=r;dist=d}
+ }
+ if(!best)return;
+ const {ink,start,end,field}=best,box=ink.getBoundingClientRect();
+ if(y<box.top||y>box.bottom||!field.value.length){
+  const first=y<box.top||!field.value.length;
+  return {at:first?start:end,left:box.left,top:first?box.top:box.bottom-3,wide:box.width};
+ }
+ const px=Math.max(box.left+1,Math.min(box.right-1,x));
+ const caret=document.caretPositionFromPoint?.(px,y);
+ const point=caret?{startContainer:caret.offsetNode,startOffset:caret.offset}:document.caretRangeFromPoint?.(px,y);
+ if(!point||!ink.contains(point.startContainer))return;
+ const range=document.createRange();range.selectNodeContents(ink);range.setEnd(point.startContainer,point.startOffset);
+ let offset=Math.min(field.value.length,range.toString().length);
+ if(offset&&/[\uDC00-\uDFFF]/.test(field.value[offset]))offset--;
+ range.collapse(false);
+ const rect=range.getBoundingClientRect();
+ return {at:start+offset,left:rect.height?rect.left:px,top:rect.height?rect.top:y-10,height:rect.height||20};
+}
+function moveFigure(b,to){
+ const {key,at}=b;
+ if(!canInsertFigure()||!b.fig.isConnected||draft.slice(at,at+key.length)!==key||!Number.isInteger(to)||to<0||to>draft.length||(to>=at&&to<=at+key.length))return;
+ const dest=to>at?to-key.length:to;
+ // Separate splice records preserve text provenance and existing feedback anchors between the two positions.
+ before=[at,at+key.length];body.setRangeText('',...before,'end');record('자료 이동 시작');
+ before=[dest,dest];body.setRangeText(key,dest,dest,'end');record('자료 이동 완료');
+ body.focus({preventScroll:true});
+ blocks.find(other=>other.at===dest)?.fig.scrollIntoView({block:'nearest'});
+}
+function figureHandles(b,controls,save){
+ const {fig}=b,image=fig.querySelector('img'),content=image||fig.querySelector('.cellScroll');
+ const frame=document.createElement('div');frame.className='mediaFrame';content.before(frame);frame.append(content);
+ const move=courseEl('button','⠿ 끌어 이동',controls);move.className='mediaMove';controls.children[1].before(move);
+ move.title='문장 사이로 끌어 놓기 · 방향키로 앞뒤 이동';
+ const select=courseEl('select',undefined,controls);select.setAttribute('aria-label',image?'이미지 너비':'표 너비');move.after(select);
+ const resize=courseEl('button','↔',frame);resize.className='mediaResize';resize.title='좌우로 끌어 너비 조절';
+ resize.setAttribute('aria-label',(image?'이미지':'표')+' 너비 조절');
+ function show(n){
+  content.style.width=n+'%';resize.style.left='min(calc('+(50+n/2)+'% + 10px), 100%)';
+  resize.setAttribute('aria-label',(image?'이미지':'표')+' 너비 '+n+'%, 좌우 방향키로 조절');
+  if(!image)fig.querySelectorAll('textarea').forEach(fitCell);
+ }
+ function commit(n){
+  if(n!==mediaWidth(b.item)){delete resize.dataset.editKey;save(resize,{width:n})}
+  show(mediaWidth(b.item));selectWidth(select,mediaWidth(b.item));
+ }
+ show(mediaWidth(b.item));selectWidth(select,mediaWidth(b.item));
+ select.onchange=()=>commit(+select.value);
+ resize.onkeydown=e=>{
+  if(!['ArrowLeft','ArrowRight'].includes(e.key))return;
+  e.preventDefault();commit(Math.min(100,Math.max(20,mediaWidth(b.item)+(e.key==='ArrowLeft'?-5:5))));
+ };
+ move.onkeydown=e=>{
+  if(!['ArrowUp','ArrowDown'].includes(e.key))return;
+  e.preventDefault();const i=blocks.indexOf(b);
+  moveFigure(b,e.key==='ArrowUp'?regions[i].start:regions[i+1].end);
+ };
+ function begin(e){
+  if(e.button!==0||e.isPrimary===false||!canInsertFigure()||inlinePaper.classList.contains('mediaDragging'))return;
+  const handle=e.currentTarget,sizing=handle===resize,id=e.pointerId,initial=mediaWidth(b.item),width=frame.getBoundingClientRect().width;
+  const original=draft,paper=seat.value;
+  e.preventDefault();handle.setPointerCapture(id);
+  let x=e.clientX,y=e.clientY,n=initial,dragged=false,raf=0,done=false,target;
+  const hint=courseEl('div',undefined,document.body),line=courseEl('div',undefined,document.body);
+  hint.className='mediaHint';line.className='mediaDrop';line.hidden=hint.hidden=true;
+  inlinePaper.classList.add('mediaDragging');
+  if(!sizing)inlinePaper.classList.add('mediaMoving');
+  function update(){
+   if(!dragged)return;
+   hint.hidden=false;hint.style.left=Math.min(innerWidth-136,x+14)+'px';hint.style.top=Math.max(4,y-44)+'px';
+   if(sizing){
+    const next=Math.max(20,Math.min(100,Math.round(initial+200*(x-e.clientX)/width)));
+    if(n!==next){n=next;show(n)}
+    hint.textContent=n+'%';return;
+   }
+   fig.classList.add('movingSource');target=figureTarget(x,y);
+   line.hidden=!target;hint.textContent=(image?'그림':'표')+(target?' 옮기기':' · 본문에 놓기');
+   if(target)Object.assign(line.style,{left:target.left+'px',top:target.top+'px',width:(target.wide||3)+'px',height:(target.height||3)+'px'});
+  }
+  function scroll(){
+   if(done||!dragged||sizing)return;
+   const dy=y<110?-13:y>innerHeight-56?13:0;
+   if(dy){
+    const scroller=inlinePaper.closest('article');
+    if(scroller&&scroller.scrollHeight>scroller.clientHeight&&/auto|scroll/.test(getComputedStyle(scroller).overflowY))scroller.scrollBy(0,dy);
+    else window.scrollBy(0,dy);
+    update();
+   }
+   raf=requestAnimationFrame(scroll);
+  }
+  function track(ev){
+   if(ev.pointerId!==id)return;
+   x=ev.clientX;y=ev.clientY;
+   if(!dragged&&Math.hypot(x-e.clientX,y-e.clientY)>4){dragged=true;scroll()}
+   update();
+  }
+  function finish(ev){
+   if(done||ev.pointerId!=null&&ev.pointerId!==id)return;
+   const accept=ev.type==='pointerup'&&original===draft&&paper===seat.value&&fig.isConnected&&canInsertFigure();
+   if(accept)track(ev);
+   done=true;cancelAnimationFrame(raf);hint.remove();line.remove();
+   inlinePaper.classList.remove('mediaDragging','mediaMoving');fig.classList.remove('movingSource');
+   handle.onpointermove=handle.onpointerup=handle.onpointercancel=handle.onlostpointercapture=null;
+   window.removeEventListener('keydown',escape,true);window.removeEventListener('blur',finish);
+   if(handle.hasPointerCapture(id))handle.releasePointerCapture(id);
+   if(sizing){if(accept)commit(n);else show(initial)}
+   else if(accept&&dragged&&target)moveFigure(b,target.at);
+   else if(accept&&!dragged&&handle===image)openFigure('그림',b.at,b.key);
+  }
+  function escape(ev){if(ev.key==='Escape'){ev.preventDefault();ev.stopPropagation();finish(ev)}}
+  handle.onpointermove=track;handle.onpointerup=handle.onpointercancel=handle.onlostpointercapture=finish;
+  window.addEventListener('keydown',escape,true);window.addEventListener('blur',finish);
+ }
+ move.onpointerdown=resize.onpointerdown=begin;
+ if(image){image.draggable=false;image.onpointerdown=begin}
+}
 function makeBlock(hit,item,editable){
  const fig=courseEl('figure',undefined,inlinePaper);
  const b={fig,key:hit[0],at:hit.index,item,editable};blocks.push(b);
@@ -122,12 +251,6 @@ function makeBlock(hit,item,editable){
   field.oninput=change;
  }
  if(editable){
-  if(item.src){
-   const width=courseEl('select',undefined,controls);width.setAttribute('aria-label','이미지 너비');
-   for(const n of [40,70,100])width.add(new Option(n+'%',n));
-   width.value=item.width;
-   width.onchange=()=>{if(save(width,{width:+width.value}))fig.querySelector('img').style.width=width.value+'%';else width.value=b.item.width};
-  }
   courseEl('button',item.src?'이미지 교체':'행·열 편집',controls).onclick=()=>openFigure(kind,b.at,b.key);
   courseEl('button','삭제',controls).onclick=()=>{
    if(canInsertFigure()&&confirm((item.src?'그림을':'표를')+' 원고에서 삭제할까요?')){
@@ -137,10 +260,10 @@ function makeBlock(hit,item,editable){
  }
  if(item.src){
   const image=courseEl('img',undefined,fig);image.src=item.src;image.alt=item.caption||'그림';image.style.width=item.width+'%';
-  if(editable)image.onclick=()=>openFigure(kind,b.at,b.key);
+
  }else{
-  const scroll=courseEl('div',undefined,fig);scroll.className='cellScroll';
-  const table=courseEl('table',undefined,scroll);table.style.minWidth=item.rows[0].length*88+'px';
+  const scroll=courseEl('div',undefined,fig);scroll.className='cellScroll';scroll.style.width=mediaWidth(item)+'%';
+  const table=courseEl('table',undefined,scroll);table.style.minWidth=item.rows[0].length*56+'px';
   item.rows.forEach((row,i)=>{
    const tr=table.insertRow();
    row.forEach((value,j)=>{
@@ -171,6 +294,7 @@ function makeBlock(hit,item,editable){
   });
  }
  if(editable){
+  figureHandles(b,controls,save);
   const cap=courseEl('input',undefined,fig);cap.maxLength=160;cap.value=item.caption;
   cap.placeholder=kind+' 설명이나 출처 입력';cap.setAttribute('aria-label',kind+' 설명');
   bind(cap,()=>{if(!save(cap,{caption:cap.value}))cap.value=b.item.caption;else if(item.src)fig.querySelector('img').alt=cap.value||'그림'});
@@ -251,7 +375,7 @@ function openFigure(kind,at,key){
  $('figureTitle').textContent=(kind==='그림'?'이미지':'표')+(key?' 수정':' 넣기');$('saveFigure').textContent=key?'수정 완료':'넣기';
  $('figureCaption').value=m?.caption||'';$('figureError').textContent='';$('saveFigure').disabled=false;
  $('imageFields').hidden=kind==='표';$('tableFields').hidden=kind==='그림';
- $('imageWidth').value=m?.width||70;$('imageFile').value='';$('imageSample').hidden=!m?.src;$('imageSample').removeAttribute('src');
+ selectWidth($('imageWidth'),m?.width||70);$('imageFile').value='';$('imageSample').hidden=!m?.src;$('imageSample').removeAttribute('src');
  if(m?.src)$('imageSample').src=m.src;
  $('tableRows').value=m?.rows?.length||3;$('tableCols').value=m?.rows?.[0].length||3;
  if(kind==='표')refreshGrid();
@@ -284,7 +408,7 @@ $('saveFigure').onclick=()=>{
  if(!canInsertFigure()||seat.value!==paper||draft!==text||body.value!==text){err.textContent='원고가 바뀌었습니다. 다시 열어 주세요.';return}
  const caption=$('figureCaption').value.trim();
  if(kind==='그림'&&!image){err.textContent='이미지를 선택하세요.';return}
- const item=kind==='그림'?{...image,width:+$('imageWidth').value,caption}:{rows:cells.slice(0,+$('tableRows').value).map(r=>r.slice(0,+$('tableCols').value)),caption};
+ const item=kind==='그림'?{...image,width:+$('imageWidth').value,caption}:{width:mediaWidth(get('layout')[2]?.media?.[key]),rows:cells.slice(0,+$('tableRows').value).map(r=>r.slice(0,+$('tableCols').value)),caption};
  const result=storeFigure(kind,at,key,item,false,err);
  if(!result)return;
  const {token}=result;
@@ -317,8 +441,8 @@ function figureWord(lines,esc,half,files,rels){
   const label=para(key+' '+m.caption);
   if(m.rows){
    const borders=['top','bottom','left','right','insideH','insideV'].map(k=>'<w:'+k+' w:val="single" w:sz="6" w:color="839DA7"/>').join('');
-   const grid=m.rows[0].map(()=>'<w:gridCol w:w="'+Math.floor(8500/m.rows[0].length)+'"/>').join('');
-   return '<w:tbl><w:tblPr><w:tblBorders>'+borders+'</w:tblBorders></w:tblPr><w:tblGrid>'+grid+'</w:tblGrid>'+m.rows.map(row=>'<w:tr>'+row.map(v=>'<w:tc>'+v.split('\n').map(para).join('')+'</w:tc>').join('')+'</w:tr>').join('')+'</w:tbl>'+label;
+   const grid=m.rows[0].map(()=>'<w:gridCol w:w="'+Math.floor(85*mediaWidth(m)/m.rows[0].length)+'"/>').join('');
+   return '<w:tbl><w:tblPr><w:tblW w:w="'+(50*mediaWidth(m))+'" w:type="pct"/><w:jc w:val="center"/><w:tblBorders>'+borders+'</w:tblBorders></w:tblPr><w:tblGrid>'+grid+'</w:tblGrid>'+m.rows.map(row=>'<w:tr>'+row.map(v=>'<w:tc>'+v.split('\n').map(para).join('')+'</w:tc>').join('')+'</w:tr>').join('')+'</w:tbl>'+label;
   }
   const id=rels.length+1,name='media/image'+id+'.jpg',ns='http://schemas.openxmlformats.org/drawingml/2006/';
   const cx=Math.round(Math.min(52000*m.width,7400000/m.ratio)),extent=' cx="'+cx+'" cy="'+Math.round(cx*m.ratio)+'"';

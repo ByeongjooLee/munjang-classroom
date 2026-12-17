@@ -273,7 +273,17 @@ body:is(.student-ui,.teacher-ui){background:#f3f6f5;color:#213a36}
 #inlinePaper .figureControls :is(button,select){font:inherit;padding:5px 9px;background:#f4f7f8;border:1px solid #dce5e8;color:#295660;border-radius:7px;width:auto}
 #inlinePaper [role=alert]{font-size:13px;color:#94352c}
 #inlinePaper img{display:block;max-width:100%;height:auto;margin:auto}
-.student-ui #inlinePaper img{cursor:pointer}
+#inlinePaper .mediaFrame{position:relative}
+#inlinePaper .mediaFrame img,#inlinePaper .mediaMove{cursor:grab;touch-action:none;user-select:none}
+#inlinePaper .figureControls .mediaMove{color:#12665c;background:#ecf8f5}
+#inlinePaper .mediaResize{position:absolute;top:50%;transform:translate(-60%,-50%);width:25px;height:34px;border-radius:10px;padding:0;border:2px solid white;box-shadow:0 1px 5px #173e4550;background:#206c65;color:white;font:bold 16px/1 system-ui;cursor:ew-resize;touch-action:none;user-select:none}
+#inlinePaper .cellScroll,.figurePage figure table{margin-inline:auto}
+#inlinePaper.mediaDragging{user-select:none}
+#inlinePaper.mediaMoving .writingRegion textarea{pointer-events:none}
+#inlinePaper.mediaMoving .writingRegion>div{pointer-events:auto;user-select:text}
+#inlinePaper .movingSource{opacity:.5}
+.mediaDrop,.mediaHint{position:fixed;z-index:2147483646;pointer-events:none;background:#087f71;border-radius:3px;box-shadow:0 0 0 1px white}
+.mediaHint{color:white;padding:6px 10px;font:600 13px/1.5 system-ui;border-radius:8px}
 #inlinePaper figure>input{box-sizing:border-box;width:100%;margin:6px 0 0;padding:7px;background:transparent;text-align:center;border:1px solid transparent;border-radius:6px;font:14px/1.5 system-ui}
 #inlinePaper figure>input:focus{border-color:#518a88}
 #inlinePaper .cellScroll{overflow-x:auto}
