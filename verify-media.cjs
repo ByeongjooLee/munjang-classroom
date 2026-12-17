@@ -121,6 +121,34 @@ const placed=w.wordFile(['문장실 배치 확인','','【그림 1】'+sampleTex
 const adjacent=await w.wordFile(['【그림 1】【표 1】【그림 2】【표 2】다음 문장']).text();
 assert(adjacent.match(/w:after="[1-9]\d+"/g)?.length>=2);
 assert(!adjacent.includes('【그림 1】'));
+if(process.env.MEDIA_TEST_HWP){
+ const {pathToFileURL}=require('node:url'),path=require('node:path');
+ const entry=require.resolve('@rhwp/core'),lib=await import(pathToFileURL(entry));
+ await lib.default({module_or_path:fs.readFileSync(path.join(path.dirname(entry),'rhwp_bg.wasm'))});
+ globalThis.measureTextWidth=(font,t)=>{ctx.font=font;return ctx.measureText(t).width};
+ const lines=['문장실 배치 확인','','【그림 1】'+sampleText.repeat(2),'','【표 1】'+sampleText.repeat(2),'','【그림 2】그림 아래의 문장','','【표 2】표 아래의 문장'];
+ const plan=w.hwpPlan(lines),hwp=await w.hwpExport(lib.HwpDocument,plan);
+ const bytes=new Uint8Array(await hwp.arrayBuffer());
+ fs.writeFileSync(process.env.MEDIA_TEST_HWP,bytes);
+ const file=new lib.HwpDocument(bytes);
+ const controls=JSON.parse(file.getControls()).filter(c=>['gso','tbl'].includes(c.ctrlId));
+ assert.deepEqual(controls.map(c=>[c.ctrlId,c.para,c.props.Width,c.props.HorzOffset,c.props.VertOffset,c.props.TextWrap]),[
+  ['gso',2,16470,0,2700,0],['tbl',4,20234,22940,1875,0],['gso',6,14117,21410,0,1],['tbl',8,28234,9411,0,1]
+ ]);
+ assert.equal(file.getTextInCell(0,4,0,4,0,0,40),'기록');
+ assert.equal(file.getTextRange(0,2,0,500),sampleText.repeat(2));
+ assert(file.getTextInCell(0,2,0,0,0,0,60).includes('창가의 풍경'));
+ const archive=Object.create(null);await w.templateParts(file.exportHwpx(),false,archive);
+ const section=new TextDecoder().decode(archive['Contents/section0.xml']);
+ assert(section.includes('textFlow="LEFT_ONLY"')&&section.includes('textFlow="RIGHT_ONLY"'));
+ assert(section.includes('right="108000"')&&section.includes('bottom="54000"'));
+ assert(Buffer.from(archive['BinData/image1.jpg']).equals(jpeg));
+ file.free();
+ const plain=await w.hwpExport(lib.HwpDocument,w.hwpPlan(['문장','두 번째 문장','','끝']));
+ const check=new lib.HwpDocument(new Uint8Array(await plain.arrayBuffer()));
+ assert.equal(check.getTextRange(0,3,0,10),'끝');check.free();
+ console.log('PASS binary HWP, pictures, editable table, offsets, anchors, captions and wrap direction');
+}
 w.put('layout',oldLayout);
 const xml=await placed.text();
 assert(xml.includes('<wp:wrapTopAndBottom/>')&&xml.includes('wrapText="right"'));

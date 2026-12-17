@@ -1435,7 +1435,7 @@ async function readTemplateFile(file,output={}){
  if(JSON.stringify(output.blocks).length>180000)throw Error('양식이 복잡합니다. 표 또는 서식을 줄여 주세요.');
  return text;
 }
-async function templateParts(bytes,word){
+async function templateParts(bytes,word,archive=null){
  const view=new DataView(bytes.buffer,bytes.byteOffset,bytes.length),u16=i=>view.getUint16(i,true),u32=i=>view.getUint32(i,true);
  const invalid=()=>{throw Error('문서 형식 또는 압축 상태를 확인하세요. 암호가 없는 DOCX·HWPX 파일이어야 합니다.')};
  let end=bytes.length-22;
@@ -1448,14 +1448,14 @@ async function templateParts(bytes,word){
   const len=u16(p+28),name=new TextDecoder().decode(bytes.subarray(p+46,p+46+len));
   const match=word?name.match(/^word\/document\.xml$/i):name.match(/^Contents\/section(\d+)\.xml$/i);
   const style=word?/^word\/styles\.xml$/i.test(name):/^Contents\/header\.xml$/i.test(name);
-  if(match||style){
+  if(archive||match||style){
    const at=u32(p+42),method=u16(p+10),size=u32(p+24),packed=u32(p+20);
-   if((u16(p+8)&1)||![0,8].includes(method)||u32(at)!==0x04034b50||entries.length>=100)invalid();
+   if((u16(p+8)&1)||![0,8].includes(method)||u32(at)!==0x04034b50||entries.length>=(archive?4096:100))invalid();
    remaining-=size;
    if(remaining<0)throw Error('문서 구조가 너무 큽니다. 본문만 TXT로 저장해 주세요.');
    const start=at+30+u16(at+26)+u16(at+28);
    if(start+packed>end)invalid();
-   entries.push({style,order:Number(match?.[1]||0),size,method,data:bytes.subarray(start,start+packed),crc:u32(p+16)});
+   entries.push({name,style,order:Number(match?.[1]||0),size,method,data:bytes.subarray(start,start+packed),crc:u32(p+16)});
   }
   p+=46+len+u16(p+30)+u16(p+32);
  }
@@ -1477,7 +1477,7 @@ async function templateParts(bytes,word){
   let crc=-1;
   for(const byte of data){crc^=byte;for(let i=0;i<8;i++)crc=(crc>>>1)^((crc&1)?0xedb88320:0)}
   if(data.length!==entry.size||(~crc>>>0)!==entry.crc)invalid();
-  if(entry.style)parts.styles=data;else parts.push(data);
+  if(archive)archive[entry.name]=data;else if(entry.style)parts.styles=data;else parts.push(data);
  }
  return parts;
 }
@@ -3505,6 +3505,145 @@ function figureWord(lines,esc,half,files,rels,rich){
  return parts.join('');
 }
 
+// The editor and Word measure width inside the same 166 mm A4 text area.
+// HWP uses 1/7200 inch units. Capture all editor state before loading WASM.
+function hwpPlan(lines){
+ const layout=get('layout'),rows=[],objects=[];
+ const unit=Math.min(75,47056/(inlinePaper.clientWidth||paperInput.clientWidth||1));
+ const px=n=>Math.round(n*unit),fontSize=px(+$('fontSize').value||18);
+ for(const line of lines){
+  let at=0,object;
+  for(const hit of line.matchAll(figurePattern)){
+   const item=figureData(hit[0],layout);
+   if(!item)continue;
+   if(at||hit.index)rows.push({text:line.slice(at,hit.index),object});
+   const p=placement(item),maxHeight=71714-px(item.caption?40:12);
+   const width=Math.max(1,Math.min(Math.round(47056*mediaWidth(item)/100),item.src?Math.floor(maxHeight/item.ratio):47056));
+   const b=blocks[objects.length];
+   const height=item.src?Math.max(1,Math.round(width*item.ratio)):px(item.rows.length*40);
+   const x=Math.round((47056-width)*p.align/100),y=Math.min(px(p.top),Math.max(0,maxHeight-height));
+   object={item,p,width,height,x,y,para:rows.length,spacing:null};
+   const r=regions[objects.length+1];
+   if(b?.item===item&&r&&b.fig.offsetHeight){
+    const range=document.createRange();range.selectNodeContents(r.ink);
+    const count=new Set(Array.from(range.getClientRects(),rect=>Math.round(rect.top))).size;
+    object.spacing=Math.max(0,y+px(b.fig.offsetHeight+12)-Math.round(1.9*fontSize*count));
+   }
+   objects.push(object);at=hit.index+hit[0].length;
+  }
+  rows.push({text:line.slice(at),object});
+ }
+ objects.forEach((o,i)=>{
+  const end=objects[i+1]?.para;
+  if(!end)return;
+  const room=o.y+o.height+px(o.item.caption?36:12);
+  if(o.p.wrap||o.y)rows[end-1].after=o.spacing??Math.max(0,room-Math.round(1.9*fontSize*rows.slice(o.para,end).reduce((n,r)=>n+Math.max(1,Math.ceil(r.text.length*fontSize/47056)),0)));
+ });
+ return {rows,objects,px,fontSize,alignment:$('align').value};
+}
+// HWP IMAGECLIP uses the original JPEG's pixel grid, not the size on paper.
+function hwpJpegSize(bytes){
+ const data=new DataView(bytes.buffer,bytes.byteOffset,bytes.length);
+ for(let offset=2;offset+9<bytes.length&&bytes[offset]===255;){
+  const marker=bytes[offset+1],n=data.getUint16(offset+2);
+  if(n<2||offset+2+n>bytes.length||marker===218)break;
+  if([192,193,194].includes(marker))return [data.getUint16(offset+7),data.getUint16(offset+5)];
+  offset+=2+n;
+ }
+ throw Error('그림의 원본 크기를 확인하지 못했습니다.');
+}
+function hwpPlace(doc,o,px){
+ const {item:m,para,width,height,x,y,p}=o;
+ const left=p.wrap&&p.side==='right'?Math.min(x,px(16)):0,right=p.wrap&&p.side==='left'?Math.min(47056-width-x,px(16)):0;
+ const props={treatAsChar:false,horzRelTo:'Para',vertRelTo:'Para',horzAlign:'Left',vertAlign:'Top',horzOffset:x-left,vertOffset:y,
+  textWrap:p.wrap?'Square':'TopAndBottom',restrictInPage:true,allowOverlap:false};
+ if(m.caption)Object.assign(props,{hasCaption:true,captionSpacing:px(4),captionWidth:width});
+ let ci,caption;
+ if(m.src){
+  const bytes=Uint8Array.from(atob(m.src.split(',')[1]),c=>c.charCodeAt(0));
+  const [naturalWidth,naturalHeight]=hwpJpegSize(bytes);
+  ci=JSON.parse(doc.insertPicture(0,para,0,'[]',bytes,width,height,naturalWidth,naturalHeight,'jpg',m.caption)).controlIdx;
+  caption=JSON.parse(doc.setPictureProperties(0,para,ci,JSON.stringify({...props,outerMarginLeft:left,outerMarginRight:right,outerMarginBottom:px(12)})));
+ }else{
+  const cols=m.rows[0].length;
+  ci=JSON.parse(doc.createTable(0,para,0,m.rows.length,cols)).controlIdx;
+  const padding=Math.min(px(7),Math.floor(width/cols/6));
+  const colWidth=j=>Math.round((j+1)*width/cols)-Math.round(j*width/cols);
+  for(let i=0;i<m.rows.length;i++){
+   const row=m.rows[i];
+   for(let j=0;j<cols;j++){
+    const cell=i*cols+j;
+    doc.setCellProperties(0,para,ci,cell,JSON.stringify({width:colWidth(j),height:px(40),isHeader:i===0,verticalAlign:0}));
+    const parts=(row[j]||'').split('\n');
+    for(let k=0;k<parts.length;k++){
+     if(k)doc.splitParagraphInCell(0,para,ci,cell,k-1,Array.from(parts[k-1]).length);
+     const s=parts[k];if(!s)continue;
+     doc.insertTextInCell(0,para,ci,cell,k,0,s);
+     doc.applyCharFormatInCell(0,para,ci,cell,k,0,Array.from(s).length,JSON.stringify({fontSize:px(15),bold:i===0}));
+     doc.applyParaFormatInCell(0,para,ci,cell,k,JSON.stringify({alignment:'left',lineSpacing:160}));
+    }
+   }
+  }
+  caption=JSON.parse(doc.setTableProperties(0,para,ci,JSON.stringify({...props,outerLeft:left,outerRight:right,outerTop:0,outerBottom:px(12),
+   paddingLeft:padding,paddingRight:padding,paddingTop:px(7),paddingBottom:px(7),pageBreak:1,repeatHeader:true})));
+ }
+ // rhwp 0.9.1 addresses table captions as a special cell, picture captions as cell 0.
+ if(m.caption)doc.insertTextInCell(0,para,ci,m.src?0:65534,0,caption.captionCharOffset,' '+m.caption);
+}
+// The WASM object setters expose wrap mode but not which side may contain text.
+// Set that field in the intermediate HWPX, then serialize a native binary HWP.
+async function hwpFlowDocument(Doc,bytes,objects){
+ const archive=Object.create(null);
+ await templateParts(bytes,false,archive);
+ delete archive['META-INF/rhwp-hwp5-origin'];
+ const path='Contents/section0.xml';
+ const xml=new DOMParser().parseFromString(new TextDecoder().decode(archive[path]),'application/xml');
+ const figures=Array.from(xml.getElementsByTagName('*')).filter(el=>['pic','tbl'].includes(el.localName));
+ if(figures.length!==objects.length||xml.getElementsByTagName('parsererror').length)throw Error('한글 문서의 그림과 표를 확인할 수 없습니다.');
+ figures.forEach((el,i)=>{
+  const {p,item}=objects[i];
+  if(el.localName!==(item.src?'pic':'tbl'))throw Error('한글 문서의 자료 순서를 확인하세요.');
+  el.setAttribute('textFlow',!p.wrap?'BOTH_SIDES':p.side==='left'?'RIGHT_ONLY':'LEFT_ONLY');
+  const run=el.parentNode,paragraph=run.parentNode;
+  const first=Array.from(paragraph.children).find(r=>r.localName==='run'&&Array.from(r.children).some(c=>c.localName==='t'));
+  if(first)first.insertBefore(el,Array.from(first.children).find(c=>c.localName==='t'));
+ });
+ archive[path]=new XMLSerializer().serializeToString(xml);
+ return new Doc(new Uint8Array(await zipText(archive).arrayBuffer()));
+}
+async function hwpExport(Doc,plan){
+ const {rows,objects,px,fontSize,alignment}=plan,doc=Doc.createEmpty();
+ let converted;
+ try{
+  doc.createBlankDocument();
+  doc.beginBatch();
+  if(objects.length)doc.setPageDef(0,JSON.stringify({width:59528,height:84186,marginLeft:6236,marginRight:6236,marginTop:6236,marginBottom:6236,marginHeader:0,marginFooter:0}));
+  // A table creates one trailing paragraph. Allocate all anchors before inserting text.
+  const count=rows.length-objects.filter(o=>o.item.rows&&o.para<rows.length-1).length;
+  for(let i=1;i<count;i++)doc.splitParagraph(0,i-1,0);
+  for(const o of objects)hwpPlace(doc,o,px);
+  rows.forEach(({text,after},i)=>{
+   if(text)doc.insertText(0,i,0,text);
+   if(!objects.length)return;
+   if(text)doc.applyCharFormat(0,i,0,Array.from(text).length,JSON.stringify({fontSize}));
+   doc.applyParaFormat(0,i,JSON.stringify({alignment,lineSpacing:190,spacingAfter:2*(after||0)}));
+  });
+  doc.endBatch();
+  if(objects.length)converted=await hwpFlowDocument(Doc,doc.exportHwpx(),objects);
+  const bytes=(converted||doc).exportHwp();
+  if(bytes[0]!==208||bytes[1]!==207)throw Error('잘못된 한글 파일');
+  const check=new Doc(bytes);
+  try{
+   if(check.getParagraphCount(0)<rows.length)throw Error('문단 저장을 확인할 수 없습니다.');
+   if(objects.length){
+    const saved=JSON.parse(check.getControls()).filter(c=>c.ctrlId==='tbl'||c.ctrlId==='gso');
+    if(saved.length!==objects.length||objects.some((o,i)=>saved[i].ctrlId!==(o.item.src?'gso':'tbl')||saved[i].para!==o.para))throw Error('그림과 표의 저장 위치를 확인할 수 없습니다.');
+   }
+  }finally{check.free()}
+  return new Blob([bytes],{type:'application/x-hwp'});
+ }finally{converted?.free();doc.free()}
+}
+
 // The editor's local history variable contains writing events, not browser navigation.
 {
  const browserHistory=window.history,guardKey='munjangEditorEntry';
@@ -3595,10 +3734,10 @@ const content=history[0]?.sheet?sheetWordXml(history[0].sheet,sheetAnswers(histo
 if(rels.length)files['word/_rels/document.xml.rels']='<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">'+rels.join('')+'</Relationships>';
 return zipText({...files,'[Content_Types].xml':'<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="jpg" ContentType="image/jpeg"/><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/></Types>','_rels/.rels':'<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>','word/document.xml':'<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body>'+content+(rich?mediaSection():'<w:sectPr/>')+'</w:body></w:document>'})}
 let hwpReady;
-async function hwpFile(lines){if(!hwpReady){hwpReady=(async()=>{const ctx=document.createElement('canvas').getContext('2d');globalThis.measureTextWidth=(font,text)=>{ctx.font=font;return ctx.measureText(text).width};let base='https://cdn.jsdelivr.net/npm/@rhwp/core@0.9.1/';let lib=await import(base+'rhwp.js');await lib.default({module_or_path:base+'rhwp_bg.wasm'});return lib.HwpDocument})().catch(e=>{hwpReady=null;throw e})}const Doc=await hwpReady,doc=Doc.createEmpty();try{doc.createBlankDocument();lines.forEach((line,i)=>{if(i)doc.splitParagraph(0,i-1,doc.getParagraphLength(0,i-1));if(line)doc.insertText(0,i,0,line)});const bytes=doc.exportHwp();if(bytes[0]!==208||bytes[1]!==207)throw Error('잘못된 한글 파일');const check=new Doc(bytes);try{if(check.getParagraphCount(0)<lines.length)throw Error('문단 저장을 확인할 수 없습니다.')}finally{check.free()}return new Blob([bytes],{type:'application/x-hwp'})}finally{doc.free()}}
+async function hwpFile(lines){const plan=hwpPlan(lines);if(!hwpReady){hwpReady=(async()=>{const ctx=document.createElement('canvas').getContext('2d');globalThis.measureTextWidth=(font,text)=>{ctx.font=font;return ctx.measureText(text).width};let base='https://cdn.jsdelivr.net/npm/@rhwp/core@0.9.1/';let lib=await import(base+'rhwp.js');await lib.default({module_or_path:base+'rhwp_bg.wasm'});return lib.HwpDocument})().catch(e=>{hwpReady=null;throw e})}return hwpExport(await hwpReady,plan)}
 $('downloadPaper').onclick=async()=>{const format=$('fileFormat').value,title=manuscriptDetails(get('layout')).title||seat.selectedOptions[0]?.text||'원고',raw=body.value,notesText=$('notes').textContent;const lines=[...manuscriptHeading(get('layout'),title),'',...raw.split('\n'),...(notesText?['','각주',...notesText.split('\n')]:[])],name=title.replace(/[\\/:*?"<>|]/g,'_');let btn=$('downloadPaper');btn.disabled=true;
 try{if(format==='pdf'){const sheet=$('printPaper');sheet.classList.remove('formPage');sheet.textContent=lines.join('\n');if(!history[0]?.sheet&&get('layout')[2]?.media){renderFigures(sheet,lines.join('\n'),get('layout'));await Promise.all(Array.from(sheet.querySelectorAll('img'),img=>img.decode()))}if(history[0]?.sheet)renderSheet(sheet,history[0].sheet,{answers:sheetAnswers(history.slice(0,pos??history.length),draft)});sheet.style.fontSize=body.style.fontSize;sheet.style.textAlign=body.style.textAlign;const old=document.title;document.title=name;try{window.print()}finally{document.title=old}return}
-if(['txt','hwp'].includes(format)&&get('layout')[2]?.media)lines.splice(0,lines.length,...lines.flatMap(line=>line.replace(figurePattern,key=>{const m=figureData(key,get('layout'));return m?[key+' '+m.caption,...(m.rows||[]).map(r=>r.join(' | '))].join('\n'):key}).split('\n')));
+if(format==='txt'&&get('layout')[2]?.media)lines.splice(0,lines.length,...lines.flatMap(line=>line.replace(figurePattern,key=>{const m=figureData(key,get('layout'));return m?[key+' '+m.caption,...(m.rows||[]).map(r=>r.join(' | '))].join('\n'):key}).split('\n')));
 const blob=format==='txt'?new Blob(['\ufeff'+lines.join('\r\n')],{type:'text/plain;charset=utf-8'}):format==='docx'?wordFile(lines):await hwpFile(lines);
 const href=URL.createObjectURL(blob),link=document.createElement('a');link.href=href;link.download=name+'.'+format;link.click();setTimeout(()=>URL.revokeObjectURL(href),30000);$('exportMsg').textContent=format.toUpperCase()+' 파일을 생성했습니다.'}catch(e){$('exportMsg').textContent='파일 저장 실패: '+e.message}finally{btn.disabled=false}};
 if(demoMode){let asTeacher=new URLSearchParams(location.search).get('demo')==='teacher';$('demoSwitch').hidden=false;$('demoSwitch').textContent=asTeacher?'학생 체험':'교수자 체험';$('demoSwitch').onclick=async()=>{await tick();if(!queue.size)location.assign('/editor?demo='+(asTeacher?'student':'teacher'))}}tick();

@@ -16,7 +16,7 @@ async function readTemplateFile(file,output={}){
  if(JSON.stringify(output.blocks).length>180000)throw Error('양식이 복잡합니다. 표 또는 서식을 줄여 주세요.');
  return text;
 }
-async function templateParts(bytes,word){
+async function templateParts(bytes,word,archive=null){
  const view=new DataView(bytes.buffer,bytes.byteOffset,bytes.length),u16=i=>view.getUint16(i,true),u32=i=>view.getUint32(i,true);
  const invalid=()=>{throw Error('문서 형식 또는 압축 상태를 확인하세요. 암호가 없는 DOCX·HWPX 파일이어야 합니다.')};
  let end=bytes.length-22;
@@ -29,14 +29,14 @@ async function templateParts(bytes,word){
   const len=u16(p+28),name=new TextDecoder().decode(bytes.subarray(p+46,p+46+len));
   const match=word?name.match(/^word\/document\.xml$/i):name.match(/^Contents\/section(\d+)\.xml$/i);
   const style=word?/^word\/styles\.xml$/i.test(name):/^Contents\/header\.xml$/i.test(name);
-  if(match||style){
+  if(archive||match||style){
    const at=u32(p+42),method=u16(p+10),size=u32(p+24),packed=u32(p+20);
-   if((u16(p+8)&1)||![0,8].includes(method)||u32(at)!==0x04034b50||entries.length>=100)invalid();
+   if((u16(p+8)&1)||![0,8].includes(method)||u32(at)!==0x04034b50||entries.length>=(archive?4096:100))invalid();
    remaining-=size;
    if(remaining<0)throw Error('문서 구조가 너무 큽니다. 본문만 TXT로 저장해 주세요.');
    const start=at+30+u16(at+26)+u16(at+28);
    if(start+packed>end)invalid();
-   entries.push({style,order:Number(match?.[1]||0),size,method,data:bytes.subarray(start,start+packed),crc:u32(p+16)});
+   entries.push({name,style,order:Number(match?.[1]||0),size,method,data:bytes.subarray(start,start+packed),crc:u32(p+16)});
   }
   p+=46+len+u16(p+30)+u16(p+32);
  }
@@ -58,7 +58,7 @@ async function templateParts(bytes,word){
   let crc=-1;
   for(const byte of data){crc^=byte;for(let i=0;i<8;i++)crc=(crc>>>1)^((crc&1)?0xedb88320:0)}
   if(data.length!==entry.size||(~crc>>>0)!==entry.crc)invalid();
-  if(entry.style)parts.styles=data;else parts.push(data);
+  if(archive)archive[entry.name]=data;else if(entry.style)parts.styles=data;else parts.push(data);
  }
  return parts;
 }
