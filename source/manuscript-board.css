@@ -253,11 +253,36 @@ body:is(.student-ui,.teacher-ui){background:#f3f6f5;color:#213a36}
 #saveFigure{background:#205e64;color:white}
 #figureError{color:#9f3828}
 #imageSample{max-height:32vh;max-width:100%;margin:auto;display:block}
-#figureDialog [hidden],#figurePreview[hidden],.teacher-ui #insertImage,.teacher-ui #insertTable,.lockedForm #figurePreview{display:none!important}
+#figureDialog [hidden],#inlinePaper[hidden],.teacher-ui #insertImage,.teacher-ui #insertTable,.paperInput.hasFigures :is(#body,#ink){display:none!important}
 #tableGrid{display:grid;overflow:auto;max-height:42vh;gap:2px}
 #tableGrid input{width:100%;min-width:0;box-sizing:border-box;border:1px solid #bcced5;padding:9px}
-#figurePreview{border:1px solid #ccdcdf;border-radius:12px;padding:12px;margin:12px 0}
-#figurePreview summary{font-weight:600;cursor:pointer;color:#205e64}
+#inlinePaper{padding:8px 0;min-height:440px;color:#233a41}
+#inlinePaper .writingRegion{display:grid;grid-template-columns:minmax(0,1fr)}
+#inlinePaper .writingRegion>*{grid-area:1/1;box-sizing:border-box;display:block;min-height:0;min-width:0;width:100%;font:1em/1.9 Batang,serif;letter-spacing:normal;text-align:inherit;padding:0;margin:0;border:0;white-space:pre-wrap;overflow-wrap:break-word;word-break:normal;tab-size:8}
+#inlinePaper .writingRegion>div{pointer-events:none}
+#inlinePaper .writingRegion textarea{position:relative;resize:none;outline:none;background:transparent;color:transparent;caret-color:#233a41;overflow:hidden;field-sizing:fixed}
+#inlinePaper .writingRegion textarea::selection{background:#8eb9f880;color:transparent}
+#inlinePaper .inComposition>div{visibility:hidden}
+#inlinePaper .inComposition textarea{color:#233a41}
+#inlinePaper .source-red{color:#ba2335}
+#inlinePaper .source-purple{color:#7b35b0}
+#inlinePaper .source-template{color:#246c68}
+#inlinePaper figure{margin:12px 0 14px;text-align:center;min-width:0;border:1px solid #dce5e8;border-radius:12px;background:white;padding:10px}
+#inlinePaper .figureControls{display:flex;align-items:center;gap:6px;flex-wrap:wrap;margin-bottom:10px;font:13px/1.4 system-ui;color:#43616c}
+#inlinePaper .figureControls strong{margin-right:auto;font:600 13px/1.5 system-ui;color:#295660}
+#inlinePaper .figureControls :is(button,select){font:inherit;padding:5px 9px;background:#f4f7f8;border:1px solid #dce5e8;color:#295660;border-radius:7px;width:auto}
+#inlinePaper [role=alert]{font-size:13px;color:#94352c}
+#inlinePaper img{display:block;max-width:100%;height:auto;margin:auto}
+.student-ui #inlinePaper img{cursor:pointer}
+#inlinePaper figure>input{box-sizing:border-box;width:100%;margin:6px 0 0;padding:7px;background:transparent;text-align:center;border:1px solid transparent;border-radius:6px;font:14px/1.5 system-ui}
+#inlinePaper figure>input:focus{border-color:#518a88}
+#inlinePaper .cellScroll{overflow-x:auto}
+#inlinePaper table{width:100%;table-layout:fixed;border-collapse:collapse}
+#inlinePaper :is(td,th){border:1px solid #b5c8cc;white-space:pre-wrap;overflow-wrap:anywhere;text-align:left;padding:0;vertical-align:top;font:15px/1.6 system-ui}
+#inlinePaper th{background:#edf5f5;font-weight:600}
+#inlinePaper :is(td,th) textarea{box-sizing:border-box;font:inherit;display:block;width:100%;min-height:38px;resize:none;overflow:hidden;padding:7px;border:none;margin:0;background:transparent;border-radius:0;color:#233a41}
+#inlinePaper :is(td,th) textarea:focus{outline:2px solid #327f79;outline-offset:-2px;background:#f8fffe}
+.teacher-ui #inlinePaper :is(td,th){padding:7px}
 .figurePage{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.75;padding-block:12px}
 .figurePage figure{margin:14px auto;text-align:center;break-inside:avoid}
 .figurePage figure img{max-width:100%;max-height:70vh;object-fit:contain}

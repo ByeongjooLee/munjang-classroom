@@ -12,7 +12,7 @@ function showMediaCopy(parent,snapshot){
  courseEl('summary','그림과 표가 포함된 원고',panel);
  renderFigures(courseEl('div',undefined,panel),snapshot.text,snapshot.layout);
 }
-function renderFigures(root,text,layout,editable=false){
+function renderFigures(root,text,layout){
  root.classList.add('figurePage');root.replaceChildren();
  let offset=0;
  for(const hit of text.matchAll(figurePattern)){
@@ -26,44 +26,189 @@ function renderFigures(root,text,layout,editable=false){
    m.rows.forEach((row,i)=>{const tr=table.insertRow();row.forEach(c=>courseEl(i?'td':'th',c,tr))});
   }
   courseEl('figcaption',key+' '+m.caption,fig);
-  if(editable){
-   courseEl('button','수정',fig).onclick=()=>openFigure(m.src?'그림':'표',hit.index,key);
-   courseEl('button','삭제',fig).onclick=()=>{
-    if(canInsertFigure()&&draft===text&&confirm(key+'을 원고에서 삭제할까요?')){
-     before=[hit.index,hit.index+key.length];body.setRangeText('',...before,'end');record('삽입물 삭제');body.focus();
-    }
-   };
-  }
+
  }
  root.append(text.slice(offset));
 }
 function canInsertFigure(){return !teacher&&!locked&&seat.value&&!composing&&pos===null&&!history[0]?.sheet}
-const previewShortcut=courseEl('button','그림·표 보기',$('tools'));
-previewShortcut.type='button';previewShortcut.hidden=true;
-previewShortcut.onclick=()=>{figurePanel.open=true;figurePanel.scrollIntoView({block:'start'})};
-const figurePanel=document.createElement('details');
-figurePanel.id='figurePreview';figurePanel.hidden=true;
-figurePanel.innerHTML='<summary>그림과 표 미리보기</summary><div></div><button type="button">본문으로 돌아가기</button>';
-body.closest('.paperInput').after(figurePanel);
-figurePanel.lastElementChild.onclick=()=>{body.focus();body.scrollIntoView({block:'center'})};
-let previewPaper,previewTimer;
-function updateFigures(){
- clearTimeout(previewTimer);
- const layout=get('layout');
- figurePanel.hidden=!!history[0]?.sheet||!layout?.[2]?.media||!draft.match(figurePattern);
- previewShortcut.hidden=figurePanel.hidden;
- if(figurePanel.hidden){figurePanel.children[1].replaceChildren();return}
- if(previewPaper!==seat.value){previewPaper=seat.value;figurePanel.open=true}
- if(figurePanel.open)renderFigures(figurePanel.children[1],draft,layout,canInsertFigure());
-}
-figurePanel.ontoggle=updateFigures;
-const drawBeforeFigures=draw;
-draw=function(){
- drawBeforeFigures();
- if(figurePanel.open&&document.activeElement===body&&previewPaper===seat.value){
-  clearTimeout(previewTimer);previewTimer=setTimeout(updateFigures,220);
- }else updateFigures();
+// Native text regions share the original textarea's offsets, IME and provenance log.
+const paperInput=body.closest('.paperInput'),inlinePaper=courseEl('div',undefined,paperInput);
+inlinePaper.id='inlinePaper';inlinePaper.hidden=true;
+const textMode=courseEl('button','글 전체 편집',$('tools'));
+textMode.type='button';textMode.hidden=true;textMode.title='그림과 표를 위치 표시로 바꾸고 여러 문단을 한 번에 선택합니다.';
+let inlineId='',plainMode=false,regions=[],blocks=[],syncingSelection=false;
+textMode.onclick=()=>{plainMode=!plainMode;updateFigures();body.focus()};
+const nativeRange=body.setSelectionRange.bind(body),nativeFocus=body.focus.bind(body),nativeSelect=body.select.bind(body);
+body.select=()=>{
+ if(!inlinePaper.hidden){plainMode=true;updateFigures();nativeFocus()}
+ nativeSelect();
 };
+function selectRegion(focus,options){
+ if(inlinePaper.hidden||syncingSelection)return;
+ const a=body.selectionStart,b=body.selectionEnd;
+ const part=regions.find(r=>a>=r.start&&b<=r.start+r.field.value.length);
+ if(!part)return;
+ syncingSelection=true;
+ try{
+  if(focus)part.field.focus(options);
+  part.field.setSelectionRange(a-part.start,b-part.start,body.selectionDirection);
+ }finally{syncingSelection=false}
+}
+body.focus=options=>inlinePaper.hidden?nativeFocus(options):selectRegion(true,options);
+body.setSelectionRange=(...args)=>{
+ nativeRange(...args);
+ selectRegion(inlinePaper.contains(document.activeElement));
+};
+function makeRegion(){
+ const wrap=courseEl('div',undefined,inlinePaper);wrap.className='writingRegion';
+ const ink=courseEl('div',undefined,wrap);ink.setAttribute('aria-hidden','true');
+ const field=courseEl('textarea',undefined,wrap);field.rows=1;field.setAttribute('aria-label','원고 본문 '+(regions.length+1));
+ const r={field,ink,start:0};
+ function mirror(){
+  if(syncingSelection||document.activeElement!==field||inlinePaper.hidden)return;
+  nativeRange(r.start+field.selectionStart,r.start+field.selectionEnd,field.selectionDirection);
+ }
+ field.onfocus=()=>{symbolTarget=body;mirror()};
+ field.onselect=field.onkeyup=field.onmouseup=field.onblur=mirror;
+ field.addEventListener('selectionchange',mirror);
+ field.onbeforeinput=()=>{mirror();body.onbeforeinput()};
+ field.oncompositionstart=()=>{composing=true;wrap.classList.add('inComposition')};
+ field.oncompositionend=()=>{wrap.classList.remove('inComposition');body.oncompositionend()};
+ field.oninput=e=>{
+  if(field.readOnly||inlineId!==seat.value||!wrap.isConnected)return;
+  body.setRangeText(field.value,r.start,r.end,'end');mirror();body.oninput(e);
+ };
+ field.onkeydown=e=>{
+  if(e.isComposing||e.shiftKey||e.ctrlKey||e.metaKey||field.selectionStart!==field.selectionEnd)return;
+  const dir=e.key==='ArrowLeft'&&!field.selectionStart?-1:e.key==='ArrowRight'&&field.selectionEnd===field.value.length?1:0;
+  const next=regions[regions.indexOf(r)+dir];
+  if(dir&&next){e.preventDefault();next.field.focus();const at=dir<0?next.field.value.length:0;next.field.setSelectionRange(at,at);nativeRange(next.start+at,next.start+at)}
+ };
+ regions.push(r);return r;
+}
+function syncRegion(r,start,end,cited){
+ const value=draft.slice(start,end);r.start=start;r.end=end;
+ if(r.field.value!==value)r.field.value=value;
+ r.field.readOnly=teacher||locked||pos!==null;
+ r.ink.replaceChildren();
+ for(let i=start;i<end;){
+  const color=provenanceColor(provenance[i],cited);let j=i+1;
+  while(j<end&&provenanceColor(provenance[j],cited)===color)j++;
+  courseEl('span',draft.slice(i,j),r.ink).className='source-'+color;i=j;
+ }
+ r.ink.append('\u200b');
+}
+function makeBlock(hit,item,editable){
+ const fig=courseEl('figure',undefined,inlinePaper);
+ const b={fig,key:hit[0],at:hit.index,item,editable};blocks.push(b);
+ const kind=item.src?'그림':'표';
+ const number=blocks.filter(other=>!!other.item.src===!!item.src).length;
+ const controls=courseEl('div',undefined,fig);controls.className='figureControls';
+ courseEl('strong',kind+' '+number,controls);
+ const error=courseEl('div',undefined,fig);error.setAttribute('role','alert');
+ function save(field,patch){
+  if(!editable||teacher||locked||pos!==null||inlineId!==seat.value||!fig.isConnected)return;
+  const next={...b.item,...patch};
+  const result=storeFigure(kind,b.at,b.key,next,field.dataset.editKey===b.key,error);
+  if(!result)return false;
+  const old=b.key;b.item=next;b.key=result.token;field.dataset.editKey=b.key;
+  if(old!==b.key){
+   before=[b.at,b.at+old.length];body.setRangeText(b.key,...before,'end');record(kind+' 수정');
+  }
+  return true;
+ }
+ function bind(field,change){
+  field.onfocus=()=>{delete field.dataset.editKey;nativeRange(b.at+b.key.length,b.at+b.key.length)};
+  field.oninput=change;
+ }
+ if(editable){
+  if(item.src){
+   const width=courseEl('select',undefined,controls);width.setAttribute('aria-label','이미지 너비');
+   for(const n of [40,70,100])width.add(new Option(n+'%',n));
+   width.value=item.width;
+   width.onchange=()=>{if(save(width,{width:+width.value}))fig.querySelector('img').style.width=width.value+'%';else width.value=b.item.width};
+  }
+  courseEl('button',item.src?'이미지 교체':'행·열 편집',controls).onclick=()=>openFigure(kind,b.at,b.key);
+  courseEl('button','삭제',controls).onclick=()=>{
+   if(canInsertFigure()&&confirm((item.src?'그림을':'표를')+' 원고에서 삭제할까요?')){
+    before=[b.at,b.at+b.key.length];body.setRangeText('',...before,'end');record('삽입물 삭제');body.focus();
+   }
+  };
+ }
+ if(item.src){
+  const image=courseEl('img',undefined,fig);image.src=item.src;image.alt=item.caption||'그림';image.style.width=item.width+'%';
+  if(editable)image.onclick=()=>openFigure(kind,b.at,b.key);
+ }else{
+  const scroll=courseEl('div',undefined,fig);scroll.className='cellScroll';
+  const table=courseEl('table',undefined,scroll);table.style.minWidth=item.rows[0].length*88+'px';
+  item.rows.forEach((row,i)=>{
+   const tr=table.insertRow();
+   row.forEach((value,j)=>{
+    const cell=courseEl(i?'td':'th',undefined,tr);
+    if(!editable){cell.textContent=value;return}
+    const field=courseEl('textarea',undefined,cell);field.rows=1;field.maxLength=500;field.value=value;
+    field.setAttribute('aria-label',(i+1)+'행 '+(j+1)+'열');
+    field.onpaste=event=>{
+     const text=event.clipboardData?.getData('text/plain');
+     if(!text?.includes('\t'))return;
+     event.preventDefault();
+     const values=text.replace(/\r/g,'').replace(/\n$/,'').split('\n').map(line=>line.split('\t'));
+     const rows=b.item.rows.map(r=>r.slice());
+     if(i+values.length>rows.length||values.some((r,k)=>j+r.length>rows[i+k].length||r.some(v=>v.length>500))){
+      error.textContent='붙여넣을 범위가 큽니다. 행·열 편집에서 표를 늘리거나 각 칸을 500자 이내로 줄여 주세요.';return;
+     }
+     values.forEach((r,y)=>r.forEach((v,x)=>rows[i+y][j+x]=v));
+     if(save(field,{rows}))values.forEach((r,y)=>r.forEach((v,x)=>{
+      const target=table.rows[i+y].cells[j+x].firstElementChild;target.value=v;fitCell(target);
+     }));
+    };
+    bind(field,()=>{
+     const rows=b.item.rows.map(r=>r.slice());rows[i][j]=field.value;
+     if(!save(field,{rows}))field.value=b.item.rows[i][j];
+     fitCell(field);
+    });
+   });
+  });
+ }
+ if(editable){
+  const cap=courseEl('input',undefined,fig);cap.maxLength=160;cap.value=item.caption;
+  cap.placeholder=kind+' 설명이나 출처 입력';cap.setAttribute('aria-label',kind+' 설명');
+  bind(cap,()=>{if(!save(cap,{caption:cap.value}))cap.value=b.item.caption;else if(item.src)fig.querySelector('img').alt=cap.value||'그림'});
+ }else if(item.caption)courseEl('figcaption',item.caption,fig);
+ return b;
+}
+function fitCell(field){field.style.height='auto';field.style.height=Math.max(38,field.scrollHeight+2)+'px'}
+function fitTables(){inlinePaper.querySelectorAll('td textarea,th textarea').forEach(fitCell)}
+let paperWidth;
+new ResizeObserver(()=>{if(paperWidth!==inlinePaper.clientWidth){paperWidth=inlinePaper.clientWidth;fitTables()}}).observe(inlinePaper);
+function updateFigures(){
+ const layout=get('layout'),switched=inlineId!==seat.value;
+ if(switched){inlineId=seat.value;plainMode=false}
+ const hits=history[0]?.sheet||!layout?.[2]?.media?[]:Array.from(draft.matchAll(figurePattern)).filter(h=>figureData(h[0],layout));
+ textMode.hidden=!hits.length||teacher;
+ if(!hits.length)plainMode=false;
+ textMode.textContent=plainMode?'그림·표 펼치기':'글 전체 편집';
+ inlinePaper.hidden=!hits.length||plainMode;
+ paperInput.classList.toggle('hasFigures',!inlinePaper.hidden);
+ if(inlinePaper.hidden){regions=[];blocks=[];inlinePaper.replaceChildren();return}
+ inlinePaper.style.fontSize=body.style.fontSize;inlinePaper.style.textAlign=body.style.textAlign;
+ const editable=!teacher&&!locked&&pos===null;
+ const rebuild=switched||blocks.length!==hits.length||hits.some((h,i)=>blocks[i].key!==h[0]||blocks[i].item!==layout[2].media[h[0]]||blocks[i].editable!==editable);
+ if(rebuild){regions=[];blocks=[];inlinePaper.replaceChildren()}
+ const cited=new Set([...draft.matchAll(/〔(\d+)〕/g)].map(m=>Number(m[1])));
+ let start=0;
+ hits.forEach((hit,i)=>{
+  syncRegion(regions[i]||makeRegion(),start,hit.index,cited);
+  const block=blocks[i]||makeBlock(hit,layout[2].media[hit[0]],editable);
+  block.at=hit.index;start=hit.index+hit[0].length;
+ });
+ syncRegion(regions[hits.length]||makeRegion(),start,draft.length,cited);
+ if(rebuild)fitTables();
+}
+$('tools').append(textMode);
+const drawBeforeFigures=draw,formatBeforeFigures=applyFormat;
+draw=function(){drawBeforeFigures();updateFigures()};
+applyFormat=function(){formatBeforeFigures();updateFigures()};
 const figureDialog=document.createElement('dialog');
 figureDialog.id='figureDialog';figureDialog.setAttribute('aria-labelledby','figureTitle');
 figureDialog.innerHTML='<h2 id="figureTitle"></h2><div id="imageFields"><label>그림 파일 <input type="file" id="imageFile" accept="image/jpeg,image/png,image/webp"></label><small>JPG · PNG · WebP, 최대 10MB. 저장할 때 크기를 줄입니다.</small><label>너비 <select id="imageWidth"><option value="40">40%</option><option value="70">70%</option><option value="100">100%</option></select></label><img id="imageSample" alt="선택한 그림"></div><div id="tableFields"><label>행 <select id="tableRows"></select></label> <label>열 <select id="tableCols"></select></label><p>첫 행은 제목입니다. 엑셀에서 복사한 셀도 붙여넣을 수 있습니다.</p><div id="tableGrid"></div></div><label>설명 <input id="figureCaption" maxlength="160" placeholder="제목이나 출처 (선택)"></label><p id="figureError" role="alert"></p><footer><button id="cancelFigure">취소</button><button id="saveFigure">넣기</button></footer>';
@@ -137,12 +282,23 @@ $('imageFile').onchange=async()=>{
 $('saveFigure').onclick=()=>{
  const {kind,at,key,paper,text,image,cells}=figureEdit,err=$('figureError');
  if(!canInsertFigure()||seat.value!==paper||draft!==text||body.value!==text){err.textContent='원고가 바뀌었습니다. 다시 열어 주세요.';return}
- const layout=get('layout'),caption=$('figureCaption').value.trim();
+ const caption=$('figureCaption').value.trim();
  if(kind==='그림'&&!image){err.textContent='이미지를 선택하세요.';return}
  const item=kind==='그림'?{...image,width:+$('imageWidth').value,caption}:{rows:cells.slice(0,+$('tableRows').value).map(r=>r.slice(0,+$('tableCols').value)),caption};
+ const result=storeFigure(kind,at,key,item,false,err);
+ if(!result)return;
+ const {token}=result;
+ plainMode=false;before=[at,at+(key?.length||0)];body.setRangeText(token,...before,'end');record(kind+(key?' 수정':' 삽입'));figureDialog.close();
+ const block=blocks.find(b=>b.at===at);
+ if(block){body.focus({preventScroll:true});block.fig.scrollIntoView({block:'center'})}
+};
+function storeFigure(kind,at,key,item,reuse,err){
+ const layout=get('layout'),text=draft;
+ err.textContent='';
  const media={...layout[2]?.media};
- if(key&&JSON.stringify(item)===JSON.stringify(media[key])){figureDialog.close();return}
- let n=1,token;do{token='【'+kind+' '+n+++'】'}while(media[token]||draft.includes(token));
+ if(!reuse&&key&&JSON.stringify(item)===JSON.stringify(media[key])){figureDialog.close();return}
+ let n=1,token=key;
+ if(!reuse){do{token='【'+kind+' '+n+++'】'}while(media[token]||draft.includes(token))}
  media[token]=item;
  const next=[layout[0]||'left',layout[1]||18,{...layout[2],media}];
  const size=()=>new TextEncoder().encode(JSON.stringify(next)).length;
@@ -150,9 +306,8 @@ $('saveFigure').onclick=()=>{
  if(size()>600000)next[2].media=visibleLayout(next,after)[2].media;
  if(size()>600000){err.textContent='원고당 그림과 표 저장 한도(약 600KB)를 넘었습니다. 이미지 크기나 개수를 줄여 주세요.';return}
  if(!put('layout',next))return;
- before=[at,end];body.setRangeText(token,at,end,'end');figurePanel.open=true;record(kind+(key?' 수정':' 삽입'));if(previewTimer)updateFigures();figureDialog.close();
- (figurePanel.querySelector('figure[data-offset="'+at+'"]')||figurePanel).scrollIntoView({block:'center'});
-};
+ return {token};
+}
 
 
 function figureWord(lines,esc,half,files,rels){
@@ -163,7 +318,7 @@ function figureWord(lines,esc,half,files,rels){
   if(m.rows){
    const borders=['top','bottom','left','right','insideH','insideV'].map(k=>'<w:'+k+' w:val="single" w:sz="6" w:color="839DA7"/>').join('');
    const grid=m.rows[0].map(()=>'<w:gridCol w:w="'+Math.floor(8500/m.rows[0].length)+'"/>').join('');
-   return '<w:tbl><w:tblPr><w:tblBorders>'+borders+'</w:tblBorders></w:tblPr><w:tblGrid>'+grid+'</w:tblGrid>'+m.rows.map(row=>'<w:tr>'+row.map(v=>'<w:tc>'+para(v)+'</w:tc>').join('')+'</w:tr>').join('')+'</w:tbl>'+label;
+   return '<w:tbl><w:tblPr><w:tblBorders>'+borders+'</w:tblBorders></w:tblPr><w:tblGrid>'+grid+'</w:tblGrid>'+m.rows.map(row=>'<w:tr>'+row.map(v=>'<w:tc>'+v.split('\n').map(para).join('')+'</w:tc>').join('')+'</w:tr>').join('')+'</w:tbl>'+label;
   }
   const id=rels.length+1,name='media/image'+id+'.jpg',ns='http://schemas.openxmlformats.org/drawingml/2006/';
   const cx=Math.round(Math.min(52000*m.width,7400000/m.ratio)),extent=' cx="'+cx+'" cy="'+Math.round(cx*m.ratio)+'"';
