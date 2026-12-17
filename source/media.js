@@ -579,29 +579,104 @@ function storeFigure(kind,at,key,item,reuse,err){
 }
 
 
-function figureWord(lines,esc,half,files,rels){
- const layout=get('layout');
- const para=v=>'<w:p><w:pPr><w:jc w:val="'+$('align').value+'"/></w:pPr><w:r><w:rPr><w:sz w:val="'+half+'"/></w:rPr><w:t xml:space="preserve">'+esc(v)+'</w:t></w:r></w:p>';
- function block(key,m){
-  const label=para(key+' '+m.caption);
-  if(m.rows){
-   const borders=['top','bottom','left','right','insideH','insideV'].map(k=>'<w:'+k+' w:val="single" w:sz="6" w:color="839DA7"/>').join('');
-   const grid=m.rows[0].map(()=>'<w:gridCol w:w="'+Math.floor(85*mediaWidth(m)/m.rows[0].length)+'"/>').join('');
-   return '<w:tbl><w:tblPr><w:tblW w:w="'+(50*mediaWidth(m))+'" w:type="pct"/><w:jc w:val="center"/><w:tblBorders>'+borders+'</w:tblBorders></w:tblPr><w:tblGrid>'+grid+'</w:tblGrid>'+m.rows.map(row=>'<w:tr>'+row.map(v=>'<w:tc>'+v.split('\n').map(para).join('')+'</w:tc>').join('')+'</w:tr>').join('')+'</w:tbl>'+label;
+// DOCX page geometry follows the editor's A4 guide (22 mm margins).
+const wordPage={width:11906,height:16838,margin:1247};
+function mediaSection(){
+ const {width,height,margin}=wordPage;
+ return '<w:sectPr><w:pgSz w:w="'+width+'" w:h="'+height+'"/><w:pgMar w:top="'+margin+'" w:right="'+margin+'" w:bottom="'+margin+'" w:left="'+margin+'" w:header="600" w:footer="600" w:gutter="0"/></w:sectPr>';
+}
+function figureWord(lines,esc,half,files,rels,rich){
+ const layout=get('layout'),align=$('align').value;
+ const width=wordPage.width-2*wordPage.margin,height=wordPage.height-2*wordPage.margin;
+ const unit=rich?Math.min(15,width/(inlinePaper.clientWidth||paperInput.clientWidth||1)):15,px=n=>Math.round(n*unit);
+ const size=Math.round(half*unit/15),leading=Math.round(half*unit*1.9/1.5);
+ const fonts='<w:rFonts w:ascii="Batang" w:hAnsi="Batang" w:eastAsia="바탕"/>';
+ let depth=0;
+ function paragraph(value,draw='',font=size,line=leading,alignment=align,bold=false,after=0){
+  const spacing=rich?'<w:snapToGrid w:val="0"/><w:spacing w:before="0" w:after="'+after+'" w:line="'+line+'" w:lineRule="exact"/>':'';
+  return '<w:p><w:pPr>'+spacing+'<w:jc w:val="'+alignment+'"/></w:pPr>'+draw+'<w:r><w:rPr>'+(rich?fonts:'')+(bold?'<w:b/>':'')+'<w:sz w:val="'+font+'"/></w:rPr><w:t xml:space="preserve">'+esc(value)+'</w:t></w:r></w:p>';
+ }
+ function geometry(m){
+  const p=placement(m),w=Math.round(width*mediaWidth(m)/100);
+  return {w,x:Math.round(width*p.left/100),y:px(p.top),wrap:p.wrap,side:p.side};
+ }
+ function table(m){
+  const {w,x,y,wrap,side}=geometry(m),cols=m.rows[0].length;
+  // Word tables have no wrap-side selector. Exclude the strip between the
+  // table and the nearer margin so text uses the same side as in the editor.
+  const left=wrap&&side==='right'?px(16):x,right=wrap&&side==='left'?px(16):width-x-w;
+  const floating=wrap||y>0;
+  if(floating){
+   const rowHeight=m.rows.reduce((total,row)=>total+px(14+24*Math.max(1,...row.map(v=>v.split('\n').length))),0);
+   depth=y+rowHeight+px(m.caption?47:12);
   }
-  const id=rels.length+1,name='media/image'+id+'.jpg',ns='http://schemas.openxmlformats.org/drawingml/2006/';
-  const cx=Math.round(Math.min(52000*m.width,7400000/m.ratio)),extent=' cx="'+cx+'" cy="'+Math.round(cx*m.ratio)+'"';
+  const position=floating?'<w:tblpPr w:leftFromText="'+left+'" w:rightFromText="'+right+'" w:topFromText="0" w:bottomFromText="'+px(12)+'" w:vertAnchor="text" w:horzAnchor="text" w:tblpX="'+x+'" w:tblpY="'+Math.min(y,height-px(40))+'"/><w:tblOverlap w:val="never"/>':'';
+  const indent=floating?'':'<w:tblInd w:w="'+x+'" w:type="dxa"/>';
+  const borders=['top','bottom','left','right','insideH','insideV'].map(k=>'<w:'+k+' w:val="single" w:sz="6" w:color="B5C8CC"/>').join('');
+  const sizes=Array.from({length:cols},(_,j)=>Math.round(w*(j+1)/cols)-Math.round(w*j/cols));
+  const grid=sizes.map(n=>'<w:gridCol w:w="'+n+'"/>').join('');
+  const pad=['top','left','bottom','right'].map(k=>'<w:'+k+' w:w="'+Math.min(px(7),Math.floor(w/cols/6))+'" w:type="dxa"/>').join('');
+  const rows=m.rows.map((row,i)=>'<w:tr><w:trPr>'+(i?'':'<w:tblHeader/>')+'</w:trPr>'+row.map((v,j)=>'<w:tc><w:tcPr><w:tcW w:w="'+sizes[j]+'" w:type="dxa"/>'+(i?'':'<w:shd w:fill="EDF5F5"/>')+'</w:tcPr>'+v.split('\n').map(t=>paragraph(t,'',Math.round(1.5*unit),px(24),'left',i===0)).join('')+'</w:tc>').join('')+'</w:tr>').join('');
+  const caption=m.caption?'<w:tr><w:tc><w:tcPr><w:tcW w:w="'+w+'" w:type="dxa"/><w:gridSpan w:val="'+cols+'"/><w:tcBorders><w:left w:val="nil"/><w:bottom w:val="nil"/><w:right w:val="nil"/></w:tcBorders></w:tcPr>'+paragraph(m.caption,'',Math.round(1.3*unit),px(21),'center')+'</w:tc></w:tr>':'';
+  return '<w:tbl><w:tblPr>'+position+'<w:tblW w:w="'+w+'" w:type="dxa"/><w:jc w:val="left"/>'+indent+'<w:tblBorders>'+borders+'</w:tblBorders><w:tblLayout w:type="fixed"/><w:tblCellMar>'+pad+'</w:tblCellMar></w:tblPr><w:tblGrid>'+grid+'</w:tblGrid>'+rows+caption+'</w:tbl>';
+ }
+ let drawingId=0;
+ function picture(m){
+  const g=geometry(m),id=rels.length+1,name='media/image'+id+'.jpg',ns='http://schemas.openxmlformats.org/drawingml/2006/';
+  const capHeight=m.caption?px(24)*Math.max(1,Math.ceil(m.caption.length*px(13)/g.w)):0;
+  const w=Math.min(g.w,Math.max(1,Math.floor((height-capHeight-px(12))/m.ratio))),h=Math.max(1,Math.round(w*m.ratio));
+  const x=Math.round((width-w)*placement(m).align/100),y=Math.max(0,Math.min(g.y,height-h-capHeight-px(12)));
+  if(g.wrap||y)depth=y+h+capHeight+px(12);
+  const wrap=g.wrap?'<wp:wrapSquare wrapText="'+(g.side==='left'?'right':'left')+'"/>':'<wp:wrapTopAndBottom/>';
   files['word/'+name]=Uint8Array.from(atob(m.src.split(',')[1]),c=>c.charCodeAt(0));
   rels.push('<Relationship Id="rId'+id+'" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/image" Target="'+name+'"/>');
-  return '<w:p><w:r><w:drawing><wp:inline xmlns:wp="'+ns+'wordprocessingDrawing" xmlns:a="'+ns+'main" xmlns:pic="'+ns+'picture" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><wp:extent'+extent+'/><wp:docPr id="'+id+'" name="'+name+'"/><a:graphic><a:graphicData uri="'+ns+'picture"><pic:pic><pic:nvPicPr><pic:cNvPr id="'+id+'" name="'+name+'"/><pic:cNvPicPr/></pic:nvPicPr><pic:blipFill><a:blip r:embed="rId'+id+'"/><a:stretch><a:fillRect/></a:stretch></pic:blipFill><pic:spPr><a:xfrm><a:off x="0" y="0"/><a:ext'+extent+'/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></pic:spPr></pic:pic></a:graphicData></a:graphic></wp:inline></w:drawing></w:r></w:p>'+label;
+  // DrawingML uses EMUs, while section and table coordinates use twips.
+  function anchor(top,tall,graphic){
+   const n=++drawingId,extent=' cx="'+w*635+'" cy="'+tall*635+'"';
+   return '<w:r><w:drawing><wp:anchor xmlns:wp="'+ns+'wordprocessingDrawing" xmlns:a="'+ns+'main" xmlns:pic="'+ns+'picture" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships" distT="0" distB="'+px(12)*635+'" distL="'+px(16)*635+'" distR="'+px(16)*635+'" simplePos="0" relativeHeight="'+(251658240+n)+'" behindDoc="0" locked="0" layoutInCell="1" allowOverlap="0"><wp:simplePos x="0" y="0"/><wp:positionH relativeFrom="column"><wp:posOffset>'+x*635+'</wp:posOffset></wp:positionH><wp:positionV relativeFrom="paragraph"><wp:posOffset>'+top*635+'</wp:posOffset></wp:positionV><wp:extent'+extent+'/>'+wrap+'<wp:docPr id="'+n+'" name="Figure '+n+'"/><a:graphic>'+graphic(extent)+'</a:graphic></wp:anchor></w:drawing></w:r>';
+  }
+  const shape=extent=>'<a:xfrm><a:off x="0" y="0"/><a:ext'+extent+'/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom>';
+  const image=anchor(y,h,extent=>'<a:graphicData uri="'+ns+'picture"><pic:pic><pic:nvPicPr><pic:cNvPr id="'+id+'" name="'+name+'"/><pic:cNvPicPr><a:picLocks noChangeAspect="1"/></pic:cNvPicPr></pic:nvPicPr><pic:blipFill><a:blip r:embed="rId'+id+'"/><a:stretch><a:fillRect/></a:stretch></pic:blipFill><pic:spPr>'+shape(extent)+'</pic:spPr></pic:pic></a:graphicData>');
+  if(!m.caption)return image;
+  const wps='http://schemas.microsoft.com/office/word/2010/wordprocessingShape';
+  return image+anchor(y+h,capHeight,extent=>'<a:graphicData uri="'+wps+'"><wps:wsp xmlns:wps="'+wps+'"><wps:cNvSpPr txBox="1"/><wps:spPr>'+shape(extent)+'<a:noFill/><a:ln><a:noFill/></a:ln></wps:spPr><wps:txbx><w:txbxContent>'+paragraph(m.caption,'',Math.round(1.3*unit),px(21),'center')+'</w:txbxContent></wps:txbx><wps:bodyPr lIns="0" rIns="0" tIns="0" bIns="0"><a:spAutoFit/></wps:bodyPr></wps:wsp></a:graphicData>');
  }
- return lines.map(line=>{
-  let out='',at=0;
+ // Each marker begins an editor region. Keep the following text in its
+ // anchor paragraph, and reserve any unfilled height before the next block.
+ const parts=[],runs=[];
+ let draw='',index=-1;
+ function finishRegion(next){
+  if(!runs.length)return;
+  let extra=0;
+  if(next&&depth){
+   // Estimate a lower bound even when the editor is in text-only mode.
+   let count=runs.reduce((total,row)=>{
+    const length=Array.from(row).reduce((sum,c)=>sum+(c.charCodeAt(0)<128 ? .42 : 1),0);
+    return total+Math.max(1,Math.ceil(length*size*10/width));
+   },0);
+   const b=blocks[index],region=regions[index+1];
+   if(b&&region&&b.fig.offsetHeight&&region.field.value===runs.join('\n')){
+    if(b.item.rows)depth=Math.max(depth,px(placement(b.item).top+b.fig.offsetHeight+12));
+    const range=document.createRange();range.selectNodeContents(region.ink);
+    const tops=new Set(Array.from(range.getClientRects(),r=>Math.round(r.top)));
+    count=Math.max(count,tops.size);
+   }
+   extra=Math.min(height,Math.max(0,depth-leading*count));
+  }
+  runs.forEach((v,i)=>parts.push(paragraph(v,i?'':draw,size,leading,align,false,i===runs.length-1?extra:0)));
+  runs.length=0;draw='';depth=0;
+ }
+ for(const line of lines){
+  let at=0;
   for(const hit of line.matchAll(figurePattern)){
    const m=figureData(hit[0],layout);if(!m)continue;
-   if(hit.index>at)out+=para(line.slice(at,hit.index));
-   out+=block(hit[0],m);at=hit.index+hit[0].length;
+   if(hit.index>at||at)runs.push(line.slice(at,hit.index));
+   finishRegion(true);index++;
+   if(m.rows)parts.push(table(m));else draw=picture(m);
+   at=hit.index+hit[0].length;
   }
-  return out+(at===line.length&&out?'':para(line.slice(at)));
- }).join('');
+  runs.push(line.slice(at));
+ }
+ finishRegion(false);
+ return parts.join('');
 }

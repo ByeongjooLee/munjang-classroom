@@ -105,11 +105,33 @@ assert.equal(jpeg.readUInt16BE(0),0xffd8);assert.equal((await loadImage(jpeg)).w
 const title=find('#manuscriptTitle');title.value='자료 원고';title.dispatchEvent(new w.Event('input'));
 const blob=w.wordFile([body.value]),doc=await blob.text();
 assert(Buffer.from(await blob.arrayBuffer()).includes(jpeg));
-if(process.env.MEDIA_TEST_DOC)fs.writeFileSync(process.env.MEDIA_TEST_DOC,Buffer.from(await blob.arrayBuffer()));
+assert(doc.includes('<wp:wrapSquare wrapText="left"/>')&&doc.includes('<wp:positionH relativeFrom="column"><wp:posOffset>2390775</wp:posOffset>'));
+const example=w.visibleLayout(w.eval("get('layout')"),body.value);
+const photo=example[2].media['【그림 4】'],grid=example[2].media['【표 4】'];
+const sampleText='창가의 빈자리를 보았다. 의자 하나만 책상에서 반 뼘쯤 물러나 있었다. 누군가 일어났다고 쓰려다가 지웠다. 그림자가 길게 늘어졌다. 다시 보니 가장 눈에 띈 것은 햇빛이었다. ';
+const testLayout=['left',18,{media:{
+ '【그림 1】':{...photo,width:35,place:0,wrap:true,dropY:36,caption:'창가의 풍경'},
+ '【그림 2】':{...photo,width:30,place:65,wrap:false,dropY:0,caption:''},
+ '【표 1】':{...grid,width:43,place:90,wrap:true,dropY:25,caption:'두 문장의 비교'},
+ '【표 2】':{...grid,width:60,place:50,wrap:false,dropY:0,caption:''}
+}}];
+const oldLayout=w.eval("get('layout')");
+w.put('layout',testLayout);
+const placed=w.wordFile(['문장실 배치 확인','','【그림 1】'+sampleText.repeat(2),'','【표 1】'+sampleText.repeat(2),'','【그림 2】그림 아래의 문장','','【표 2】표 아래의 문장']);
+const adjacent=await w.wordFile(['【그림 1】【표 1】【그림 2】【표 2】다음 문장']).text();
+assert(adjacent.match(/w:after="[1-9]\d+"/g)?.length>=2);
+assert(!adjacent.includes('【그림 1】'));
+w.put('layout',oldLayout);
+const xml=await placed.text();
+assert(xml.includes('<wp:wrapTopAndBottom/>')&&xml.includes('wrapText="right"'));
+assert(xml.includes('<wp:posOffset>342900</wp:posOffset>'));
+assert(xml.includes('w:tblpX="4828" w:tblpY="375"')&&xml.includes('<w:tblLayout w:type="fixed"/>'));
+assert(xml.includes('w:pgSz w:w="11906" w:h="16838"'));
+if(process.env.MEDIA_TEST_DOC)fs.writeFileSync(process.env.MEDIA_TEST_DOC,Buffer.from(await placed.arrayBuffer()));
 w.HTMLImageElement.prototype.decode=async function(){await loadImage(this.src)};
 let printed=false;w.print=()=>{printed=true;assert(find('#printPaper img'));assert.equal(find('#printPaper table').style.width,'70%')};
 find('#fileFormat').value='pdf';await find('#downloadPaper').onclick();assert(printed);
-assert(doc.includes('w:w="3500"')&&doc.includes('<w:tbl>')&&doc.includes('word/media/image1.jpg')&&doc.includes('<w:drawing>'));
+assert(doc.includes('<w:tblW w:w="6588"')&&doc.includes('<w:tbl>')&&doc.includes('word/media/image1.jpg')&&doc.includes('<w:drawing>'));
 await pause();await w.tick();await w.tick();const data=w.sessionStorage.getItem(key),saved=body.value;w.close();
 w=render('teacher',data);await pause();
 find('#tiled0').click();await pause();
