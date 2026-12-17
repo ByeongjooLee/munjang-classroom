@@ -1,3 +1,10 @@
+// A shared copy must not expose deleted figures retained for undo and replay.
+function visibleLayout(layout,text){
+ if(!layout?.[2]?.media)return layout;
+ const keys=new Set(text.match(/【(?:그림|표) \d+】/g)||[]);
+ const media=Object.fromEntries(Object.entries(layout[2].media).filter(([key])=>keys.has(key)));
+ return [layout[0],layout[1],{...layout[2],media},...layout.slice(3)];
+}
 function peerItems(review){
  if(!review)return [];
  if(Array.isArray(review.items))return review.items.map(v=>({...v}));
@@ -48,7 +55,7 @@ async function directPeerApi(x,s,db){
   const edits=JSON.parse(doc.data),notes={};let text='';for(const e of edits){text=text.slice(0,e.at)+e.add+text.slice(e.at+e.del);if(e.note)notes[e.note.id]=e.note.text;}
   if(!text.trim())deny(400,'빈 원고는 보낼 수 없습니다.');
   const layout=JSON.parse(layoutDoc?.data||'[]'),title=String(layout[2]?.title||'제목 없는 글').slice(0,200);
-  const snapshot=JSON.stringify({text,notes,layout,revision:doc.rev,step:edits.length});
+  const snapshot=JSON.stringify({text,notes,layout:visibleLayout(layout,text),revision:doc.rev,step:edits.length});
   await db.run('INSERT OR IGNORE INTO direct_peer_requests(id,room,owner,reviewer,paper,revision,layout_rev,title,snapshot,created) VALUES(?,?,?,?,?,?,?,?,?,?)',id,s.room,s.id,reviewer,paper,x.revision,x.layoutRev,title,snapshot,Date.now());
   const saved=await db.get('SELECT * FROM direct_peer_requests WHERE id=? OR (paper=? AND reviewer=? AND revision=? AND layout_rev=? AND canceled=0) ORDER BY created LIMIT 1',id,paper,reviewer,x.revision,x.layoutRev);
   if(!matches(saved))deny(409,'요청을 확인하고 다시 시도하세요.');return {id:saved.id};
@@ -75,4 +82,4 @@ async function directPeerApi(x,s,db){
  const result=await db.run('UPDATE direct_peer_requests SET quote=?,feedback=?,completed=?,rev=rev+1 WHERE id=? AND rev=? AND canceled=0',quote,feedback,Date.now(),row.id,x.rev);
  if(!(result.meta?.changes??result.changes))deny(409,'첨삭이 변경되었거나 요청이 취소되었습니다. 다시 열어 주세요.');return {rev:x.rev+1};
 }
-module.exports={directPeerSchema,directPeerApi,peerItems,packPeerItems};
+module.exports={directPeerSchema,directPeerApi,peerItems,packPeerItems,visibleLayout};

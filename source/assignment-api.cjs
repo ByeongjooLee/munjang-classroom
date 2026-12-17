@@ -1,5 +1,5 @@
 const {deriveSchema,deriveManuscript}=require('./derive-manuscript-api.cjs');
-const {directPeerSchema,directPeerApi,peerItems,packPeerItems}=require('./direct-peer-api.cjs');
+const {directPeerSchema,directPeerApi,peerItems,packPeerItems,visibleLayout}=require('./direct-peer-api.cjs');
 const {validSheet,sheetAnswers}=require('./sheet.cjs');
 const assignmentSchema = [
  'CREATE TABLE IF NOT EXISTS assignment_forms(assignment TEXT PRIMARY KEY,data TEXT NOT NULL)',
@@ -212,7 +212,7 @@ async function assignmentApi(x,s,db) {
  const layout=JSON.parse((await db.get("SELECT data FROM docs WHERE id=? AND kind='layout'",link.paper))?.data||'[]');
  const answers=a.sheetData?sheetAnswers(edits,text):undefined;
  if(answers&&!answers.some(v=>v.trim()))deny(400,'답변을 작성하세요.');
- const snapshot=JSON.stringify({text,notes,layout,step:edits.length,revision:doc.rev,answers});
+ const snapshot=JSON.stringify({text,notes,layout:visibleLayout(layout,text),step:edits.length,revision:doc.rev,answers});
  const now=Date.now();
  await db.run('INSERT OR IGNORE INTO submissions(id,assignment,owner,paper,kind,snapshot,created,late) VALUES(?,?,?,?,?,?,?,?)',id,a.id,s.id,link.paper,x.kind,snapshot,now,a.due&&now>a.due?1:0);
  // A retried request must never expose or claim another student's submission.

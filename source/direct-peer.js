@@ -28,7 +28,7 @@ async function showDirectPeers(){
 async function openDirectReview(id){
  const r=await api('course',{action:'directRead',id}),root=$('directContent');root.replaceChildren();directButton(root,'요청 목록으로',showDirectPeers);courseEl('h3',r.title,root);courseEl('p',r.ownerName+' → '+r.reviewerName+' · '+directStatus(r)+' · '+courseTime(r.created),root);
  courseEl('p','보낸 시점의 원고입니다. 본문은 읽기 전용이며 원본을 직접 수정하지 않습니다.',root);
- const label=courseEl('label','첨삭 요청 원고',root),body=courseEl('textarea',undefined,label);body.setAttribute('aria-label','첨삭 요청 원고');body.value=[...manuscriptHeading(r.snapshot.layout),'',r.snapshot.text].join('\n');body.readOnly=true;body.rows=12;body.style.width='100%';
+ const label=courseEl('label','첨삭 요청 원고',root),body=courseEl('textarea',undefined,label);body.setAttribute('aria-label','첨삭 요청 원고');body.value=[...manuscriptHeading(r.snapshot.layout),'',r.snapshot.text].join('\n');body.readOnly=true;body.rows=12;body.style.width='100%';showMediaCopy(root,r.snapshot);
  const ids=[...new Set([...r.snapshot.text.matchAll(/〔(\d+)〕/g)].map(m=>m[1]))];courseEl('p',ids.map(n=>'〔'+n+'〕 '+(r.snapshot.notes[n]||'출처 미등록')).join('\n'),root).style.whiteSpace='pre-wrap';
  const canWrite=!teacher&&r.reviewer===state.id&&!r.canceled;
  renderPeerComments({parent:root,body,text:r.snapshot.text,review:r,editable:canWrite,onSave:async items=>{const result=await api('course',{action:'directSave',id:r.id,items,rev:r.rev});r.rev=result.rev;}});
@@ -58,7 +58,7 @@ setInterval(refreshDirectNotifications,4000);document.addEventListener('visibili
 const directDemoCourse=demoCourse;demoCourse=function(x,d,admin){if(x.action?.startsWith('direct'))return demoDirectPeer(x,d,admin);return directDemoCourse(x,d,admin)};
 function demoDirectPeer(x,d,admin){
  const uid='d0',save=()=>sessionStorage.setItem('munjang-example-v3',JSON.stringify(d));
- const snapshot=paper=>{const doc=d.docs.find(v=>v.id===paper&&v.kind==='edits'),events=doc?.data||[],notes={};for(const e of events)if(e.note)notes[e.note.id]=e.note.text;return {text:revisionText(events,events.length),notes,layout:structuredClone(d.docs.find(v=>v.id===paper&&v.kind==='layout')?.data||[]),revision:doc?.rev||0,step:events.length};};
+ const snapshot=paper=>{const doc=d.docs.find(v=>v.id===paper&&v.kind==='edits'),events=doc?.data||[],notes={};for(const e of events)if(e.note)notes[e.note.id]=e.note.text;const text=revisionText(events,events.length);return {text,notes,layout:visibleLayout(structuredClone(d.docs.find(v=>v.id===paper&&v.kind==='layout')?.data||[]),text),revision:doc?.rev||0,step:events.length};};
  if(!d.directRequests){d.directRequests=[];for(const [owner,reviewer,completed] of [['d1','d0',0],['d0','d2',Date.now()]]){const snap=snapshot(owner);if(!d.members.some(m=>m.id===owner)||!d.members.some(m=>m.id===reviewer)||!snap.text)continue;d.directRequests.push({id:'demo-direct-'+owner,owner,reviewer,paper:owner,revision:snap.revision,layout_rev:0,snapshot:snap,title:snap.layout[2]?.title||'체험 원고',created:Date.now()-60000,canceled:0,completed,quote:'',feedback:completed?'장면이 잘 떠오릅니다. 마지막 문장에 관찰한 내용을 한 가지 더 넣어 보면 좋겠습니다.':'',rev:completed?1:0});}save();}
  d.directSeen??={};
  if(x.action==='directReflections'){

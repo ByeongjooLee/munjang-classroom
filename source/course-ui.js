@@ -133,7 +133,7 @@ async function openPeerReview(a,task){
  const root=$('submissionContent');root.replaceChildren();$('submissionTitle').textContent=a.title+' · '+task.ownerName+'의 '+courseKind(task.kind);
  courseEl('p','제출: '+courseTime(result.created)+' · 첨삭자: '+task.reviewerName,root);
  renderRubricTable(result.rubric||defaultCourseRubric,root);
- const label=courseEl('label','배정된 제출본 (읽기 전용)',root),body=courseEl('textarea',undefined,label);body.value=[...manuscriptHeading(result.snapshot.layout),'',result.snapshot.text].join('\n');body.readOnly=true;body.rows=12;body.style.width='100%';
+ const label=courseEl('label','배정된 제출본 (읽기 전용)',root),body=courseEl('textarea',undefined,label);body.value=[...manuscriptHeading(result.snapshot.layout),'',result.snapshot.text].join('\n');body.readOnly=true;body.rows=12;body.style.width='100%';showMediaCopy(root,result.snapshot);
  const ids=[...new Set([...result.snapshot.text.matchAll(/〔(\d+)〕/g)].map(m=>m[1]))];courseEl('p',ids.map(id=>'〔'+id+'〕 '+(result.snapshot.notes[id]||'출처 미등록')).join('\n'),root).className='courseText';
  renderPeerComments({parent:root,body,text:result.snapshot.text,review:result.review,editable:!teacher,onSave:async items=>{await api('course',{action:'peerSave',assignment:a.id,submission:task.submission,items});await showCourse();}});
  if(!$('submissionDialog').open)$('submissionDialog').showModal();
@@ -165,7 +165,7 @@ async function showSubmissionVersions(a,name,versions){
   for(let i=0;i<2;i++){
    const previous=bodies[i].parentElement.querySelector('details');if(previous)previous.remove();
    if(a.sheetData&&results[i].snapshot.answers)showSheetSnapshot(bodies[i].parentElement,JSON.parse(a.sheetData),results[i].snapshot.answers);
-   const snapshot=results[i].snapshot,ids=[...new Set([...snapshot.text.matchAll(/〔(\d+)〕/g)].map(m=>m[1]))];notes[i].textContent=[...manuscriptHeading(snapshot.layout),'',...ids.map(id=>'〔'+id+'〕 '+(snapshot.notes[id]||'출처 미등록'))].join('\n');
+   showMediaCopy(bodies[i].parentElement,results[i].snapshot);const snapshot=results[i].snapshot,ids=[...new Set([...snapshot.text.matchAll(/〔(\d+)〕/g)].map(m=>m[1]))];notes[i].textContent=[...manuscriptHeading(snapshot.layout),'',...ids.map(id=>'〔'+id+'〕 '+(snapshot.notes[id]||'출처 미등록'))].join('\n');
   }
   summary.textContent=difference+' 저장된 제출본은 읽기 전용입니다.';
  }catch(e){if(seq===generation)summary.textContent=e.message}}
@@ -235,7 +235,7 @@ function demoCourse(x,d,admin){
   if(a.template&&text.replace(/\s|\[\[답변\]\]/g,'')===a.template.replace(/\s|\[\[답변\]\]/g,''))throw Error('양식에 답변을 입력한 뒤 제출하세요.');
   if(x.kind==='revision'&&!d.submissions.some(v=>v.assignment===a.id&&v.owner===uid&&v.kind==='draft'))throw Error('초고를 먼저 제출하세요.');
   for(const e of events)if(e.note)notes[e.note.id]=e.note.text;
-  const now=Date.now();d.submissions.push({id:x.requestId,assignment:a.id,owner:uid,paper:link.paper,kind:x.kind,created:now,late:a.due&&now>a.due?1:0,reviewed:0,snapshot:{text,notes,answers:a.sheetData?sheetAnswers(events,text):undefined,revision:doc.rev,step:events.length,layout:structuredClone(d.docs.find(v=>v.id===link.paper&&v.kind==='layout')?.data||[])}});save();return {id:x.requestId};
+  const now=Date.now();d.submissions.push({id:x.requestId,assignment:a.id,owner:uid,paper:link.paper,kind:x.kind,created:now,late:a.due&&now>a.due?1:0,reviewed:0,snapshot:{text,notes,answers:a.sheetData?sheetAnswers(events,text):undefined,revision:doc.rev,step:events.length,layout:visibleLayout(structuredClone(d.docs.find(v=>v.id===link.paper&&v.kind==='layout')?.data||[]),text)}});save();return {id:x.requestId};
  }
  throw Error('요청을 확인하세요.');
 }

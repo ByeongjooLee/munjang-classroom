@@ -102,6 +102,14 @@ body.focusWriting{overflow:hidden}.focusWriting main article:first-of-type{posit
 
 
 
+
+
+
+
+
+
+
+
 /* BEGIN CLEAN INTERFACE */
 :root{--paper:#fff;--canvas:#f5f6f4;--text:#263b38;--muted:#6f7c78;--line:#dfe5e1;--accent:#245e50;--soft:#edf4f0}body{background:var(--canvas);color:var(--text);font:14px/1.6 'Malgun Gothic',sans-serif}button,select,input,textarea{font:inherit}button,select{border:1px solid var(--line);border-radius:8px;padding:8px 12px;color:var(--text);background:white}button:hover,summary:hover{background:var(--soft)}button:disabled{opacity:.5;cursor:default}button:focus-visible,summary:focus-visible,input:focus-visible,textarea:focus-visible,select:focus-visible{outline:3px solid #6b9d8e;outline-offset:3px}input,textarea{border:1px solid var(--line);border-radius:8px}button.active,#send,#markBtn,#enter{background:var(--accent);border-color:var(--accent);color:white}h1,h2,h3{letter-spacing:-.035em}h2{font-size:17px}small{color:var(--muted)}header.appHeader{padding:16px 3%;background:white;color:var(--text);border-bottom:1px solid var(--line);gap:20px;justify-content:flex-start}header strong{font:700 25px Batang,serif;letter-spacing:-.1em}header>span{color:var(--muted);font-size:13px}.headerActions{display:flex;gap:8px;align-items:center;margin-left:auto}#net{font-size:12px;max-width:250px;overflow-wrap:anywhere}#courseTab{background:var(--accent);color:white;border-color:var(--accent)}nav.paperBar{padding:12px 3%;gap:10px;background:var(--canvas);border-bottom:1px solid var(--line)}#identity{font-weight:400;font-size:12px;color:var(--muted);order:5;margin-left:auto}#seat{max-width: min(410px,70vw);background:white}.uiMenu{position:relative;display:inline-block}.uiMenu>summary{list-style:none;cursor:pointer;border:1px solid var(--line);border-radius:8px;padding:8px 13px;background:white;white-space:nowrap}.uiMenu>summary::after{content:'⌄';margin-left:10px;color:var(--muted)}summary::-webkit-details-marker{display:none}.uiMenu>.uiMenuPanel{position:absolute;top:calc(100% + 8px);right:0;z-index:80;min-width:225px;padding:12px;background:white;border:1px solid var(--line);box-shadow:0 12px 35px #203c3620;border-radius:12px;display:flex;flex-direction:column;gap:8px}.uiMenu:not([open])>.uiMenuPanel{display:none}.uiMenuPanel label{display:flex;flex-direction:column;gap:6px}.workspaceTools{display:flex;flex-direction:column;gap:6px}.workspaceTools button{text-align:left}.paperBar #newPaper{font-weight:600}main{max-width:1460px;margin:auto;padding:28px 3%;gap:24px;grid-template-columns:minmax(0,860px) 290px;align-items:start}article{min-width:0;border:1px solid var(--line);border-radius:14px;padding:36px 40px;box-shadow:0 3px 14px #253a3304}article h1{font:700 28px/1.5 Batang,serif;margin:10px 0 8px}.paperIntro{font-size:13px;color:var(--muted);margin:0 0 24px}article>hr{border:0;border-top:1px solid var(--line);margin:24px 0}.paperDetails{margin:20px 0}.paperDetails>summary,.replayDetails>summary,.logDetails>summary,.guideDetails>summary,.colorDetails>summary{cursor:pointer;font-weight:600;font-size:13px;padding:10px 0;color:#49665d}.paperDetails>.uiMenuPanel{padding-top:8px}.manuscriptDetails{margin:0;border:0;background:var(--canvas);padding:18px}.manuscriptDetails legend{display:none}.manuscriptDetails label{font-size:12px;color:var(--muted)}.manuscriptDetails input,.manuscriptDetails textarea{background:white;color:var(--text)}.editorToolbar{margin:0 -8px 14px;padding:10px 8px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}#tools{display:flex;gap:6px;align-items:center;flex-wrap:wrap}.editorToolbar button,.editorToolbar summary{padding:6px 10px;font-size:13px}.editorToolbar .uiMenuPanel{left:0;right:auto}#body{outline:none!important;min-height:440px}.colorDetails{margin-top:16px}.colorDetails>summary{color:var(--muted);font-weight:400;font-size:12px}aside{border:1px solid var(--line);border-radius:14px;padding:22px;min-width:0}aside h2{margin-top:10px}#comments{color:#315a53;font-size:14px}#review>small{display:block;margin:14px 0}#msg{min-height:130px;margin:12px 0;resize:vertical}#send{width:100%}#bankPick{width:100%;margin:8px 0}#bankOpen{font-size:12px;border:0;background:transparent;color:var(--accent)}#feedbackSendStatus{font-size:12px;overflow-wrap:anywhere}.replayDetails{border-top:1px solid var(--line);margin-top:22px;padding-top:10px}.replayDetails .uiMenuPanel>h2{display:none}.replayDetails button{font-size:12px;margin:3px}#line{width:100%}#ev{font-size:12px;color:var(--muted)}.teacher-ui .marking main,.marking main{grid-template-columns:repeat(2,minmax(0,1fr))}.marking aside{grid-column:1/-1;max-width:none}.student-ui:not(.showFeedback) main{grid-template-columns:minmax(0,860px) 290px}.student-ui:not(.showFeedback) #correction{display:none}.student-ui:not(.showFeedback) aside{grid-column:auto}.teacher-ui #feedbackView{display:none}.teacher-ui .editorToolbar{display:none}#markTools>p{font-size:13px;color:var(--muted)}#markTools button{margin:3px}#correctionVersions{margin:18px 0;padding:12px;background:var(--soft);border-radius:8px;display:flex;gap:8px;flex-wrap:wrap;align-items:center}#correctionVersions button{font-size:12px}#markedCopy{min-height:440px}#roster{max-width:1500px;margin:auto;padding:24px 3%;gap:16px;grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}#roster button{height:215px;padding:18px;border:1px solid var(--line);border-radius:12px;gap:12px;background:white;box-shadow:0 3px 12px #20382e05}#roster b{font-size:13px;font-weight:600}#roster span{font:14px/1.9 Batang,serif;color:#53625c}#roster button.pastePending,#roster button.pastePending span{background:white;color:#6e3434}#roster button.pastePending{border:1px solid var(--line);border-top:3px solid #b96d67}#roster button.revisedPaste{border-left:3px solid #9271ae}#roster.compact{display:none}#stats{background:transparent;color:var(--muted);font-size:12px;max-width:1400px;margin:auto;padding:8px 3% 24px}#writingLog{max-width:1370px;border:1px solid var(--line);border-radius:12px;padding:14px 24px;margin:0 auto 32px}dialog{border:1px solid var(--line);border-radius:16px;padding:26px;box-shadow:0 24px 80px #162d3233;max-height:88dvh;overflow:auto}dialog::backdrop{background:#132e344d;backdrop-filter:blur(2px)}dialog h2{font-size:22px;margin:0 0 16px}dialog button{margin:3px}dialog label{font-size:13px}#courseContent section{border-color:var(--line);border-radius:12px}#courseContent th,#courseContent td{padding:12px}#courseContent th{background:var(--soft)}.focusWriting main article:first-of-type{inset:16px max(16px,calc((100vw - 1000px)/2));padding:32px 7%;border-radius:12px}.focusWriting .editorToolbar{display:block}.focusWriting .writingExit{margin-bottom:12px}.focusWriting .paperIntro{display:none}
 @media(max-width:900px){header.appHeader{gap:12px}header>span{display:none}.headerActions{gap:6px}#net{max-width:140px}main,.marking main,.student-ui:not(.showFeedback) main{grid-template-columns:1fr}aside,.student-ui:not(.showFeedback) aside{grid-column:1/-1}article{padding:28px}#roster{grid-template-columns:repeat(auto-fill,minmax(230px,1fr))}}
@@ -450,6 +458,29 @@ body:is(.student-ui,.teacher-ui){background:#f3f6f5;color:#213a36}
 #exitClassroom button{margin:0;padding:10px 15px;border-radius:11px}
 #exitClassroom #stayHere{background:#146956;color:white}
 #exitClassroom #leaveHere{color:#953c2b;background:white;border:1px solid #ebcdc6}
+#figureDialog{width:min(640px,94vw);max-height:88vh;overflow:auto;border:1px solid #dbe5e8;border-radius:18px;padding:24px;color:#183b45}
+#figureDialog::backdrop{background:#102f405e}
+#figureDialog h2{margin:0 0 18px;font-size:20px}
+#figureDialog label{display:inline-flex;align-items:center;gap:10px;margin:8px 4px;flex-wrap:wrap}
+#figureDialog small{display:block;color:#536775}
+#figureDialog footer{display:flex;justify-content:flex-end;gap:8px}
+#saveFigure{background:#205e64;color:white}
+#figureError{color:#9f3828}
+#imageSample{max-height:32vh;max-width:100%;margin:auto;display:block}
+#figureDialog [hidden],#figurePreview[hidden],.teacher-ui #insertImage,.teacher-ui #insertTable,.lockedForm #figurePreview{display:none!important}
+#tableGrid{display:grid;overflow:auto;max-height:42vh;gap:2px}
+#tableGrid input{width:100%;min-width:0;box-sizing:border-box;border:1px solid #bcced5;padding:9px}
+#figurePreview{border:1px solid #ccdcdf;border-radius:12px;padding:12px;margin:12px 0}
+#figurePreview summary{font-weight:600;cursor:pointer;color:#205e64}
+.figurePage{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.75;padding-block:12px}
+.figurePage figure{margin:14px auto;text-align:center;break-inside:avoid}
+.figurePage figure img{max-width:100%;max-height:70vh;object-fit:contain}
+.figurePage figcaption{font-size:.9em;color:#435c67;margin:6px}
+.figurePage table{border-collapse:collapse;width:100%;table-layout:fixed}
+.figurePage table :is(th,td){padding:7px;border:1px solid #97afb8;text-align:left;white-space:pre-wrap}
+.figurePage th{background:#edf4f5}
+.figurePage figure button{padding:4px 10px;margin:3px}
+@media print{.figurePage figure img{max-height:210mm}.figurePage table tr{break-inside:avoid}}
 /* END MANUSCRIPT BOARD */
 </style>
 <header><strong>문장실</strong><span>국어 글쓰기 실습실</span><button id="demoSwitch" hidden>교수자 체험</button><button id="peerTab" hidden>동료 첨삭</button><button hidden id="bankTab">자주 쓰는 피드백</button><button id="courseTab">과제·제출</button><button id="quizTab">학습퀴즈</button><small id="net" role="status"></small><button id="role">나가기</button></header><div id="activities" hidden><button id="back">원고로 돌아가기</button><h1 id="actTitle"></h1><div id="actContent"></div><p role="status" id="actStatus"></p></div><nav><button id="newPaper" hidden>새 글쓰기</button><button id="accounts" hidden>학생 계정·복구 관리</button><b id="identity"></b><button hidden id="switchUser">학생 전환</button><select id="seat" aria-label="원고 선택"></select><span id="tools"><button id="para">¶ 문단 나누기</button> <button id="quote">“ ” 직접인용</button> <button id="foot">¹ 각주</button> <label>글자 크기 <select id="fontSize" aria-label="원고 글자 크기"><option value="12">12 px</option><option value="14">14 px</option><option value="16">16 px</option><option value="18">18 px</option><option value="20">20 px</option><option value="22">22 px</option><option value="24">24 px</option><option value="28">28 px</option><option value="32">32 px</option></select></label> <button id="indent">문단 들여쓰기</button> <button id="outdent">들여쓰기 줄이기</button>  <select id="align" aria-label="원고 전체 정렬"><option value="left">원고 왼쪽 정렬</option><option value="center">원고 가운데 정렬</option><option value="right">원고 오른쪽 정렬</option></select></span><label>저장 형식 <select id="fileFormat"><option value="pdf">PDF (인쇄에서 PDF로 저장)</option><option value="txt">TXT</option><option value="docx">DOCX</option><option value="hwp">HWP</option></select></label> <button id="downloadPaper">원고 저장</button><small id="exportMsg" role="status"></small><button hidden id="all">전체 원고 보기</button></nav><p id="empty" hidden>학생이 이름과 교번을 입력하면 여기에 원고가 표시됩니다.</p><div id="roster" hidden></div><main><article><small id="originalLabel">개인 원고</small><h1>나의 글</h1><p>여기에 글을 쓰면 입력·수정 과정이 기록됩니다. 교수자는 원고를 보며 선택한 구절에 의견을 남길 수 있습니다.</p><hr><div class="paperInput"><div id="ink" aria-hidden="true"></div><textarea id="body" aria-label="본문" placeholder="첫 문단을 시작하세요."></textarea></div><small id="pasteHint">붙여넣은 글은 빨간색, 그 부분을 수정한 글은 보라색입니다. 색은 편집 이력에 따른 표시이며 표절 판정이 아닙니다.</small><hr><small>각주</small><pre id="notes"></pre></article><article id="correction" hidden><small>교수자 첨삭</small><h1>첨삭본</h1><div id="markTools"><p>아래 원문에서 고칠 구절을 선택하거나 글을 넣을 위치를 클릭하세요.</p><button id="markBtn">선택 위치 첨삭</button> <button id="removeMark">선택한 첨삭 삭제</button> <button id="undoMark">마지막 첨삭 취소</button><small role="status" id="markStatus"></small></div><p id="anchorInfo"></p><div id="markedCopy" tabindex="0"></div><pre id="markedNotes"></pre></article><aside><section id="guide"><h2>쓰기 도움말</h2><p>새로운 생각을 시작하는 곳에서 새 문단을 시작하세요.</p><p>직접인용은 원문의 표현을 그대로 옮기고 출처와 쪽수를 밝히세요. 보충 설명은 해당 구절 뒤에 각주로 넣으세요.</p></section><h2>교수자 피드백</h2><div id="memoTools" hidden><button id="openMemos">모두 열기</button> <button id="closeMemos">모두 닫기</button></div><pre id="comments"></pre><section id="review" hidden><small>본문에서 구절을 선택하고 의견을 적으세요.</small><select id="bankPick" aria-label="저장한 피드백"><option value="">저장한 피드백 선택</option></select><button id="bankOpen">피드백 추가·관리</button><textarea id="msg" aria-label="교수자 의견"></textarea><button id="send">의견 보내기</button><hr><h2>작성 과정</h2><input type="range" id="line" min="0" aria-label="편집 시점"><p id="ev"></p><button id="previousRevision">이전 편집</button> <button id="nextRevision">다음 편집</button> <button id="replay">작성 과정 재생</button> <label>재생 속도 <select id="replaySpeed"><option value="1400">0.5배속</option><option value="700" selected>1배속</option><option value="350">2배속</option><option value="233.333">3배속</option><option value="140">5배속</option><option value="70">10배속</option></select></label> <button id="compareRevisions">두 시점 비교</button> <button id="live">현재 글 보기</button></section></aside></main><div id="printPaper"></div><footer id="stats"></footer><section id="writingLog" hidden><h2>원고 작성 기록</h2><p id="logTitle"></p><ol id="logRows" reversed></ol><button id="moreLog">이전 기록 더 보기</button></section><dialog id="dialog"><form id="form"><h2 id="title"></h2><label id="ql">인용 구절<textarea id="qt"></textarea></label><p><label>출처 또는 설명<textarea id="src" required placeholder="저자, 『서명』, 출판사, 연도, 쪽수"></textarea></label></p><button>삽입</button> <button type="button" id="cancel">취소</button></form></dialog>
@@ -503,7 +534,7 @@ function demoApi(url,x={}){let d=JSON.parse(sessionStorage.getItem('munjang-exam
  }
  if(url==='activities')return {shared:!!d.shares[paper],peers:d.members.filter(m=>m.owner!=='d0'&&!m.trashed&&d.shares[m.id]),comments:d.feedback.filter(f=>f.target===paper),quizzes:d.quizzes,answers:d.answers};
  if(url==='share')d.shares[paper]=x.enabled;
- if(url==='peer'){let text='';for(const e of d.docs.find(v=>v.id===x.target&&v.kind==='edits')?.data||[])text=text.slice(0,e.at)+e.add+text.slice(e.at+e.del);return {name:d.members.find(m=>m.id===x.target).name,text,step:d.docs.find(v=>v.id===x.target&&v.kind==='edits')?.data.length||0}}
+ if(url==='peer'){let text='';for(const e of d.docs.find(v=>v.id===x.target&&v.kind==='edits')?.data||[])text=text.slice(0,e.at)+e.add+text.slice(e.at+e.del);return {name:d.members.find(m=>m.id===x.target).name,text,layout:visibleLayout(d.docs.find(v=>v.id===x.target&&v.kind==='layout')?.data,text),step:d.docs.find(v=>v.id===x.target&&v.kind==='edits')?.data.length||0}}
  if(url==='peerfeedback')d.feedback.push({...x,completed:Date.now(),name:'예시 생도 가'});
  if(url==='quiz')d.quizzes.push({id:crypto.randomUUID(),prompt:x.prompt});
  if(url==='answer'){d.answers=d.answers.filter(v=>v.quiz!==x.quiz);d.answers.push({...x,name:'예시 생도 가'})}
@@ -785,7 +816,7 @@ async function openActivity(which){if(!state)return;page=which;const seq=++gener
  $('actTitle').textContent='자주 쓰는 피드백';const rows=await readBank();if(seq===generation)drawBank(rows);return
  }let d=await api('activities',{});if(seq!==generation)return;
 if(which==='peer'){if(!teacher){btn(d.shared?'내 원고 공유 종료':'내 원고를 이 강의실에 공유',async()=>{await api('share',{enabled:!d.shared});await openActivity(which)});element('h2','내가 받은 동료 첨삭');for(let c of d.comments){element('p',c.name+' · '+(c.quote?'「'+c.quote+'」 ':'')+c.text)}if(!d.comments.length)element('p','받은 첨삭이 없습니다.');element('h2','공유된 동료 원고');if(!d.peers.length)element('p','아직 공유한 동료가 없습니다.');
-let detail=document.createElement('section');for(let m of d.peers)btn(m.name,async()=>{let p=await api('peer',{target:m.id});detail.replaceChildren();element('h2',p.name+'의 원고',detail);let t=element('textarea',undefined,detail);t.value=p.text;t.readOnly=true;t.rows=10;t.setAttribute('aria-label','동료 원고');let msg=element('textarea',undefined,detail);msg.placeholder='원고에서 구절을 선택하고 의견을 적으세요.';btn('첨삭 보내기',async()=>{await api('peerfeedback',{target:m.id,step:p.step,start:t.selectionStart,quote:t.value.slice(t.selectionStart,t.selectionEnd),text:msg.value});msg.value='';$('actStatus').textContent='동료에게 첨삭을 보냈습니다.'},detail)});area.append(detail)}return}
+let detail=document.createElement('section');for(let m of d.peers)btn(m.name,async()=>{let p=await api('peer',{target:m.id});detail.replaceChildren();element('h2',p.name+'의 원고',detail);let t=element('textarea',undefined,detail);t.value=p.text;t.readOnly=true;t.rows=10;t.setAttribute('aria-label','동료 원고');showMediaCopy(detail,p);let msg=element('textarea',undefined,detail);msg.placeholder='원고에서 구절을 선택하고 의견을 적으세요.';btn('첨삭 보내기',async()=>{await api('peerfeedback',{target:m.id,step:p.step,start:t.selectionStart,quote:t.value.slice(t.selectionStart,t.selectionEnd),text:msg.value});msg.value='';$('actStatus').textContent='동료에게 첨삭을 보냈습니다.'},detail)});area.append(detail)}return}
 if(teacher){let q=element('textarea');q.placeholder='생도에게 낼 문제를 입력하세요.';btn('문제 게시',async()=>{await api('quiz',{prompt:q.value});await openActivity(which)})}
 if(!d.quizzes.length)element('p','게시된 문제가 없습니다.');for(const [i,q] of d.quizzes.entries()){const card=element('section');element('h2',(i+1)+'. '+q.prompt,card);const responses=d.answers.filter(a=>a.quiz===q.id);if(teacher){element('small','제출 '+responses.length+'건',card);for(const a of responses){element('h3',a.name,card);colored(element('pre','',card),a.text,a.mask)}continue}
 let a=responses[0],value=a?.text||'',mask=a?.mask||'',anchor=null;
@@ -923,6 +954,13 @@ for(const [id,step] of [['previousRevision',-1],['nextRevision',1]])$(id).onclic
 $('replaySpeed').onchange=()=>{if(replayTimer!==null){stopReplay();$('replay').click()}};
 
 // BEGIN COURSE UI
+// A shared copy must not expose deleted figures retained for undo and replay.
+function visibleLayout(layout,text){
+ if(!layout?.[2]?.media)return layout;
+ const keys=new Set(text.match(/【(?:그림|표) \d+】/g)||[]);
+ const media=Object.fromEntries(Object.entries(layout[2].media).filter(([key])=>keys.has(key)));
+ return [layout[0],layout[1],{...layout[2],media},...layout.slice(3)];
+}
 function peerItems(review){
  if(!review)return [];
  if(Array.isArray(review.items))return review.items.map(v=>({...v}));
@@ -1608,7 +1646,7 @@ async function openPeerReview(a,task){
  const root=$('submissionContent');root.replaceChildren();$('submissionTitle').textContent=a.title+' · '+task.ownerName+'의 '+courseKind(task.kind);
  courseEl('p','제출: '+courseTime(result.created)+' · 첨삭자: '+task.reviewerName,root);
  renderRubricTable(result.rubric||defaultCourseRubric,root);
- const label=courseEl('label','배정된 제출본 (읽기 전용)',root),body=courseEl('textarea',undefined,label);body.value=[...manuscriptHeading(result.snapshot.layout),'',result.snapshot.text].join('\n');body.readOnly=true;body.rows=12;body.style.width='100%';
+ const label=courseEl('label','배정된 제출본 (읽기 전용)',root),body=courseEl('textarea',undefined,label);body.value=[...manuscriptHeading(result.snapshot.layout),'',result.snapshot.text].join('\n');body.readOnly=true;body.rows=12;body.style.width='100%';showMediaCopy(root,result.snapshot);
  const ids=[...new Set([...result.snapshot.text.matchAll(/〔(\d+)〕/g)].map(m=>m[1]))];courseEl('p',ids.map(id=>'〔'+id+'〕 '+(result.snapshot.notes[id]||'출처 미등록')).join('\n'),root).className='courseText';
  renderPeerComments({parent:root,body,text:result.snapshot.text,review:result.review,editable:!teacher,onSave:async items=>{await api('course',{action:'peerSave',assignment:a.id,submission:task.submission,items});await showCourse();}});
  if(!$('submissionDialog').open)$('submissionDialog').showModal();
@@ -1640,7 +1678,7 @@ async function showSubmissionVersions(a,name,versions){
   for(let i=0;i<2;i++){
    const previous=bodies[i].parentElement.querySelector('details');if(previous)previous.remove();
    if(a.sheetData&&results[i].snapshot.answers)showSheetSnapshot(bodies[i].parentElement,JSON.parse(a.sheetData),results[i].snapshot.answers);
-   const snapshot=results[i].snapshot,ids=[...new Set([...snapshot.text.matchAll(/〔(\d+)〕/g)].map(m=>m[1]))];notes[i].textContent=[...manuscriptHeading(snapshot.layout),'',...ids.map(id=>'〔'+id+'〕 '+(snapshot.notes[id]||'출처 미등록'))].join('\n');
+   showMediaCopy(bodies[i].parentElement,results[i].snapshot);const snapshot=results[i].snapshot,ids=[...new Set([...snapshot.text.matchAll(/〔(\d+)〕/g)].map(m=>m[1]))];notes[i].textContent=[...manuscriptHeading(snapshot.layout),'',...ids.map(id=>'〔'+id+'〕 '+(snapshot.notes[id]||'출처 미등록'))].join('\n');
   }
   summary.textContent=difference+' 저장된 제출본은 읽기 전용입니다.';
  }catch(e){if(seq===generation)summary.textContent=e.message}}
@@ -1710,7 +1748,7 @@ function demoCourse(x,d,admin){
   if(a.template&&text.replace(/\s|\[\[답변\]\]/g,'')===a.template.replace(/\s|\[\[답변\]\]/g,''))throw Error('양식에 답변을 입력한 뒤 제출하세요.');
   if(x.kind==='revision'&&!d.submissions.some(v=>v.assignment===a.id&&v.owner===uid&&v.kind==='draft'))throw Error('초고를 먼저 제출하세요.');
   for(const e of events)if(e.note)notes[e.note.id]=e.note.text;
-  const now=Date.now();d.submissions.push({id:x.requestId,assignment:a.id,owner:uid,paper:link.paper,kind:x.kind,created:now,late:a.due&&now>a.due?1:0,reviewed:0,snapshot:{text,notes,answers:a.sheetData?sheetAnswers(events,text):undefined,revision:doc.rev,step:events.length,layout:structuredClone(d.docs.find(v=>v.id===link.paper&&v.kind==='layout')?.data||[])}});save();return {id:x.requestId};
+  const now=Date.now();d.submissions.push({id:x.requestId,assignment:a.id,owner:uid,paper:link.paper,kind:x.kind,created:now,late:a.due&&now>a.due?1:0,reviewed:0,snapshot:{text,notes,answers:a.sheetData?sheetAnswers(events,text):undefined,revision:doc.rev,step:events.length,layout:visibleLayout(structuredClone(d.docs.find(v=>v.id===link.paper&&v.kind==='layout')?.data||[]),text)}});save();return {id:x.requestId};
  }
  throw Error('요청을 확인하세요.');
 }
@@ -1816,7 +1854,7 @@ const detailsPanel=document.createElement('fieldset');detailsPanel.className='ma
 body.closest('article').querySelector('hr').before(detailsPanel);
 const detailFields=['manuscriptTitle','manuscriptAuthor','manuscriptContents'];
 function syncManuscriptDetails(){const m=manuscriptDetails(get('layout'));detailFields.forEach((id,i)=>{const el=$(id),value=m[['title','author','contents'][i]];if(el.value!==value)el.value=value;el.readOnly=teacher||!seat.value;});}
-for(const id of detailFields)$(id).addEventListener('input',()=>{if(teacher||!seat.value)return;const old=get('layout');put('layout',[old[0]||'left',old[1]||18,{title:$(detailFields[0]).value,author:$(detailFields[1]).value,contents:$(detailFields[2]).value}]);});
+for(const id of detailFields)$(id).addEventListener('input',()=>{if(teacher||!seat.value)return;const old=get('layout');put('layout',[old[0]||'left',old[1]||18,{...old[2],title:$(detailFields[0]).value,author:$(detailFields[1]).value,contents:$(detailFields[2]).value}]);});
 // END MANUSCRIPT DETAILS
 
 // BEGIN SYMBOL PICKER
@@ -2623,7 +2661,7 @@ async function showDirectPeers(){
 async function openDirectReview(id){
  const r=await api('course',{action:'directRead',id}),root=$('directContent');root.replaceChildren();directButton(root,'요청 목록으로',showDirectPeers);courseEl('h3',r.title,root);courseEl('p',r.ownerName+' → '+r.reviewerName+' · '+directStatus(r)+' · '+courseTime(r.created),root);
  courseEl('p','보낸 시점의 원고입니다. 본문은 읽기 전용이며 원본을 직접 수정하지 않습니다.',root);
- const label=courseEl('label','첨삭 요청 원고',root),body=courseEl('textarea',undefined,label);body.setAttribute('aria-label','첨삭 요청 원고');body.value=[...manuscriptHeading(r.snapshot.layout),'',r.snapshot.text].join('\n');body.readOnly=true;body.rows=12;body.style.width='100%';
+ const label=courseEl('label','첨삭 요청 원고',root),body=courseEl('textarea',undefined,label);body.setAttribute('aria-label','첨삭 요청 원고');body.value=[...manuscriptHeading(r.snapshot.layout),'',r.snapshot.text].join('\n');body.readOnly=true;body.rows=12;body.style.width='100%';showMediaCopy(root,r.snapshot);
  const ids=[...new Set([...r.snapshot.text.matchAll(/〔(\d+)〕/g)].map(m=>m[1]))];courseEl('p',ids.map(n=>'〔'+n+'〕 '+(r.snapshot.notes[n]||'출처 미등록')).join('\n'),root).style.whiteSpace='pre-wrap';
  const canWrite=!teacher&&r.reviewer===state.id&&!r.canceled;
  renderPeerComments({parent:root,body,text:r.snapshot.text,review:r,editable:canWrite,onSave:async items=>{const result=await api('course',{action:'directSave',id:r.id,items,rev:r.rev});r.rev=result.rev;}});
@@ -2653,7 +2691,7 @@ setInterval(refreshDirectNotifications,4000);document.addEventListener('visibili
 const directDemoCourse=demoCourse;demoCourse=function(x,d,admin){if(x.action?.startsWith('direct'))return demoDirectPeer(x,d,admin);return directDemoCourse(x,d,admin)};
 function demoDirectPeer(x,d,admin){
  const uid='d0',save=()=>sessionStorage.setItem('munjang-example-v3',JSON.stringify(d));
- const snapshot=paper=>{const doc=d.docs.find(v=>v.id===paper&&v.kind==='edits'),events=doc?.data||[],notes={};for(const e of events)if(e.note)notes[e.note.id]=e.note.text;return {text:revisionText(events,events.length),notes,layout:structuredClone(d.docs.find(v=>v.id===paper&&v.kind==='layout')?.data||[]),revision:doc?.rev||0,step:events.length};};
+ const snapshot=paper=>{const doc=d.docs.find(v=>v.id===paper&&v.kind==='edits'),events=doc?.data||[],notes={};for(const e of events)if(e.note)notes[e.note.id]=e.note.text;const text=revisionText(events,events.length);return {text,notes,layout:visibleLayout(structuredClone(d.docs.find(v=>v.id===paper&&v.kind==='layout')?.data||[]),text),revision:doc?.rev||0,step:events.length};};
  if(!d.directRequests){d.directRequests=[];for(const [owner,reviewer,completed] of [['d1','d0',0],['d0','d2',Date.now()]]){const snap=snapshot(owner);if(!d.members.some(m=>m.id===owner)||!d.members.some(m=>m.id===reviewer)||!snap.text)continue;d.directRequests.push({id:'demo-direct-'+owner,owner,reviewer,paper:owner,revision:snap.revision,layout_rev:0,snapshot:snap,title:snap.layout[2]?.title||'체험 원고',created:Date.now()-60000,canceled:0,completed,quote:'',feedback:completed?'장면이 잘 떠오릅니다. 마지막 문장에 관찰한 내용을 한 가지 더 넣어 보면 좋겠습니다.':'',rev:completed?1:0});}save();}
  d.directSeen??={};
  if(x.action==='directReflections'){
@@ -2715,6 +2753,190 @@ setInterval(automaticSync,1000);
 document.addEventListener('visibilitychange',()=>{if(document.hidden){if(queue.size)tick({writeOnly:true});}else{autoNextRead=0;automaticSync();}});
 window.addEventListener('focus',()=>{if(!document.hidden&&Date.now()>autoNextRead-2000)automaticSync();});
 // END SYNC SCHEDULER
+
+// Keep the native editor and its UTF-16 offsets intact. Only anchors enter the typing log.
+const figurePattern=/【(?:그림|표) \d+】/g;
+function figureData(key,layout){
+ const m=layout?.[2]?.media?.[key];
+ if(!m||typeof m.caption!=='string')return;
+ if(key.startsWith('【그림'))return typeof m.src==='string'&&/^data:image\/jpeg;base64,[A-Za-z0-9+/]+=*$/.test(m.src)&&[40,70,100].includes(m.width)&&Number.isFinite(m.ratio)&&m.ratio>0&&m.ratio<=100?m:null;
+ return Array.isArray(m.rows)&&m.rows.length&&m.rows.length<=20&&m.rows.every(r=>Array.isArray(r)&&r.length&&r.length<=8&&r.every(c=>typeof c==='string'))?m:null;
+}
+function showMediaCopy(parent,snapshot){
+ if(!snapshot.layout?.[2]?.media||!snapshot.text.match(figurePattern))return;
+ const panel=courseEl('details',undefined,parent);panel.open=true;
+ courseEl('summary','그림과 표가 포함된 원고',panel);
+ renderFigures(courseEl('div',undefined,panel),snapshot.text,snapshot.layout);
+}
+function renderFigures(root,text,layout,editable=false){
+ root.classList.add('figurePage');root.replaceChildren();
+ let offset=0;
+ for(const hit of text.matchAll(figurePattern)){
+  const key=hit[0],m=figureData(key,layout);if(!m)continue;
+  root.append(text.slice(offset,hit.index));offset=hit.index+key.length;
+  const fig=courseEl('figure',undefined,root);fig.dataset.offset=hit.index;
+  if(m.src){
+   const image=courseEl('img',undefined,fig);image.src=m.src;image.alt=m.caption||key;image.style.width=m.width+'%';
+  }else{
+   const table=courseEl('table',undefined,fig);
+   m.rows.forEach((row,i)=>{const tr=table.insertRow();row.forEach(c=>courseEl(i?'td':'th',c,tr))});
+  }
+  courseEl('figcaption',key+' '+m.caption,fig);
+  if(editable){
+   courseEl('button','수정',fig).onclick=()=>openFigure(m.src?'그림':'표',hit.index,key);
+   courseEl('button','삭제',fig).onclick=()=>{
+    if(canInsertFigure()&&draft===text&&confirm(key+'을 원고에서 삭제할까요?')){
+     before=[hit.index,hit.index+key.length];body.setRangeText('',...before,'end');record('삽입물 삭제');body.focus();
+    }
+   };
+  }
+ }
+ root.append(text.slice(offset));
+}
+function canInsertFigure(){return !teacher&&!locked&&seat.value&&!composing&&pos===null&&!history[0]?.sheet}
+const previewShortcut=courseEl('button','그림·표 보기',$('tools'));
+previewShortcut.type='button';previewShortcut.hidden=true;
+previewShortcut.onclick=()=>{figurePanel.open=true;figurePanel.scrollIntoView({block:'start'})};
+const figurePanel=document.createElement('details');
+figurePanel.id='figurePreview';figurePanel.hidden=true;
+figurePanel.innerHTML='<summary>그림과 표 미리보기</summary><div></div><button type="button">본문으로 돌아가기</button>';
+body.closest('.paperInput').after(figurePanel);
+figurePanel.lastElementChild.onclick=()=>{body.focus();body.scrollIntoView({block:'center'})};
+let previewPaper,previewTimer;
+function updateFigures(){
+ clearTimeout(previewTimer);
+ const layout=get('layout');
+ figurePanel.hidden=!!history[0]?.sheet||!layout?.[2]?.media||!draft.match(figurePattern);
+ previewShortcut.hidden=figurePanel.hidden;
+ if(figurePanel.hidden){figurePanel.children[1].replaceChildren();return}
+ if(previewPaper!==seat.value){previewPaper=seat.value;figurePanel.open=true}
+ if(figurePanel.open)renderFigures(figurePanel.children[1],draft,layout,canInsertFigure());
+}
+figurePanel.ontoggle=updateFigures;
+const drawBeforeFigures=draw;
+draw=function(){
+ drawBeforeFigures();
+ if(figurePanel.open&&document.activeElement===body&&previewPaper===seat.value){
+  clearTimeout(previewTimer);previewTimer=setTimeout(updateFigures,220);
+ }else updateFigures();
+};
+const figureDialog=document.createElement('dialog');
+figureDialog.id='figureDialog';figureDialog.setAttribute('aria-labelledby','figureTitle');
+figureDialog.innerHTML='<h2 id="figureTitle"></h2><div id="imageFields"><label>그림 파일 <input type="file" id="imageFile" accept="image/jpeg,image/png,image/webp"></label><small>JPG · PNG · WebP, 최대 10MB. 저장할 때 크기를 줄입니다.</small><label>너비 <select id="imageWidth"><option value="40">40%</option><option value="70">70%</option><option value="100">100%</option></select></label><img id="imageSample" alt="선택한 그림"></div><div id="tableFields"><label>행 <select id="tableRows"></select></label> <label>열 <select id="tableCols"></select></label><p>첫 행은 제목입니다. 엑셀에서 복사한 셀도 붙여넣을 수 있습니다.</p><div id="tableGrid"></div></div><label>설명 <input id="figureCaption" maxlength="160" placeholder="제목이나 출처 (선택)"></label><p id="figureError" role="alert"></p><footer><button id="cancelFigure">취소</button><button id="saveFigure">넣기</button></footer>';
+document.body.append(figureDialog);
+for(const [kind,id] of [['그림','insertImage'],['표','insertTable']]){
+ const b=courseEl('button',kind==='그림'?'이미지':'표',$('tools'));b.id=id;b.type='button';
+ b.onclick=()=>openFigure(kind,body.selectionEnd);
+}
+for(const [id,n] of [['tableRows',20],['tableCols',8]])for(let i=1;i<=n;i++)$(id).add(new Option(i,i));
+let figureEdit;
+function refreshGrid(){
+ const grid=$('tableGrid'),rows=+$('tableRows').value,cols=+$('tableCols').value;
+ grid.replaceChildren();grid.style.gridTemplateColumns='repeat('+cols+',minmax(98px,1fr))';
+ for(let i=0;i<rows;i++)for(let j=0;j<cols;j++){
+  const cell=courseEl('input',undefined,grid);cell.maxLength=500;cell.value=figureEdit.cells[i][j];
+  cell.setAttribute('aria-label',(i+1)+'행 '+(j+1)+'열');cell.oninput=()=>figureEdit.cells[i][j]=cell.value;
+ }
+}
+$('tableRows').onchange=$('tableCols').onchange=refreshGrid;
+$('tableGrid').addEventListener('paste',event=>{
+ const text=event.clipboardData?.getData('text/plain');
+ if(!text?.includes('\t')||event.target.tagName!=='INPUT')return;
+ event.preventDefault();
+ const rows=text.replace(/\r/g,'').replace(/\n$/,'').split('\n').map(row=>row.split('\t'));
+ const cols=+$('tableCols').value,index=Array.from($('tableGrid').children).indexOf(event.target),r=Math.floor(index/cols),c=index%cols;
+ if(r+rows.length>20||rows.some(row=>c+row.length>8||row.some(cell=>cell.length>500))){
+  $('figureError').textContent='표는 20행 8열까지, 한 칸은 500자까지 붙여넣을 수 있습니다.';return;
+ }
+ rows.forEach((row,i)=>row.forEach((v,j)=>figureEdit.cells[r+i][c+j]=v));
+ $('tableRows').value=Math.max(+$('tableRows').value,r+rows.length);
+ $('tableCols').value=Math.max(cols,...rows.map(row=>c+row.length));
+ $('figureError').textContent='';refreshGrid();
+});
+$('cancelFigure').onclick=()=>figureDialog.close();
+function openFigure(kind,at,key){
+ if(!canInsertFigure()||key&&draft.slice(at,at+key.length)!==key)return;
+ const m=key&&figureData(key,get('layout'));
+ for(const hit of draft.matchAll(figurePattern))if(at>hit.index&&at<hit.index+hit[0].length)at=hit.index+hit[0].length;
+ figureEdit={kind,at,key,paper:seat.value,text:draft,image:m?.src?m:null,cells:Array.from({length:20},(_,i)=>Array.from({length:8},(_,j)=>m?.rows?.[i]?.[j]||''))};
+ $('figureTitle').textContent=(kind==='그림'?'이미지':'표')+(key?' 수정':' 넣기');$('saveFigure').textContent=key?'수정 완료':'넣기';
+ $('figureCaption').value=m?.caption||'';$('figureError').textContent='';$('saveFigure').disabled=false;
+ $('imageFields').hidden=kind==='표';$('tableFields').hidden=kind==='그림';
+ $('imageWidth').value=m?.width||70;$('imageFile').value='';$('imageSample').hidden=!m?.src;$('imageSample').removeAttribute('src');
+ if(m?.src)$('imageSample').src=m.src;
+ $('tableRows').value=m?.rows?.length||3;$('tableCols').value=m?.rows?.[0].length||3;
+ if(kind==='표')refreshGrid();
+ figureDialog.showModal();
+}
+async function compressedFigure(file){
+ if(!file||!['image/png','image/webp','image/jpeg'].includes(file.type)||file.size>10*1024*1024)throw Error('10MB 이하의 JPG, PNG, WebP 파일을 선택하세요.');
+ const img=await createImageBitmap(file).catch(()=>{throw Error('이미지를 읽지 못했습니다.')});
+ try{
+  const canvas=document.createElement('canvas'),ctx=canvas.getContext('2d');
+  for(const limit of [1440,1100,850,600,420]){
+   const scale=Math.min(1,limit/Math.max(img.width,img.height));
+   canvas.width=Math.max(1,Math.round(img.width*scale));canvas.height=Math.max(1,Math.round(img.height*scale));
+   ctx.fillStyle='#fff';ctx.fillRect(0,0,canvas.width,canvas.height);ctx.drawImage(img,0,0,canvas.width,canvas.height);
+   const src=canvas.toDataURL('image/jpeg',.82);
+   if(src.length<=220000&&canvas.height<=canvas.width*100)return {src,ratio:canvas.height/canvas.width};
+  }
+  throw Error('이미지가 너무 큽니다. 크기를 줄여 주세요.');
+ }finally{img.close()}
+}
+$('imageFile').onchange=async()=>{
+ const state=figureEdit,file=$('imageFile').files[0];state.image=null;$('imageSample').hidden=true;$('saveFigure').disabled=true;$('figureError').textContent='이미지 처리 중…';
+ const current=()=>figureEdit===state&&$('imageFile').files[0]===file;
+ try{const image=await compressedFigure(file);if(current()){state.image=image;$('imageSample').src=image.src;$('imageSample').hidden=false;$('figureError').textContent=''}}
+ catch(e){if(current())$('figureError').textContent=e.message}
+ finally{if(current())$('saveFigure').disabled=false}
+};
+$('saveFigure').onclick=()=>{
+ const {kind,at,key,paper,text,image,cells}=figureEdit,err=$('figureError');
+ if(!canInsertFigure()||seat.value!==paper||draft!==text||body.value!==text){err.textContent='원고가 바뀌었습니다. 다시 열어 주세요.';return}
+ const layout=get('layout'),caption=$('figureCaption').value.trim();
+ if(kind==='그림'&&!image){err.textContent='이미지를 선택하세요.';return}
+ const item=kind==='그림'?{...image,width:+$('imageWidth').value,caption}:{rows:cells.slice(0,+$('tableRows').value).map(r=>r.slice(0,+$('tableCols').value)),caption};
+ const media={...layout[2]?.media};
+ if(key&&JSON.stringify(item)===JSON.stringify(media[key])){figureDialog.close();return}
+ let n=1,token;do{token='【'+kind+' '+n+++'】'}while(media[token]||draft.includes(token));
+ media[token]=item;
+ const next=[layout[0]||'left',layout[1]||18,{...layout[2],media}];
+ const size=()=>new TextEncoder().encode(JSON.stringify(next)).length;
+ const end=at+(key?.length||0),after=text.slice(0,at)+token+text.slice(end);
+ if(size()>600000)next[2].media=visibleLayout(next,after)[2].media;
+ if(size()>600000){err.textContent='원고당 그림과 표 저장 한도(약 600KB)를 넘었습니다. 이미지 크기나 개수를 줄여 주세요.';return}
+ if(!put('layout',next))return;
+ before=[at,end];body.setRangeText(token,at,end,'end');figurePanel.open=true;record(kind+(key?' 수정':' 삽입'));if(previewTimer)updateFigures();figureDialog.close();
+ (figurePanel.querySelector('figure[data-offset="'+at+'"]')||figurePanel).scrollIntoView({block:'center'});
+};
+
+
+function figureWord(lines,esc,half,files,rels){
+ const layout=get('layout');
+ const para=v=>'<w:p><w:pPr><w:jc w:val="'+$('align').value+'"/></w:pPr><w:r><w:rPr><w:sz w:val="'+half+'"/></w:rPr><w:t xml:space="preserve">'+esc(v)+'</w:t></w:r></w:p>';
+ function block(key,m){
+  const label=para(key+' '+m.caption);
+  if(m.rows){
+   const borders=['top','bottom','left','right','insideH','insideV'].map(k=>'<w:'+k+' w:val="single" w:sz="6" w:color="839DA7"/>').join('');
+   const grid=m.rows[0].map(()=>'<w:gridCol w:w="'+Math.floor(8500/m.rows[0].length)+'"/>').join('');
+   return '<w:tbl><w:tblPr><w:tblBorders>'+borders+'</w:tblBorders></w:tblPr><w:tblGrid>'+grid+'</w:tblGrid>'+m.rows.map(row=>'<w:tr>'+row.map(v=>'<w:tc>'+para(v)+'</w:tc>').join('')+'</w:tr>').join('')+'</w:tbl>'+label;
+  }
+  const id=rels.length+1,name='media/image'+id+'.jpg',ns='http://schemas.openxmlformats.org/drawingml/2006/';
+  const cx=Math.round(Math.min(52000*m.width,7400000/m.ratio)),extent=' cx="'+cx+'" cy="'+Math.round(cx*m.ratio)+'"';
+  files['word/'+name]=Uint8Array.from(atob(m.src.split(',')[1]),c=>c.charCodeAt(0));
+  rels.push('<Relationship Id="rId'+id+'" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/image" Target="'+name+'"/>');
+  return '<w:p><w:r><w:drawing><wp:inline xmlns:wp="'+ns+'wordprocessingDrawing" xmlns:a="'+ns+'main" xmlns:pic="'+ns+'picture" xmlns:r="http://schemas.openxmlformats.org/officeDocument/2006/relationships"><wp:extent'+extent+'/><wp:docPr id="'+id+'" name="'+name+'"/><a:graphic><a:graphicData uri="'+ns+'picture"><pic:pic><pic:nvPicPr><pic:cNvPr id="'+id+'" name="'+name+'"/><pic:cNvPicPr/></pic:nvPicPr><pic:blipFill><a:blip r:embed="rId'+id+'"/><a:stretch><a:fillRect/></a:stretch></pic:blipFill><pic:spPr><a:xfrm><a:off x="0" y="0"/><a:ext'+extent+'/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></pic:spPr></pic:pic></a:graphicData></a:graphic></wp:inline></w:drawing></w:r></w:p>'+label;
+ }
+ return lines.map(line=>{
+  let out='',at=0;
+  for(const hit of line.matchAll(figurePattern)){
+   const m=figureData(hit[0],layout);if(!m)continue;
+   if(hit.index>at)out+=para(line.slice(at,hit.index));
+   out+=block(hit[0],m);at=hit.index+hit[0].length;
+  }
+  return out+(at===line.length&&out?'':para(line.slice(at)));
+ }).join('');
+}
 
 // The editor's local history variable contains writing events, not browser navigation.
 {
@@ -2795,16 +3017,20 @@ const enc=new TextEncoder();
 function zipText(entries){
  const blocks=[],central=[];let pos=0;
  function header(n){let a=new Uint8Array(n),v=new DataView(a.buffer);return {a,u16:(i,x)=>v.setUint16(i,x,true),u32:(i,x)=>v.setUint32(i,x,true)}}
- for(const [name,text] of Object.entries(entries)){let file=enc.encode(text),path=enc.encode(name),crc=-1;for(const b of file){crc^=b;for(let j=0;j<8;j++)crc=(crc>>>1)^((crc&1)?0xedb88320:0)}crc=(~crc)>>>0;
+ for(const [name,text] of Object.entries(entries)){let file=typeof text==='string'?enc.encode(text):text,path=enc.encode(name),crc=-1;for(const b of file){crc^=b;for(let j=0;j<8;j++)crc=(crc>>>1)^((crc&1)?0xedb88320:0)}crc=(~crc)>>>0;
  let h=header(30);h.u32(0,0x04034b50);h.u16(4,20);h.u32(14,crc);h.u32(18,file.length);h.u32(22,file.length);h.u16(26,path.length);blocks.push(h.a,path,file);
  let c=header(46);c.u32(0,0x02014b50);c.u16(4,20);c.u16(6,20);c.u32(16,crc);c.u32(20,file.length);c.u32(24,file.length);c.u16(28,path.length);c.u32(42,pos);central.push(c.a,path);pos+=30+path.length+file.length}
  let end=header(22),count=Object.keys(entries).length;end.u32(0,0x06054b50);end.u16(8,count);end.u16(10,count);end.u32(12,central.reduce((n,b)=>n+b.length,0));end.u32(16,pos);return new Blob([...blocks,...central,end.a],{type:'application/vnd.openxmlformats-officedocument.wordprocessingml.document'})}
 function wordFile(lines){const esc=t=>t.replace(/[\x00-\x08\x0b\x0c\x0e-\x1f]/g,'').replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;');const half=Math.round(Number($('fontSize').value)*1.5);
-return zipText({'[Content_Types].xml':'<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/></Types>','_rels/.rels':'<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>','word/document.xml':'<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body>'+(history[0]?.sheet?sheetWordXml(history[0].sheet,sheetAnswers(history.slice(0,pos??history.length),draft),esc):lines.map(v=>'<w:p><w:pPr><w:jc w:val="'+$('align').value+'"/></w:pPr><w:r><w:rPr><w:sz w:val="'+half+'"/></w:rPr><w:t xml:space="preserve">'+esc(v)+'</w:t></w:r></w:p>').join(''))+'<w:sectPr/></w:body></w:document>'})}
+const files={},rels=[];
+const content=history[0]?.sheet?sheetWordXml(history[0].sheet,sheetAnswers(history.slice(0,pos??history.length),draft),esc):figureWord(lines,esc,half,files,rels);
+if(rels.length)files['word/_rels/document.xml.rels']='<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships">'+rels.join('')+'</Relationships>';
+return zipText({...files,'[Content_Types].xml':'<Types xmlns="http://schemas.openxmlformats.org/package/2006/content-types"><Default Extension="jpg" ContentType="image/jpeg"/><Default Extension="rels" ContentType="application/vnd.openxmlformats-package.relationships+xml"/><Override PartName="/word/document.xml" ContentType="application/vnd.openxmlformats-officedocument.wordprocessingml.document.main+xml"/></Types>','_rels/.rels':'<Relationships xmlns="http://schemas.openxmlformats.org/package/2006/relationships"><Relationship Id="rId1" Type="http://schemas.openxmlformats.org/officeDocument/2006/relationships/officeDocument" Target="word/document.xml"/></Relationships>','word/document.xml':'<w:document xmlns:w="http://schemas.openxmlformats.org/wordprocessingml/2006/main"><w:body>'+content+'<w:sectPr/></w:body></w:document>'})}
 let hwpReady;
 async function hwpFile(lines){if(!hwpReady){hwpReady=(async()=>{const ctx=document.createElement('canvas').getContext('2d');globalThis.measureTextWidth=(font,text)=>{ctx.font=font;return ctx.measureText(text).width};let base='https://cdn.jsdelivr.net/npm/@rhwp/core@0.9.1/';let lib=await import(base+'rhwp.js');await lib.default({module_or_path:base+'rhwp_bg.wasm'});return lib.HwpDocument})().catch(e=>{hwpReady=null;throw e})}const Doc=await hwpReady,doc=Doc.createEmpty();try{doc.createBlankDocument();lines.forEach((line,i)=>{if(i)doc.splitParagraph(0,i-1,doc.getParagraphLength(0,i-1));if(line)doc.insertText(0,i,0,line)});const bytes=doc.exportHwp();if(bytes[0]!==208||bytes[1]!==207)throw Error('잘못된 한글 파일');const check=new Doc(bytes);try{if(check.getParagraphCount(0)<lines.length)throw Error('문단 저장을 확인할 수 없습니다.')}finally{check.free()}return new Blob([bytes],{type:'application/x-hwp'})}finally{doc.free()}}
 $('downloadPaper').onclick=async()=>{const format=$('fileFormat').value,title=manuscriptDetails(get('layout')).title||seat.selectedOptions[0]?.text||'원고',raw=body.value,notesText=$('notes').textContent;const lines=[...manuscriptHeading(get('layout'),title),'',...raw.split('\n'),...(notesText?['','각주',...notesText.split('\n')]:[])],name=title.replace(/[\\/:*?"<>|]/g,'_');let btn=$('downloadPaper');btn.disabled=true;
-try{if(format==='pdf'){const sheet=$('printPaper');sheet.classList.remove('formPage');sheet.textContent=lines.join('\n');if(history[0]?.sheet)renderSheet(sheet,history[0].sheet,{answers:sheetAnswers(history.slice(0,pos??history.length),draft)});sheet.style.fontSize=body.style.fontSize;sheet.style.textAlign=body.style.textAlign;const old=document.title;document.title=name;try{window.print()}finally{document.title=old}return}
+try{if(format==='pdf'){const sheet=$('printPaper');sheet.classList.remove('formPage');sheet.textContent=lines.join('\n');if(!history[0]?.sheet&&get('layout')[2]?.media){renderFigures(sheet,lines.join('\n'),get('layout'));await Promise.all(Array.from(sheet.querySelectorAll('img'),img=>img.decode()))}if(history[0]?.sheet)renderSheet(sheet,history[0].sheet,{answers:sheetAnswers(history.slice(0,pos??history.length),draft)});sheet.style.fontSize=body.style.fontSize;sheet.style.textAlign=body.style.textAlign;const old=document.title;document.title=name;try{window.print()}finally{document.title=old}return}
+if(['txt','hwp'].includes(format)&&get('layout')[2]?.media)lines.splice(0,lines.length,...lines.flatMap(line=>line.replace(figurePattern,key=>{const m=figureData(key,get('layout'));return m?[key+' '+m.caption,...(m.rows||[]).map(r=>r.join(' | '))].join('\n'):key}).split('\n')));
 const blob=format==='txt'?new Blob(['\ufeff'+lines.join('\r\n')],{type:'text/plain;charset=utf-8'}):format==='docx'?wordFile(lines):await hwpFile(lines);
 const href=URL.createObjectURL(blob),link=document.createElement('a');link.href=href;link.download=name+'.'+format;link.click();setTimeout(()=>URL.revokeObjectURL(href),30000);$('exportMsg').textContent=format.toUpperCase()+' 파일을 생성했습니다.'}catch(e){$('exportMsg').textContent='파일 저장 실패: '+e.message}finally{btn.disabled=false}};
 if(demoMode){let asTeacher=new URLSearchParams(location.search).get('demo')==='teacher';$('demoSwitch').hidden=false;$('demoSwitch').textContent=asTeacher?'학생 체험':'교수자 체험';$('demoSwitch').onclick=async()=>{await tick();if(!queue.size)location.assign('/editor?demo='+(asTeacher?'student':'teacher'))}}tick();

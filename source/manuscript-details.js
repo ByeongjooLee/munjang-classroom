@@ -6,5 +6,5 @@ const detailsPanel=document.createElement('fieldset');detailsPanel.className='ma
 body.closest('article').querySelector('hr').before(detailsPanel);
 const detailFields=['manuscriptTitle','manuscriptAuthor','manuscriptContents'];
 function syncManuscriptDetails(){const m=manuscriptDetails(get('layout'));detailFields.forEach((id,i)=>{const el=$(id),value=m[['title','author','contents'][i]];if(el.value!==value)el.value=value;el.readOnly=teacher||!seat.value;});}
-for(const id of detailFields)$(id).addEventListener('input',()=>{if(teacher||!seat.value)return;const old=get('layout');put('layout',[old[0]||'left',old[1]||18,{title:$(detailFields[0]).value,author:$(detailFields[1]).value,contents:$(detailFields[2]).value}]);});
+for(const id of detailFields)$(id).addEventListener('input',()=>{if(teacher||!seat.value)return;const old=get('layout');put('layout',[old[0]||'left',old[1]||18,{...old[2],title:$(detailFields[0]).value,author:$(detailFields[1]).value,contents:$(detailFields[2]).value}]);});
 // END MANUSCRIPT DETAILS

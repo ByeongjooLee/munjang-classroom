@@ -244,4 +244,27 @@ body:is(.student-ui,.teacher-ui){background:#f3f6f5;color:#213a36}
 #exitClassroom button{margin:0;padding:10px 15px;border-radius:11px}
 #exitClassroom #stayHere{background:#146956;color:white}
 #exitClassroom #leaveHere{color:#953c2b;background:white;border:1px solid #ebcdc6}
+#figureDialog{width:min(640px,94vw);max-height:88vh;overflow:auto;border:1px solid #dbe5e8;border-radius:18px;padding:24px;color:#183b45}
+#figureDialog::backdrop{background:#102f405e}
+#figureDialog h2{margin:0 0 18px;font-size:20px}
+#figureDialog label{display:inline-flex;align-items:center;gap:10px;margin:8px 4px;flex-wrap:wrap}
+#figureDialog small{display:block;color:#536775}
+#figureDialog footer{display:flex;justify-content:flex-end;gap:8px}
+#saveFigure{background:#205e64;color:white}
+#figureError{color:#9f3828}
+#imageSample{max-height:32vh;max-width:100%;margin:auto;display:block}
+#figureDialog [hidden],#figurePreview[hidden],.teacher-ui #insertImage,.teacher-ui #insertTable,.lockedForm #figurePreview{display:none!important}
+#tableGrid{display:grid;overflow:auto;max-height:42vh;gap:2px}
+#tableGrid input{width:100%;min-width:0;box-sizing:border-box;border:1px solid #bcced5;padding:9px}
+#figurePreview{border:1px solid #ccdcdf;border-radius:12px;padding:12px;margin:12px 0}
+#figurePreview summary{font-weight:600;cursor:pointer;color:#205e64}
+.figurePage{white-space:pre-wrap;overflow-wrap:anywhere;line-height:1.75;padding-block:12px}
+.figurePage figure{margin:14px auto;text-align:center;break-inside:avoid}
+.figurePage figure img{max-width:100%;max-height:70vh;object-fit:contain}
+.figurePage figcaption{font-size:.9em;color:#435c67;margin:6px}
+.figurePage table{border-collapse:collapse;width:100%;table-layout:fixed}
+.figurePage table :is(th,td){padding:7px;border:1px solid #97afb8;text-align:left;white-space:pre-wrap}
+.figurePage th{background:#edf4f5}
+.figurePage figure button{padding:4px 10px;margin:3px}
+@media print{.figurePage figure img{max-height:210mm}.figurePage table tr{break-inside:avoid}}
 /* END MANUSCRIPT BOARD */
