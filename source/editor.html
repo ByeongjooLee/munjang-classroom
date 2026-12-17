@@ -516,6 +516,39 @@ body:is(.student-ui,.teacher-ui){background:#f3f6f5;color:#213a36}
 .figurePage th{background:#edf4f5}
 .figurePage figure button{padding:4px 10px;margin:3px}
 @media print{.figurePage figure img{max-height:210mm}.figurePage table tr{break-inside:avoid}}
+/* Editable text and the provenance layer flow around the same exclusion area. */
+#inlinePaper .mediaSlot{position:relative;height:0}
+#inlinePaper .mediaSlot figure{position:absolute;box-sizing:border-box;margin:0;padding:0;border:0;border-radius:3px;z-index:2;background:transparent}
+#inlinePaper .mediaSlot figure:is(.chosen,:focus-within){outline:2px solid #238278;outline-offset:2px;z-index:5}
+#inlinePaper .mediaSlot .figureControls{display:none;position:absolute;left:var(--tool-x,0);bottom:100%;width:max-content;max-width:var(--tool-width,90vw);box-sizing:border-box;padding:6px;gap:4px;margin:0 0 7px;border:1px solid #cfdfde;border-radius:10px;background:white;box-shadow:0 4px 16px #143c4425;z-index:4}
+#inlinePaper .mediaSlot figure:is(.chosen,:focus-within) .figureControls{display:flex}
+#inlinePaper .mediaSlot figure.toolsBelow .figureControls{bottom:auto;top:100%;margin:7px 0 0}
+#inlinePaper .mediaSlot figure:not(.chosen):not(:focus-within) input:placeholder-shown{display:none}
+#inlinePaper .mediaSlot figure>input{padding:3px;margin:1px 0;font-size:13px}
+#inlinePaper .mediaSlot figure:not(.chosen):not(:hover):not(:focus-within) .mediaResize{opacity:0}
+#inlinePaper .mediaSlot figure .mediaResize{transform:translate(-50%,-50%)}
+#inlinePaper .mediaSlot figure .mediaMove{white-space:nowrap}
+#inlinePaper .mediaSlot figure figcaption{font:13px/1.6 system-ui;overflow-wrap:anywhere}
+#inlinePaper .mediaSlot img{width:100%;height:auto}
+#inlinePaper .mediaSlot+.writingRegion{min-height:var(--depth,1em)}
+#inlinePaper .mediaSlot+.writingRegion>*::before{content:"";float:var(--side,left);width:var(--occupied);height:var(--depth);shape-outside:inset(var(--skip) 0 0 0);pointer-events:none}
+#inlinePaper .writingRegion .flowText{pointer-events:auto;position:relative;outline:none;caret-color:#233a41;color:transparent;-webkit-user-modify:read-write-plaintext-only}
+#inlinePaper .writingRegion .flowText[contenteditable=false]{-webkit-user-modify:read-only}
+#inlinePaper .inComposition .flowText{visibility:visible;color:#233a41}
+#inlinePaper .flowText::selection{background:#8eb9f880;color:transparent}
+#inlinePaper.mediaMoving .writingRegion .flowText{pointer-events:none}
+#inlinePaper .emptyLead:not(:focus-within){height:0;min-height:0;overflow:hidden}
+.placeGhost{position:fixed;pointer-events:none;z-index:2147483644;box-sizing:border-box;background:#1c978822;border:2px dashed #16796d;border-radius:5px}
+.figurePage{display:flow-root}
+.figurePage figure{clear:both}
+.figurePage figure.wrapCopy{margin:0 0 12px;box-sizing:border-box}
+.figurePage .wrapCopy img{display:block;margin:auto}
+#inlinePaper .mediaSlot figure.chosen>input:placeholder-shown:not(:focus){background:white}
+.placeGhost img{display:block;width:100%;height:100%;object-fit:contain;opacity:.72}
+#inlinePaper .mediaSlot .figureControls select{max-width:100%}
+#inlinePaper .mediaSlot figure .mediaResize{z-index:1}
+#inlinePaper .mediaSlot figure .mediaResize:hover{background:#174b46}
+#inlinePaper .mediaSlot figure.toolsBelow .figureControls{top:calc(100% + 3px)}
 /* END MANUSCRIPT BOARD */
 </style>
 <header><strong>문장실</strong><span>국어 글쓰기 실습실</span><button id="demoSwitch" hidden>교수자 체험</button><button id="peerTab" hidden>동료 첨삭</button><button hidden id="bankTab">자주 쓰는 피드백</button><button id="courseTab">과제·제출</button><button id="quizTab">학습퀴즈</button><small id="net" role="status"></small><button id="role">나가기</button></header><div id="activities" hidden><button id="back">원고로 돌아가기</button><h1 id="actTitle"></h1><div id="actContent"></div><p role="status" id="actStatus"></p></div><nav><button id="newPaper" hidden>새 글쓰기</button><button id="accounts" hidden>학생 계정·복구 관리</button><b id="identity"></b><button hidden id="switchUser">학생 전환</button><select id="seat" aria-label="원고 선택"></select><span id="tools"><button id="para">¶ 문단 나누기</button> <button id="quote">“ ” 직접인용</button> <button id="foot">¹ 각주</button> <label>글자 크기 <select id="fontSize" aria-label="원고 글자 크기"><option value="12">12 px</option><option value="14">14 px</option><option value="16">16 px</option><option value="18">18 px</option><option value="20">20 px</option><option value="22">22 px</option><option value="24">24 px</option><option value="28">28 px</option><option value="32">32 px</option></select></label> <button id="indent">문단 들여쓰기</button> <button id="outdent">들여쓰기 줄이기</button>  <select id="align" aria-label="원고 전체 정렬"><option value="left">원고 왼쪽 정렬</option><option value="center">원고 가운데 정렬</option><option value="right">원고 오른쪽 정렬</option></select></span><label>저장 형식 <select id="fileFormat"><option value="pdf">PDF (인쇄에서 PDF로 저장)</option><option value="txt">TXT</option><option value="docx">DOCX</option><option value="hwp">HWP</option></select></label> <button id="downloadPaper">원고 저장</button><small id="exportMsg" role="status"></small><button hidden id="all">전체 원고 보기</button></nav><p id="empty" hidden>학생이 이름과 교번을 입력하면 여기에 원고가 표시됩니다.</p><div id="roster" hidden></div><main><article><small id="originalLabel">개인 원고</small><h1>나의 글</h1><p>여기에 글을 쓰면 입력·수정 과정이 기록됩니다. 교수자는 원고를 보며 선택한 구절에 의견을 남길 수 있습니다.</p><hr><div class="paperInput"><div id="ink" aria-hidden="true"></div><textarea id="body" aria-label="본문" placeholder="첫 문단을 시작하세요."></textarea></div><small id="pasteHint">붙여넣은 글은 빨간색, 그 부분을 수정한 글은 보라색입니다. 색은 편집 이력에 따른 표시이며 표절 판정이 아닙니다.</small><hr><small>각주</small><pre id="notes"></pre></article><article id="correction" hidden><small>교수자 첨삭</small><h1>첨삭본</h1><div id="markTools"><p>아래 원문에서 고칠 구절을 선택하거나 글을 넣을 위치를 클릭하세요.</p><button id="markBtn">선택 위치 첨삭</button> <button id="removeMark">선택한 첨삭 삭제</button> <button id="undoMark">마지막 첨삭 취소</button><small role="status" id="markStatus"></small></div><p id="anchorInfo"></p><div id="markedCopy" tabindex="0"></div><pre id="markedNotes"></pre></article><aside><section id="guide"><h2>쓰기 도움말</h2><p>새로운 생각을 시작하는 곳에서 새 문단을 시작하세요.</p><p>직접인용은 원문의 표현을 그대로 옮기고 출처와 쪽수를 밝히세요. 보충 설명은 해당 구절 뒤에 각주로 넣으세요.</p></section><h2>교수자 피드백</h2><div id="memoTools" hidden><button id="openMemos">모두 열기</button> <button id="closeMemos">모두 닫기</button></div><pre id="comments"></pre><section id="review" hidden><small>본문에서 구절을 선택하고 의견을 적으세요.</small><select id="bankPick" aria-label="저장한 피드백"><option value="">저장한 피드백 선택</option></select><button id="bankOpen">피드백 추가·관리</button><textarea id="msg" aria-label="교수자 의견"></textarea><button id="send">의견 보내기</button><hr><h2>작성 과정</h2><input type="range" id="line" min="0" aria-label="편집 시점"><p id="ev"></p><button id="previousRevision">이전 편집</button> <button id="nextRevision">다음 편집</button> <button id="replay">작성 과정 재생</button> <label>재생 속도 <select id="replaySpeed"><option value="1400">0.5배속</option><option value="700" selected>1배속</option><option value="350">2배속</option><option value="233.333">3배속</option><option value="140">5배속</option><option value="70">10배속</option></select></label> <button id="compareRevisions">두 시점 비교</button> <button id="live">현재 글 보기</button></section></aside></main><div id="printPaper"></div><footer id="stats"></footer><section id="writingLog" hidden><h2>원고 작성 기록</h2><p id="logTitle"></p><ol id="logRows" reversed></ol><button id="moreLog">이전 기록 더 보기</button></section><dialog id="dialog"><form id="form"><h2 id="title"></h2><label id="ql">인용 구절<textarea id="qt"></textarea></label><p><label>출처 또는 설명<textarea id="src" required placeholder="저자, 『서명』, 출판사, 연도, 쪽수"></textarea></label></p><button>삽입</button> <button type="button" id="cancel">취소</button></form></dialog>
@@ -2816,6 +2849,13 @@ function renderFigures(root,text,layout){
    const table=courseEl('table',undefined,fig);table.style.width=mediaWidth(m)+'%';
    m.rows.forEach((row,i)=>{const tr=table.insertRow();row.forEach(c=>courseEl(i?'td':'th',c,tr))});
   }
+  const p=placement(m);
+  if(p.wrap){
+   fig.classList.add('wrapCopy');fig.style.float=p.side;
+   fig.style.width=mediaWidth(m)+'%';fig.firstElementChild.style.width='100%';
+   fig.style.marginTop=p.top+'px';fig.style.shapeOutside='inset('+p.top+'px 0 0 0)';
+   fig.style.shapeMargin='10px';fig.style[p.side==='left'?'marginLeft':'marginRight']=(p.occupied-mediaWidth(m))+'%';
+  }
   courseEl('figcaption',key+' '+m.caption,fig);
 
  }
@@ -2850,10 +2890,93 @@ body.setSelectionRange=(...args)=>{
  nativeRange(...args);
  selectRegion(inlinePaper.contains(document.activeElement));
 };
+// Wrapped regions use a plain-text editing surface so line widths can change
+// below a figure. Its painted twin and the caret use identical exclusion boxes.
+function flowField(wrap){
+ const el=courseEl('div',undefined,wrap);
+ el.className='flowText';el.setAttribute('role','textbox');el.setAttribute('aria-multiline','true');
+ el.tabIndex=0;
+ function offset(node,n){
+  if(!node||!el.contains(node))return 0;
+  const range=document.createRange();range.selectNodeContents(el);range.setEnd(node,n);
+  return Math.min(range.toString().length,el.value.length);
+ }
+ function ends(){
+  const s=window.getSelection();
+  if(!s||!el.contains(s.anchorNode))return [0,0];
+  return [offset(s.anchorNode,s.anchorOffset),offset(s.focusNode,s.focusOffset)];
+ }
+ Object.defineProperties(el,{
+  value:{get:()=>el.textContent,set:v=>{el.textContent=v}},
+  readOnly:{get:()=>el.getAttribute('contenteditable')==='false',set:on=>el.setAttribute('contenteditable',on?'false':'plaintext-only')},
+  selectionStart:{get:()=>Math.min(...ends())},selectionEnd:{get:()=>Math.max(...ends())},
+  selectionDirection:{get:()=>{const [a,b]=ends();return a>b?'backward':'forward'}}
+ });
+ el.setSelectionRange=(a,b,direction)=>{
+  if(document.activeElement!==el)return;
+  function point(pos){
+   const walker=document.createTreeWalker(el,NodeFilter.SHOW_TEXT);
+   for(let node;node=walker.nextNode();){if(pos<=node.length)return [node,pos];pos-=node.length}
+   return [el,el.childNodes.length];
+  }
+  const s=window.getSelection();if(direction==='backward')[a,b]=[b,a];
+  s.setBaseAndExtent(...point(a),...point(b));
+ };
+ return el;
+}
+document.addEventListener('selectionchange',()=>{
+ const el=document.activeElement;
+ if(el?.classList.contains('flowText')&&el.contains(window.getSelection()?.anchorNode))el.onselect?.();
+});
+function placement(m,n=mediaWidth(m)){
+ const align=Number.isFinite(m.place)?Math.min(100,Math.max(0,m.place)):m.src?0:50;
+ const top=Math.min(50000,Math.max(0,Number(m.dropY)||0));
+ const wrap=m.wrap??!!m.src;
+ const left=(100-n)*align/100;
+ return {align,left,top,wrap,side:align<=50?'left':'right',occupied:wrap?n+Math.min(left,100-left-n):100};
+}
+function layoutBlock(b,n=mediaWidth(b.item),config=b.item){
+ const {fig,slot}=b,p=placement(config,n);
+ fig.style.width=n+'%';fig.style.left=p.left+'%';fig.style.top=p.top+'px';
+ const paper=inlinePaper.getBoundingClientRect();
+ fig.style.setProperty('--tool-width',paper.width+'px');
+  const handle=fig.querySelector('.mediaResize');
+ if(handle)handle.style.left=p.align>50?'0':'100%';
+ const toolbarWidth=Math.min(paper.width,fig.querySelector('.figureControls')?.offsetWidth||510);
+ const edge=paper.width*p.left/100;
+ fig.style.setProperty('--tool-x',Math.min(0,paper.width-edge-toolbarWidth)+'px');
+ const region=slot.nextElementSibling;
+ if(!region?.classList.contains('writingRegion'))return;
+ region.style.setProperty('--side',p.side);
+ region.style.setProperty('--occupied','min(100%, calc('+p.occupied+'% + 16px))');
+ region.style.setProperty('--skip',p.top+'px');
+ region.style.setProperty('--depth',(p.top+fig.offsetHeight+12)+'px');
+}
+const blockObserver=new ResizeObserver(entries=>{
+ for(const {target} of entries){
+  const b=blocks.find(entry=>entry.fig===target);
+  if(b&&!b.preview)layoutBlock(b);
+ }
+});
+function selectBlock(fig){
+ for(const b of blocks){
+  b.fig.classList.toggle('chosen',b.fig===fig);
+  if(b.fig===fig){
+   b.fig.classList.toggle('toolsBelow',fig.getBoundingClientRect().top<235);
+   layoutBlock(b);
+  }
+ }
+}
+document.addEventListener('pointerdown',e=>{
+ if(!inlinePaper.hidden&&!e.target.closest('dialog'))selectBlock(e.target.closest('#inlinePaper figure'));
+},true);
+function clearBlocks(){
+ blockObserver.disconnect?.();regions=[];blocks=[];inlinePaper.replaceChildren();
+}
 function makeRegion(){
  const wrap=courseEl('div',undefined,inlinePaper);wrap.className='writingRegion';
  const ink=courseEl('div',undefined,wrap);ink.setAttribute('aria-hidden','true');
- const field=courseEl('textarea',undefined,wrap);field.rows=1;field.setAttribute('aria-label','원고 본문 '+(regions.length+1));
+ const field=regions.length?flowField(wrap):courseEl('textarea',undefined,wrap);field.rows=1;field.setAttribute('aria-label','원고 본문 '+(regions.length+1));
  const r={field,ink,start:0};
  function mirror(){
   if(syncingSelection||document.activeElement!==field||inlinePaper.hidden)return;
@@ -2937,14 +3060,29 @@ function figureHandles(b,controls,save){
  const move=courseEl('button','⠿ 끌어 이동',controls);move.className='mediaMove';controls.children[1].before(move);
  move.title='문장 사이로 끌어 놓기 · 방향키로 앞뒤 이동';
  const select=courseEl('select',undefined,controls);select.setAttribute('aria-label',image?'이미지 너비':'표 너비');move.after(select);
+ const align=courseEl('select',undefined,controls);align.setAttribute('aria-label','자료 배치');move.after(align);
+ function syncAlign(){
+  const p=placement(b.item);
+  align.replaceChildren(new Option('왼쪽 어울림','left'),new Option('오른쪽 어울림','right'),new Option('한 줄 차지','line'),new Option('자유 배치','free'));
+  align.value=!p.wrap?'line':b.item.free?'free':p.align===0?'left':p.align===100?'right':'free';
+ }
+ syncAlign();
+ align.onchange=()=>{
+  const val=align.value,wrap=val!=='line',place=val==='left'?0:val==='right'?100:val==='line'?50:placement(b.item).align;
+  delete align.dataset.editKey;
+  save(align,{wrap,place,free:val==='free',dropY:val==='free'?placement(b.item).top:0,width:wrap&&mediaWidth(b.item)>80?45:mediaWidth(b.item)});
+  commit(mediaWidth(b.item));syncAlign();
+ };
  const resize=courseEl('button','↔',frame);resize.className='mediaResize';resize.title='좌우로 끌어 너비 조절';
  resize.setAttribute('aria-label',(image?'이미지':'표')+' 너비 조절');
  function show(n){
-  content.style.width=n+'%';resize.style.left='min(calc('+(50+n/2)+'% + 10px), 100%)';
+  layoutBlock(b,n);
+
   resize.setAttribute('aria-label',(image?'이미지':'표')+' 너비 '+n+'%, 좌우 방향키로 조절');
   if(!image)fig.querySelectorAll('textarea').forEach(fitCell);
  }
  function commit(n){
+  b.preview=false;
   if(n!==mediaWidth(b.item)){delete resize.dataset.editKey;save(resize,{width:n})}
   show(mediaWidth(b.item));selectWidth(select,mediaWidth(b.item));
  }
@@ -2961,7 +3099,11 @@ function figureHandles(b,controls,save){
  };
  function begin(e){
   if(e.button!==0||e.isPrimary===false||!canInsertFigure()||inlinePaper.classList.contains('mediaDragging'))return;
-  const handle=e.currentTarget,sizing=handle===resize,id=e.pointerId,initial=mediaWidth(b.item),width=frame.getBoundingClientRect().width;
+  const handle=e.currentTarget,sizing=handle===resize,id=e.pointerId,initial=mediaWidth(b.item),width=inlinePaper.getBoundingClientRect().width||frame.getBoundingClientRect().width;
+  const origin=fig.getBoundingClientRect(),base=placement(b.item),pinX=e.clientX-origin.left,pinY=e.clientY-origin.top;
+  const ghost=courseEl('div',undefined,document.body);ghost.className='placeGhost';ghost.hidden=true;
+  if(image&&!sizing){const copy=image.cloneNode(false);copy.alt='';ghost.append(copy)}
+  let drop;
   const original=draft,paper=seat.value;
   e.preventDefault();handle.setPointerCapture(id);
   let x=e.clientX,y=e.clientY,n=initial,dragged=false,raf=0,done=false,target;
@@ -2973,12 +3115,34 @@ function figureHandles(b,controls,save){
    if(!dragged)return;
    hint.hidden=false;hint.style.left=Math.min(innerWidth-136,x+14)+'px';hint.style.top=Math.max(4,y-44)+'px';
    if(sizing){
-    const next=Math.max(20,Math.min(100,Math.round(initial+200*(x-e.clientX)/width)));
-    if(n!==next){n=next;show(n)}
+    const next=Math.max(20,Math.min(100,Math.round(initial+(base.align>50?-1:1)*100*(x-e.clientX)/width)));
+    if(n!==next){b.preview=true;n=next;show(n)}
     hint.textContent=n+'%';return;
    }
-   fig.classList.add('movingSource');target=figureTarget(x,y);
-   line.hidden=!target;hint.textContent=(image?'그림':'표')+(target?' 옮기기':' · 본문에 놓기');
+   fig.classList.add('movingSource');
+   const box=inlinePaper.getBoundingClientRect(),anchor=b.slot.getBoundingClientRect();
+   const left=Math.max(0,Math.min(width-origin.width,x-pinX-box.left));
+   const top=Math.max(box.top,y-pinY);
+   const place=Math.round(100*left/Math.max(1,width-origin.width));
+   const valid=x>=box.left-20&&x<=box.right+20&&y>=box.top-24&&y<=box.bottom+60;
+   line.hidden=true;
+   ghost.hidden=!valid;target=null;drop=null;
+   hint.textContent='본문에 놓기';
+   if(!valid)return;
+   const i=blocks.indexOf(b),above=regions[i].ink.getBoundingClientRect();
+   const below=regions[i+1].ink.getBoundingClientRect();
+   let at=b.at,dropY=Math.max(0,Math.round(top-anchor.top));
+   if(top<anchor.top-5&&top>=above.top-6&&i===0){
+    at=regions[i].start;dropY=Math.max(0,Math.round(top-above.top));
+   }else if(top<anchor.top-5||top>below.bottom+8){
+    target=figureTarget(x,y);
+    if(target){at=target.at;dropY=0}
+   }
+   const wrap=initial<95||!!image;
+   drop={at,patch:{place,dropY,wrap,free:true}};
+   hint.textContent=wrap?(place<=50?'오른쪽에 글':'왼쪽에 글'):'한 줄 차지';
+   Object.assign(ghost.style,{left:box.left+left+'px',top:top+'px',width:origin.width+'px',height:origin.height+'px'});
+   line.hidden=!target;
    if(target)Object.assign(line.style,{left:target.left+'px',top:target.top+'px',width:(target.wide||3)+'px',height:(target.height||3)+'px'});
   }
   function scroll(){
@@ -3002,25 +3166,34 @@ function figureHandles(b,controls,save){
    if(done||ev.pointerId!=null&&ev.pointerId!==id)return;
    const accept=ev.type==='pointerup'&&original===draft&&paper===seat.value&&fig.isConnected&&canInsertFigure();
    if(accept)track(ev);
-   done=true;cancelAnimationFrame(raf);hint.remove();line.remove();
+   done=true;cancelAnimationFrame(raf);hint.remove();line.remove();ghost.remove();b.preview=false;
    inlinePaper.classList.remove('mediaDragging','mediaMoving');fig.classList.remove('movingSource');
    handle.onpointermove=handle.onpointerup=handle.onpointercancel=handle.onlostpointercapture=null;
    window.removeEventListener('keydown',escape,true);window.removeEventListener('blur',finish);
    if(handle.hasPointerCapture(id))handle.releasePointerCapture(id);
    if(sizing){if(accept)commit(n);else show(initial)}
-   else if(accept&&dragged&&target)moveFigure(b,target.at);
-   else if(accept&&!dragged&&handle===image)openFigure('그림',b.at,b.key);
+   else if(accept&&dragged&&drop){
+    const oldLength=b.key.length;
+    delete move.dataset.editKey;
+    if(save(move,drop.patch)){
+     layoutBlock(b);syncAlign();
+     if(drop.at!==b.at)moveFigure(b,drop.at>b.at?drop.at+b.key.length-oldLength:drop.at);
+     selectBlock(blocks.find(other=>other.key===b.key)?.fig);
+    }
+   }
+   else if(accept&&!dragged)selectBlock(fig);
   }
   function escape(ev){if(ev.key==='Escape'){ev.preventDefault();ev.stopPropagation();finish(ev)}}
   handle.onpointermove=track;handle.onpointerup=handle.onpointercancel=handle.onlostpointercapture=finish;
   window.addEventListener('keydown',escape,true);window.addEventListener('blur',finish);
  }
  move.onpointerdown=resize.onpointerdown=begin;
- if(image){image.draggable=false;image.onpointerdown=begin}
+ if(image){image.draggable=false;image.onpointerdown=begin;image.ondblclick=()=>openFigure('그림',b.at,b.key)}
 }
 function makeBlock(hit,item,editable){
- const fig=courseEl('figure',undefined,inlinePaper);
- const b={fig,key:hit[0],at:hit.index,item,editable};blocks.push(b);
+ const slot=courseEl('div',undefined,inlinePaper);slot.className='mediaSlot';
+ const fig=courseEl('figure',undefined,slot);blockObserver.observe(fig);
+ const b={fig,slot,key:hit[0],at:hit.index,item,editable};blocks.push(b);
  const kind=item.src?'그림':'표';
  const number=blocks.filter(other=>!!other.item.src===!!item.src).length;
  const controls=courseEl('div',undefined,fig);controls.className='figureControls';
@@ -3050,10 +3223,10 @@ function makeBlock(hit,item,editable){
   };
  }
  if(item.src){
-  const image=courseEl('img',undefined,fig);image.src=item.src;image.alt=item.caption||'그림';image.style.width=item.width+'%';
+  const image=courseEl('img',undefined,fig);image.src=item.src;image.alt=item.caption||'그림';image.style.width='100%';
 
  }else{
-  const scroll=courseEl('div',undefined,fig);scroll.className='cellScroll';scroll.style.width=mediaWidth(item)+'%';
+  const scroll=courseEl('div',undefined,fig);scroll.className='cellScroll';scroll.style.width='100%';
   const table=courseEl('table',undefined,scroll);table.style.minWidth=item.rows[0].length*56+'px';
   item.rows.forEach((row,i)=>{
    const tr=table.insertRow();
@@ -3095,7 +3268,7 @@ function makeBlock(hit,item,editable){
 function fitCell(field){field.style.height='auto';field.style.height=Math.max(38,field.scrollHeight+2)+'px'}
 function fitTables(){inlinePaper.querySelectorAll('td textarea,th textarea').forEach(fitCell)}
 let paperWidth;
-new ResizeObserver(()=>{if(paperWidth!==inlinePaper.clientWidth){paperWidth=inlinePaper.clientWidth;fitTables()}}).observe(inlinePaper);
+new ResizeObserver(()=>{if(paperWidth!==inlinePaper.clientWidth){paperWidth=inlinePaper.clientWidth;fitTables();blocks.forEach(b=>layoutBlock(b))}}).observe(inlinePaper);
 function updateFigures(){
  const layout=get('layout'),switched=inlineId!==seat.value;
  if(switched){inlineId=seat.value;plainMode=false}
@@ -3105,7 +3278,7 @@ function updateFigures(){
  textMode.textContent=plainMode?'그림·표 펼치기':'글 전체 편집';
  inlinePaper.hidden=!hits.length||plainMode;
  paperInput.classList.toggle('hasFigures',!inlinePaper.hidden);
- if(inlinePaper.hidden){regions=[];blocks=[];inlinePaper.replaceChildren();return}
+ if(inlinePaper.hidden){clearBlocks();return}
  inlinePaper.style.fontSize=body.style.fontSize;inlinePaper.style.textAlign=body.style.textAlign;
  const editable=!teacher&&!locked&&pos===null;
  const rebuild=switched||blocks.length!==hits.length||hits.some((h,i)=>blocks[i].key!==h[0]||blocks[i].item!==layout[2].media[h[0]]||blocks[i].editable!==editable);
@@ -3118,7 +3291,10 @@ function updateFigures(){
   block.at=hit.index;start=hit.index+hit[0].length;
  });
  syncRegion(regions[hits.length]||makeRegion(),start,draft.length,cited);
- if(rebuild)fitTables();
+ if(rebuild){
+  blocks.forEach(b=>layoutBlock(b));fitTables();blocks.forEach(b=>layoutBlock(b));
+ }
+ regions[0].field.parentElement.classList.toggle('emptyLead',!regions[0].field.value);
 }
 $('tools').append(textMode);
 const drawBeforeFigures=draw,formatBeforeFigures=applyFormat;
@@ -3166,7 +3342,7 @@ function openFigure(kind,at,key){
  $('figureTitle').textContent=(kind==='그림'?'이미지':'표')+(key?' 수정':' 넣기');$('saveFigure').textContent=key?'수정 완료':'넣기';
  $('figureCaption').value=m?.caption||'';$('figureError').textContent='';$('saveFigure').disabled=false;
  $('imageFields').hidden=kind==='표';$('tableFields').hidden=kind==='그림';
- selectWidth($('imageWidth'),m?.width||70);$('imageFile').value='';$('imageSample').hidden=!m?.src;$('imageSample').removeAttribute('src');
+ selectWidth($('imageWidth'),m?.width||40);$('imageFile').value='';$('imageSample').hidden=!m?.src;$('imageSample').removeAttribute('src');
  if(m?.src)$('imageSample').src=m.src;
  $('tableRows').value=m?.rows?.length||3;$('tableCols').value=m?.rows?.[0].length||3;
  if(kind==='표')refreshGrid();
@@ -3200,18 +3376,20 @@ $('saveFigure').onclick=()=>{
  const caption=$('figureCaption').value.trim();
  if(kind==='그림'&&!image){err.textContent='이미지를 선택하세요.';return}
  const item=kind==='그림'?{...image,width:+$('imageWidth').value,caption}:{width:mediaWidth(get('layout')[2]?.media?.[key]),rows:cells.slice(0,+$('tableRows').value).map(r=>r.slice(0,+$('tableCols').value)),caption};
+ const prior=get('layout')[2]?.media?.[key];
+ if(prior)for(const prop of ['place','dropY','wrap','free'])if(prop in prior)item[prop]=prior[prop];
  const result=storeFigure(kind,at,key,item,false,err);
  if(!result)return;
  const {token}=result;
  plainMode=false;before=[at,at+(key?.length||0)];body.setRangeText(token,...before,'end');record(kind+(key?' 수정':' 삽입'));figureDialog.close();
  const block=blocks.find(b=>b.at===at);
- if(block){body.focus({preventScroll:true});block.fig.scrollIntoView({block:'center'})}
+ if(block){body.focus({preventScroll:true});block.fig.scrollIntoView({block:'center'});selectBlock(block.fig)}
 };
 function storeFigure(kind,at,key,item,reuse,err){
  const layout=get('layout'),text=draft;
  err.textContent='';
  const media={...layout[2]?.media};
- if(!reuse&&key&&JSON.stringify(item)===JSON.stringify(media[key])){figureDialog.close();return}
+ if(!reuse&&key&&JSON.stringify(item)===JSON.stringify(media[key])){if(figureDialog.open)figureDialog.close();return}
  let n=1,token=key;
  if(!reuse){do{token='【'+kind+' '+n+++'】'}while(media[token]||draft.includes(token))}
  media[token]=item;

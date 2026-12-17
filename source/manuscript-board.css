@@ -302,4 +302,37 @@ body:is(.student-ui,.teacher-ui){background:#f3f6f5;color:#213a36}
 .figurePage th{background:#edf4f5}
 .figurePage figure button{padding:4px 10px;margin:3px}
 @media print{.figurePage figure img{max-height:210mm}.figurePage table tr{break-inside:avoid}}
+/* Editable text and the provenance layer flow around the same exclusion area. */
+#inlinePaper .mediaSlot{position:relative;height:0}
+#inlinePaper .mediaSlot figure{position:absolute;box-sizing:border-box;margin:0;padding:0;border:0;border-radius:3px;z-index:2;background:transparent}
+#inlinePaper .mediaSlot figure:is(.chosen,:focus-within){outline:2px solid #238278;outline-offset:2px;z-index:5}
+#inlinePaper .mediaSlot .figureControls{display:none;position:absolute;left:var(--tool-x,0);bottom:100%;width:max-content;max-width:var(--tool-width,90vw);box-sizing:border-box;padding:6px;gap:4px;margin:0 0 7px;border:1px solid #cfdfde;border-radius:10px;background:white;box-shadow:0 4px 16px #143c4425;z-index:4}
+#inlinePaper .mediaSlot figure:is(.chosen,:focus-within) .figureControls{display:flex}
+#inlinePaper .mediaSlot figure.toolsBelow .figureControls{bottom:auto;top:100%;margin:7px 0 0}
+#inlinePaper .mediaSlot figure:not(.chosen):not(:focus-within) input:placeholder-shown{display:none}
+#inlinePaper .mediaSlot figure>input{padding:3px;margin:1px 0;font-size:13px}
+#inlinePaper .mediaSlot figure:not(.chosen):not(:hover):not(:focus-within) .mediaResize{opacity:0}
+#inlinePaper .mediaSlot figure .mediaResize{transform:translate(-50%,-50%)}
+#inlinePaper .mediaSlot figure .mediaMove{white-space:nowrap}
+#inlinePaper .mediaSlot figure figcaption{font:13px/1.6 system-ui;overflow-wrap:anywhere}
+#inlinePaper .mediaSlot img{width:100%;height:auto}
+#inlinePaper .mediaSlot+.writingRegion{min-height:var(--depth,1em)}
+#inlinePaper .mediaSlot+.writingRegion>*::before{content:"";float:var(--side,left);width:var(--occupied);height:var(--depth);shape-outside:inset(var(--skip) 0 0 0);pointer-events:none}
+#inlinePaper .writingRegion .flowText{pointer-events:auto;position:relative;outline:none;caret-color:#233a41;color:transparent;-webkit-user-modify:read-write-plaintext-only}
+#inlinePaper .writingRegion .flowText[contenteditable=false]{-webkit-user-modify:read-only}
+#inlinePaper .inComposition .flowText{visibility:visible;color:#233a41}
+#inlinePaper .flowText::selection{background:#8eb9f880;color:transparent}
+#inlinePaper.mediaMoving .writingRegion .flowText{pointer-events:none}
+#inlinePaper .emptyLead:not(:focus-within){height:0;min-height:0;overflow:hidden}
+.placeGhost{position:fixed;pointer-events:none;z-index:2147483644;box-sizing:border-box;background:#1c978822;border:2px dashed #16796d;border-radius:5px}
+.figurePage{display:flow-root}
+.figurePage figure{clear:both}
+.figurePage figure.wrapCopy{margin:0 0 12px;box-sizing:border-box}
+.figurePage .wrapCopy img{display:block;margin:auto}
+#inlinePaper .mediaSlot figure.chosen>input:placeholder-shown:not(:focus){background:white}
+.placeGhost img{display:block;width:100%;height:100%;object-fit:contain;opacity:.72}
+#inlinePaper .mediaSlot .figureControls select{max-width:100%}
+#inlinePaper .mediaSlot figure .mediaResize{z-index:1}
+#inlinePaper .mediaSlot figure .mediaResize:hover{background:#174b46}
+#inlinePaper .mediaSlot figure.toolsBelow .figureControls{top:calc(100% + 3px)}
 /* END MANUSCRIPT BOARD */
